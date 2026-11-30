@@ -3148,7 +3148,7 @@ renderAll();
   let bloqueandoSubida = false;
   let ultimoJsonSubido = "";
 
-  // Intercepta cada guardado de tu app y lo sube a Firebase
+
   const originalSetItem = localStorage.setItem.bind(localStorage);
   localStorage.setItem = function(key, value) {
     originalSetItem(key, value);
@@ -3224,8 +3224,6 @@ renderAll();
     }
   });
 </script>
-
-
 <div id="simbaLockScreen" style="position:fixed;inset:0;z-index:99999;background:#0a0a0a;color:#fafaf8;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
   <div style="width:100%;max-width:360px;background:#141418;border:1px solid #282830;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.75);">
     <div style="width:48px;height:48px;margin:0 auto 14px;border-radius:14px;background:#fafaf8;color:#0a0a0a;border:2px solid #c9a75c;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:24px;">SC</div>
@@ -3240,7 +3238,7 @@ renderAll();
 
 <script type="module">
   import { initializeApp } from "https://gstatic.com";
-  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://gstatic.com";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://gstatic.com";
   import { getFirestore, doc, setDoc, onSnapshot } from "https://gstatic.com";
 
   const firebaseConfig = {
@@ -3261,8 +3259,8 @@ renderAll();
 
   let bloqueandoSubida = false;
   let ultimoJsonSubido = "";
+  let unsubscribeSnapshot = null;
 
-  // Intercepta cada guardado de tu app y lo sube a Firebase
   const originalSetItem = localStorage.setItem.bind(localStorage);
   localStorage.setItem = function(key, value) {
     originalSetItem(key, value);
@@ -3274,32 +3272,39 @@ renderAll();
           if (el) el.textContent = "☁️ Sincronizado en la nube";
         })
         .catch(() => {
-          if (typeof toast === "function") toast("⚠️ Error al subir (revisa si subiste una foto muy pesada)");
+          if (typeof toast === "function") toast("⚠️ Error al subir a la nube");
         });
     }
   };
 
-  // Botón de inicio de sesión
   const lockScreen = document.getElementById("simbaLockScreen");
   const errEl = document.getElementById("simbaAuthErr");
+  const btn = document.getElementById("simbaLoginBtn");
 
-  document.getElementById("simbaLoginBtn").onclick = async () => {
+  btn.onclick = async (e) => {
+    e.preventDefault();
     const email = document.getElementById("simbaEmail").value.trim();
     const pass = document.getElementById("simbaPass").value;
     errEl.style.display = "none";
+    btn.textContent = "Entrando...";
+    btn.disabled = true;
     try {
+      await setPersistence(auth, browserLocalPersistence);
       await signInWithEmailAndPassword(auth, email, pass);
-    } catch (e) {
-      errEl.textContent = "Correo o contraseña incorrectos.";
+    } catch (err) {
+      errEl.textContent = "Error: " + (err.code || "Verifica correo y contraseña");
       errEl.style.display = "block";
+    } finally {
+      btn.textContent = "Entrar al Club";
+      btn.disabled = false;
     }
   };
 
-  // Escucha de sesión y cambios en tiempo real
   onAuthStateChanged(auth, (user) => {
     if (user) {
-      lockScreen.style.display = "none";
-      onSnapshot(docRef, (snap) => {
+      lockScreen.style.setProperty("display", "none", "important");
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
         if (snap.exists()) {
           const nubeData = snap.data().payload;
           const localData = localStorage.getItem(STORAGE_KEY);
@@ -3315,13 +3320,11 @@ renderAll();
                 if (typeof renderFullCalendar === "function" && typeof activeSec !== "undefined" && activeSec === "calendario") {
                   renderFullCalendar();
                 }
-              } else {
-                location.reload();
               }
               const el = document.getElementById("topSyncStatus");
-              if (el) el.textContent = "☁️ Actualizado desde otro celular";
+              if (el) el.textContent = "☁️ Actualizado en tiempo real";
             } catch (err) {
-              location.reload();
+              console.error(err);
             }
             bloqueandoSubida = false;
           }
@@ -3334,9 +3337,10 @@ renderAll();
         }
       });
     } else {
-      lockScreen.style.display = "flex";
+      lockScreen.style.setProperty("display", "flex", "important");
     }
   });
+</script>
 </script>
 </body>
 </html>
