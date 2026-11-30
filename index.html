@@ -1,0 +1,3342 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" id="metaThemeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Simba Club">
+<title>Simba Club · Edición Blanco &amp; Negro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS & 3 EDITORIAL THEMES (BLANCO, NEGRO, PLATA)
+   ========================================================================== */
+:root, body[data-theme="blanco"] {
+  --bg: #ffffff;
+  --bg-alt: #f8f8fa;
+  --paper: #ffffff;
+  --tile: #f3f3f6;
+  --ink: #0a0a0a;
+  --muted: #595962;
+  --primary: #0a0a0a;
+  --primary-ink: #ffffff;
+  --gold: #b89650;
+  --gold-soft: rgba(184, 150, 80, 0.14);
+  --line: #e5e5ec;
+  --hero-bg: linear-gradient(145deg, #0a0a0a 0%, #18181c 68%, #252016 100%);
+  --hero-ink: #ffffff;
+  --nav-glass: rgba(255, 255, 255, 0.93);
+  --shadow: 0 12px 30px rgba(10, 10, 10, 0.06);
+  --shadow-sm: 0 4px 12px rgba(10, 10, 10, 0.04);
+  --input-bg: #ffffff;
+  --ok-bg: #edf7f0;
+  --ok-ink: #14532d;
+  --warn-bg: #fef9eb;
+  --warn-ink: #854d0e;
+  --bad-bg: #fef2f2;
+  --bad-ink: #991b1b;
+}
+
+body[data-theme="negro"] {
+  --bg: #0a0a0a;
+  --bg-alt: #101013;
+  --paper: #141418;
+  --tile: #1c1c22;
+  --ink: #fafaf8;
+  --muted: #9e9ea8;
+  --primary: #fafaf8;
+  --primary-ink: #0a0a0a;
+  --gold: #c9a75c;
+  --gold-soft: rgba(201, 167, 92, 0.16);
+  --line: #282830;
+  --hero-bg: linear-gradient(145deg, #16161b 0%, #0a0a0a 68%, #221c12 100%);
+  --hero-ink: #fafaf8;
+  --nav-glass: rgba(10, 10, 10, 0.93);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --input-bg: #0e0e11;
+  --ok-bg: rgba(34, 197, 94, 0.16);
+  --ok-ink: #86efac;
+  --warn-bg: rgba(234, 179, 8, 0.16);
+  --warn-ink: #fde047;
+  --bad-bg: rgba(239, 68, 68, 0.18);
+  --bad-ink: #fca5a5;
+}
+
+body[data-theme="plata"] {
+  --bg: #f1f1f4;
+  --bg-alt: #e7e7ec;
+  --paper: #fafafc;
+  --tile: #eaeaf0;
+  --ink: #141416;
+  --muted: #52525c;
+  --primary: #141416;
+  --primary-ink: #ffffff;
+  --gold: #a88642;
+  --gold-soft: rgba(168, 134, 66, 0.15);
+  --line: #d4d4de;
+  --hero-bg: linear-gradient(145deg, #19191d 0%, #2c2c33 68%, #252019 100%);
+  --hero-ink: #ffffff;
+  --nav-glass: rgba(241, 241, 244, 0.93);
+  --shadow: 0 12px 30px rgba(20, 20, 22, 0.07);
+  --shadow-sm: 0 4px 12px rgba(20, 20, 22, 0.04);
+  --input-bg: #ffffff;
+  --ok-bg: #e6f4ea;
+  --ok-ink: #134e2a;
+  --warn-bg: #fcf4dd;
+  --warn-ink: #78420a;
+  --bad-bg: #fde8e8;
+  --bad-ink: #8c1d1d;
+}
+
+/* ==========================================================================
+   2. RESET & BASE TYPOGRAPHY
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.55;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+button, input, textarea, select { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 14px;
+  background: var(--tile);
+  color: var(--ink);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+}
+
+button:active:not(:disabled) { transform: scale(0.96); }
+button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+button.primary {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+button.gold {
+  background: var(--gold);
+  color: #ffffff;
+  border-color: var(--gold);
+}
+
+button.soft { background: var(--tile); color: var(--ink); }
+button.danger { background: var(--bad-bg); color: var(--bad-ink); border-color: transparent; }
+button.sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   3. TOP HEADER, THEME PILLS & HORIZONTAL 15-SECTION BAR
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background: var(--nav-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 14px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.monogram {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  border: 1.5px solid var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gold-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: inline-block;
+}
+
+.theme-pills {
+  display: inline-flex;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.theme-pill {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.theme-pill.active {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.hstrip-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 5px 14px 9px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.hstrip-wrap::-webkit-scrollbar { display: none; }
+
+.hstrip-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.hstrip-pill.active {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--gold);
+}
+
+/* ==========================================================================
+   4. BOTTOM DOCK & 15-TILE BENTO DRAWER
+   ========================================================================== */
+.bottom-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 48;
+  background: var(--nav-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--line);
+  padding: 7px 10px calc(8px + env(safe-area-inset-bottom));
+}
+
+.dock-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  align-items: center;
+}
+
+.dock-btn {
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 3px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dock-btn span.ico { font-size: 16px; line-height: 1; }
+
+.dock-btn.active {
+  background: var(--tile);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.dock-btn.explore-cta {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border: 1.5px solid var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.drawer-backdrop, .modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.drawer-backdrop.open, .modal-bg.open { display: flex; }
+
+.drawer-sheet, .modal-card {
+  width: 100%;
+  max-width: 840px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border-top: 2px solid var(--gold);
+  border-radius: 26px 26px 0 0;
+  padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.35);
+  animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-card { max-width: 560px; }
+
+@media (min-width: 700px) {
+  .drawer-backdrop, .modal-bg { align-items: center; padding: 16px; }
+  .drawer-sheet, .modal-card { border-radius: 26px; border: 1.5px solid var(--gold); }
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.bento-15-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .bento-15-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.bento-tile-btn {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 15px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  gap: 8px;
+}
+
+.bento-tile-btn.active {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--gold);
+}
+
+/* ==========================================================================
+   5. CONTAINER, CARDS, GRIDS, FORM CONTROLS & COMPONENTS
+   ========================================================================== */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 14px 106px;
+}
+
+.sec-page {
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+.sec-page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.card h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.card h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 3px 0 13px;
+}
+
+.tiny { font-size: 12px; color: var(--muted); }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+
+@media (max-width: 580px) {
+  .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.tile {
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.notice {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 12px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 16px;
+  font-size: 13px;
+  background: var(--bg-alt);
+  border: 1px dashed var(--line);
+  border-radius: 15px;
+}
+
+.bento-kpi {
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.bento-kpi .k-lbl { font-size: 10.5px; color: var(--muted); font-weight: 800; letter-spacing: 0.03em; }
+.bento-kpi .k-val { font-size: 17px; font-weight: 800; }
+.bento-kpi .k-sub { font-size: 11px; color: var(--gold); font-weight: 700; }
+
+.choice-pill {
+  flex-direction: column;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: var(--tile);
+  border: 1.5px solid var(--line);
+  gap: 2px;
+}
+.choice-pill.selected {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 10px 0 4px;
+  color: var(--muted);
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--input-bg);
+  color: var(--ink);
+  outline: none;
+}
+
+textarea { min-height: 76px; resize: vertical; }
+input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row > * { flex: 1; }
+.row .fit { flex: 0 0 auto; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.pill.gold { background: var(--gold-soft); border-color: var(--gold); }
+.pill.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: transparent; }
+.pill.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
+.pill.bad { background: var(--bad-bg); color: var(--bad-ink); border-color: transparent; }
+
+.progress {
+  height: 8px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ink), var(--gold));
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.entry {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px;
+  margin: 9px 0;
+  background: var(--bg-alt);
+}
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.entry p {
+  margin: 6px 0;
+  font-size: 13.5px;
+  white-space: pre-line;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.check:last-child { border-bottom: none; }
+
+.check-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+}
+
+.check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. HERO, AVATAR, FEATURED PHOTOS, CALENDAR, 3D PASSPORT, BPM & AI CHAT
+   ========================================================================== */
+.noir-hero {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border: 1.5px solid var(--gold);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cover-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-cover-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.88) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.noir-hero > *:not(.hero-cover-layer):not(.hero-cover-vignette) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(184, 150, 80, 0.5);
+  font-size: 11px;
+  font-weight: 700;
+  color: #f3e6c4;
+}
+
+.avatar-box {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  background: #141416;
+  border: 2px solid var(--gold);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.avatar-pop { animation: avatarPop 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes avatarPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.09) rotate(-2deg); }
+  100% { transform: scale(1); }
+}
+
+.hero-quote {
+  margin-top: 8px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border-left: 2.5px solid var(--gold);
+  font-size: 12.5px;
+  font-style: italic;
+  color: #f4f4f5;
+}
+
+.hero-media-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.hero-media-btn {
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-media-btn.danger-ghost {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+.need-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+@media (min-width: 600px) {
+  .need-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.need-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 13px;
+  padding: 8px 9px;
+}
+
+.need-pill .n-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e4e4e7;
+  margin-bottom: 5px;
+}
+
+.need-pill .n-bar {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.need-pill .n-bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  border-radius: 99px;
+}
+
+.featured-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 520px) {
+  .featured-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.featured-add-tile {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 1.5px dashed var(--gold);
+  background: var(--tile);
+  color: var(--ink);
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  text-align: center;
+  padding: 8px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.photo-thumb {
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 1;
+  background: var(--tile);
+}
+
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.photo-inline {
+  position: relative;
+  margin-top: 8px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.photo-inline img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.photo-actions-overlay {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+}
+
+.mini-overlay-btn {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  background: rgba(10, 10, 10, 0.8);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Full Interactive Monthly Calendar */
+.full-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.full-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.full-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.fcal-day {
+  min-height: 54px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--tile);
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.fcal-day:hover { border-color: var(--gold); }
+.fcal-day.empty-pad { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+.fcal-day.is-today { border: 1.5px solid var(--gold); background: var(--gold-soft); }
+.fcal-day.is-selected { background: var(--primary); color: var(--primary-ink); border-color: var(--gold); }
+
+.fcal-day-num { font-size: 12.5px; font-weight: 800; line-height: 1.1; }
+.fcal-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 8px; }
+.fcal-dot { width: 6px; height: 6px; border-radius: 50%; }
+.fcal-dot.gold { background: var(--gold); }
+.fcal-dot.ink { background: var(--ink); }
+.fcal-day.is-selected .fcal-dot.ink { background: var(--primary-ink); }
+.fcal-dot.muted { background: var(--muted); }
+
+/* Tap-BPM Counter */
+.tap-bpm-btn {
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-ink);
+  border: 3px solid var(--gold);
+  flex-direction: column;
+  gap: 3px;
+  margin: 10px auto;
+  box-shadow: var(--shadow);
+}
+
+/* 3D Passport Card */
+.passport-stage {
+  perspective: 1100px;
+  width: 100%;
+  max-width: 440px;
+  margin: 12px auto;
+  cursor: pointer;
+}
+
+.passport-body {
+  position: relative;
+  width: 100%;
+  min-height: 248px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.passport-side {
+  width: 100%;
+  min-height: 248px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 18px;
+  border: 1.5px solid var(--gold);
+  box-shadow: var(--shadow);
+}
+
+.passport-front {
+  background: linear-gradient(135deg, #0a0a0a 0%, #19191e 65%, #262015 100%);
+  color: #ffffff;
+}
+
+.passport-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+/* AI Chat Box */
+.ai-box {
+  max-height: 310px;
+  overflow-y: auto;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-bubble {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.ai-bubble.user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.ai-bubble.bot {
+  align-self: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.toast {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary);
+  color: var(--primary-ink);
+  border: 1px solid var(--gold);
+  padding: 9px 16px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 90;
+  display: none;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+.particle-dot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 85;
+  font-size: 16px;
+  animation: particleFly 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes particleFly {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25); }
+}
+</style>
+</head>
+<body data-theme="blanco">
+
+<!-- ========================================================================
+     1. TOP BAR, THEME SWITCHER & HORIZONTAL 15-SECTION BAR
+     ======================================================================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <div class="monogram">SC</div>
+      <div style="min-width:0">
+        <div class="brand-title">Simba Club · Edición Blanco &amp; Negro</div>
+        <div class="brand-sub"><span class="gold-dot"></span><span id="topSyncStatus">Archivo Local · simbaClubBW_v4</span></div>
+      </div>
+    </div>
+
+    <div class="row fit" style="gap:6px">
+      <div class="theme-pills" role="group" aria-label="Temas visuales">
+        <button type="button" class="theme-pill active" data-theme-set="blanco">Blanco</button>
+        <button type="button" class="theme-pill" data-theme-set="negro">Negro</button>
+        <button type="button" class="theme-pill" data-theme-set="plata">Plata</button>
+      </div>
+      <button type="button" class="icon-btn" id="audioToggleBtn" title="Activar/silenciar audio">🔊</button>
+    </div>
+  </div>
+
+  <nav class="hstrip-wrap" id="topHorizontalNav" aria-label="Secciones"></nav>
+</header>
+
+<!-- ========================================================================
+     2. MAIN WORKSPACE: 15 INTERACTIVE SECTIONS
+     ======================================================================== -->
+<main class="app">
+
+  <!-- 1. INICIO -->
+  <section class="sec-page active" id="sec-inicio">
+    <div class="noir-hero">
+      <div class="hero-cover-layer hidden" id="heroCoverLayer"></div>
+      <div class="hero-cover-vignette hidden" id="heroCoverVignette"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
+        <span class="hero-tag" id="heroXpBadge">✦ Vínculo Nivel 1 · 25 XP</span>
+        <span class="hero-tag mono" id="heroIdBadge">ID: SC-2026-01</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:14px">
+        <div id="heroAvatarClick" title="Toca para saludar">
+          <img id="heroAvatarImg" class="avatar-box hidden" alt="Simba">
+          <div id="heroAvatarEmoji" class="avatar-box">🐶</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <h1 class="serif" style="margin:0;font-size:31px;line-height:1.05" id="heroTitleName">Simba</h1>
+          <div style="font-size:12.5px;color:#d4d4d8;margin-top:3px" id="heroSubtitleMeta">Criollito · Blanco crema · 2.3 kg</div>
+          <div class="hero-quote" id="heroQuoteBubble">«Explorando cada rincón de mi nuevo hogar.» 🤍</div>
+        </div>
+      </div>
+
+      <div class="hero-media-bar">
+        <button type="button" class="hero-media-btn" id="homeChangeAvatarBtn">📷 Foto Perfil</button>
+        <button type="button" class="hero-media-btn hidden" id="homeEditAvatarCropBtn">✂️ Encuadrar / Filtro</button>
+        <button type="button" class="hero-media-btn danger-ghost hidden" id="homeRemoveAvatarBtn">✕ Quitar Perfil</button>
+        <button type="button" class="hero-media-btn" id="homeChangeCoverBtn">🖼️ Portada</button>
+        <button type="button" class="hero-media-btn danger-ghost hidden" id="homeRemoveCoverBtn">✕ Quitar Portada</button>
+      </div>
+      <input type="file" id="homeAvatarFile" accept="image/*" class="hidden">
+      <input type="file" id="homeCoverFile" accept="image/*" class="hidden">
+
+      <div class="need-grid" id="wellnessBarsGrid"></div>
+      <div class="grid3" id="heroStatsRow" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>📸 Fotos Destacadas del Perfil</h2>
+          <p class="sub" style="margin-bottom:0">Añade fotos, ábrelas en lightbox o elimina cualquiera con ✕.</p>
+        </div>
+        <button type="button" class="primary sm" id="homeQuickPhotoBtn">+ Añadir foto</button>
+      </div>
+      <input type="file" id="homeQuickPhotoFile" accept="image/*" multiple class="hidden">
+      <div class="featured-strip" id="homeFeaturedStrip"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>✦ Métricas Auto-Calculadas</h2>
+        <span class="pill gold" id="heroLifeStagePill">Cachorro</span>
+      </div>
+      <div class="grid3" id="bento6VitalsGrid" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎭 Ánimo &amp; Acciones Rápidas</h2>
+      <div class="row" style="margin:10px 0" id="liveMoodRow">
+        <button type="button" class="choice-pill selected" data-mood="Juguetón" data-quote="«¡Trae mi mordedor, tengo ganas de jugar!» 🤍"><span>⚡</span><b>Juguetón</b></button>
+        <button type="button" class="choice-pill" data-mood="Mimoso" data-quote="«Un ratito de caricias suaves y compañía.» 🤍"><span>🤍</span><b>Mimoso</b></button>
+        <button type="button" class="choice-pill" data-mood="Dormilón" data-quote="«Recargando energía en mi camita tranquila.» 💤"><span>😴</span><b>Dormilón</b></button>
+        <button type="button" class="choice-pill" data-mood="Curioso" data-quote="«¡Qué olor o sonido nuevo habrá por aquí?» 🧭"><span>🧭</span><b>Curioso</b></button>
+        <button type="button" class="choice-pill" data-mood="Enérgico" data-quote="«¡Listo para practicar un comando nuevo!» ✦"><span>✦</span><b>Enérgico</b></button>
+      </div>
+
+      <div class="grid3" style="margin-top:10px">
+        <button type="button" class="soft" data-care="agua">💧 Agua Fresca</button>
+        <button type="button" class="soft" data-care="comida">🥣 Comida</button>
+        <button type="button" class="soft" data-care="siesta">💤 Siesta</button>
+        <button type="button" class="soft" data-care="cepillar">🪮 Cepillado</button>
+        <button type="button" class="primary" onclick="goSection('guias')">📘 Guías Hábitos</button>
+        <button type="button" class="gold" onclick="goSection('calendario')">📅 Calendario</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>📅 Próximos Eventos en Calendario</h2>
+        <button type="button" class="gold sm" onclick="goSection('calendario')">Ver todo →</button>
+      </div>
+      <div id="homeCalendarWidget" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>✒️ Nota Personal para Simba</h2>
+      <textarea id="personalLetterArea" placeholder="Escribe una nota para Simba..."></textarea>
+      <button type="button" class="primary" id="saveLetterBtn" style="width:100%;margin-top:9px">Guardar Nota (+10 XP)</button>
+    </div>
+  </section>
+
+  <!-- 2. CALENDARIO -->
+  <section class="sec-page" id="sec-calendario">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>📅 Calendario Mensual Sincronizado</h2>
+          <p class="sub" style="margin-bottom:0">Eventos propios, salud, crecimiento, álbum y cumpleaños/cumple-meses.</p>
+        </div>
+        <button type="button" class="gold sm" id="calTodayBtn">Hoy</button>
+      </div>
+
+      <div class="full-cal-header" style="margin-top:12px">
+        <button type="button" class="soft sm fit" id="calPrevMonthBtn">‹ Anterior</button>
+        <b class="serif" style="font-size:22px;text-transform:capitalize" id="calMonthYearTitle">Noviembre 2026</b>
+        <button type="button" class="soft sm fit" id="calNextMonthBtn">Siguiente ›</button>
+      </div>
+
+      <div class="full-cal-weekdays">
+        <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+      </div>
+      <div class="full-cal-grid" id="fullCalendarGrid"></div>
+
+      <div class="row" style="margin-top:10px;justify-content:center;gap:12px">
+        <span class="tiny"><span class="fcal-dot gold" style="display:inline-block;margin-right:4px"></span>Eventos / Salud / Cumpleaños</span>
+        <span class="tiny"><span class="fcal-dot ink" style="display:inline-block;margin-right:4px"></span>Crecimiento / Álbum</span>
+        <span class="tiny"><span class="fcal-dot muted" style="display:inline-block;margin-right:4px"></span>Paseos / Tapete</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 id="calSelectedDayHeading">📌 Agenda del Día</h2>
+        <span class="pill gold mono" id="calSelectedIsoPill">2026-11-30</span>
+      </div>
+      <div id="calSelectedDayEventsList" style="margin:10px 0"></div>
+
+      <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:10px">
+        <h3>+ Nuevo Evento en Calendario</h3>
+        <form id="calNewEventForm">
+          <div class="grid2">
+            <div><label>Título</label><input id="calEvTitle" placeholder="Ej. Refuerzo vacuna" required></div>
+            <div>
+              <label>Categoría</label>
+              <select id="calEvCat">
+                <option value="💉 Salud / Veterinario">💉 Salud / Veterinario</option>
+                <option value="🛁 Spa / Baño">🛁 Spa / Baño</option>
+                <option value="🎓 Paseo / Entrenamiento">🎓 Paseo / Entrenamiento</option>
+                <option value="🎂 Cumple / Especial">🎂 Cumple / Especial</option>
+                <option value="📌 Recordatorio">📌 Recordatorio</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid2">
+            <div><label>Fecha</label><input type="date" id="calEvDate" required></div>
+            <div><label>Hora (opcional)</label><input type="time" id="calEvTime"></div>
+          </div>
+          <label>Notas</label>
+          <input id="calEvNote" placeholder="Detalles adicionales...">
+          <button type="submit" class="primary" style="width:100%;margin-top:11px">Guardar Evento (+15 XP)</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GUÍAS HÁBITOS -->
+  <section class="sec-page" id="sec-guias">
+    <div class="card">
+      <h2>🦷 1. Evitar que Muerda Manos, Muebles o Cables</h2>
+      <p class="sub">Enfoque de refuerzo positivo y redirección: nunca golpear ni gritar.</p>
+      <div class="tile" style="margin-bottom:8px">
+        <b>Manos y tobillos al jugar:</b>
+        <div class="tiny" style="margin-top:3px">Si muerde con fuerza, di un «¡auch!» calmado o detén el juego 5 segundos (sin regaños bruscos) y pásale de inmediato un mordedor o juguete permitido. Premia cuando muerda su juguete.</div>
+      </div>
+      <div class="tile" style="margin-bottom:8px">
+        <b>Muebles, patas de mesa y esquinas:</b>
+        <div class="tiny" style="margin-top:3px">Ofrece texturas variadas (silicona, cuerda, mordedores fríos para encías) y supervisa los momentos de mayor energía. Redirige siempre a su zona de juego.</div>
+      </div>
+      <div class="tile">
+        <b>Cables eléctricos y objetos peligrosos:</b>
+        <div class="tiny" style="margin-top:3px">Eleva o canaliza cables fuera de su alcance, cubre enchufes y bloquea espacios sin supervisión. La prevención física evita accidentes graves.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🐾 2. Evitar que Rasguñe Puertas, Personas o Sofás</h2>
+      <p class="sub">Calma, límites claros y alternativas de descarga física/mental.</p>
+      <div class="tile" style="margin-bottom:8px">
+        <b>Rasguñar puertas o pedir atención:</b>
+        <div class="tiny" style="margin-top:3px">Si rasguña para que le abras o lo cargues, espera a que tenga las 4 patas en el suelo y muestre calma antes de abrir o saludar. Si rasguña para ir al tapete/exterior, llévalo directo a su zona de baño.</div>
+      </div>
+      <div class="tile" style="margin-bottom:8px">
+        <b>Saltar y rasguñar a personas:</b>
+        <div class="tiny" style="margin-top:3px">Ignora el salto (gira suavemente o cruza los brazos sin empujar con rudeza) y acarícialo/prémialo solo cuando esté tranquilo o sentado.</div>
+      </div>
+      <div class="tile">
+        <b>Sofás y mantas:</b>
+        <div class="tiny" style="margin-top:3px">Mantén uñas recortadas con cuidado, ofrece su cama cómoda y redirige si escarba por exceso de energía o aburrimiento.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧻 3. Entrenar Dónde Orinar o Defecar (Tapete o Exterior)</h2>
+      <p class="sub">Constancia de horarios, recompensa inmediata y limpieza sin olores residuales.</p>
+      <div class="tile" style="margin-bottom:8px">
+        <b>Horarios clave del día:</b>
+        <div class="tiny" style="margin-top:3px">Llévalo al tapete (o zona permitida) <b>al despertar</b>, <b>10–15 minutos después de comer o beber</b>, <b>tras jugar</b> y <b>antes de dormir</b>.</div>
+      </div>
+      <div class="tile" style="margin-bottom:8px">
+        <b>Premio en los primeros 3 segundos:</b>
+        <div class="tiny" style="margin-top:3px">Felicítalo con voz amable y dale un premio pequeño justo al terminar en el lugar correcto para que asocie el sitio con el éxito.</div>
+      </div>
+      <div class="tile">
+        <b>Limpieza enzimática &amp; sin castigos:</b>
+        <div class="tiny" style="margin-top:3px">Limpia los accidentes con limpiador enzimático (evita cloro/lejía o amoníaco que incentivan repetir en el mismo punto). Nunca lo regañes después del hecho ni le metas el hocico.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🌿 4. Rutina Diaria Tranquila y Equilibrada</h2>
+      <div class="grid2" style="margin-top:8px">
+        <div class="tile"><b>Bloques cortos</b><div class="tiny" style="margin-top:3px">Alterna 10–15 min de juego/aprendizaje con largos períodos de siesta para evitar hiperactividad por cansancio.</div></div>
+        <div class="tile"><b>Refuerzo positivo</b><div class="tiny" style="margin-top:3px">Premia los comportamientos deseados todos los días; la paciencia y la previsibilidad reducen la ansiedad.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EDAD & VITALES -->
+  <section class="sec-page" id="sec-edad">
+    <div class="card">
+      <div class="card-head">
+        <h2>🧬 Edad Humana &amp; Comparativa</h2>
+        <span class="pill gold" id="ageNowPill">~1.5 años humanos</span>
+      </div>
+      <p class="sub">Estimación orientativa combinando desarrollo de cachorro y curva epigenética canina.</p>
+      <div class="grid3" id="humanAgeCardsGrid"></div>
+
+      <h3>🎚️ Simulador Interactivo de Edad</h3>
+      <div class="row">
+        <input type="range" id="ageSimSlider" min="6" max="780" step="1" value="7">
+        <span class="pill mono fit" id="ageSimLabel">7 semanas</span>
+      </div>
+      <div class="notice" id="ageSimOutput"></div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <h2>❤️ Contador de Pulso / Respiración (Tap)</h2>
+      <p class="sub">Toca el botón al ritmo de cada latido o respiración durante 10 segundos.</p>
+      <div class="row" style="max-width:360px;margin:0 auto 8px">
+        <button type="button" class="primary sm" id="modePulseBtn">❤️ Pulso (Ref: 120–160)</button>
+        <button type="button" class="soft sm" id="modeRespBtn">🫁 Respiración (Ref: 15–30)</button>
+      </div>
+      <button type="button" class="tap-bpm-btn" id="tapCounterBtn">
+        <span class="mono" style="font-size:24px;font-weight:800" id="tapCountVal">0</span>
+        <span style="font-size:10.5px" id="tapCountSub">TOCAR (10s)</span>
+      </button>
+      <div class="row" style="max-width:320px;margin:6px auto">
+        <button type="button" class="soft sm" id="tapResetBtn">↻ Reiniciar</button>
+      </div>
+      <div class="notice hidden" id="tapResultBox" style="text-align:left"></div>
+    </div>
+  </section>
+
+  <!-- 5. PASAPORTE & FICHA -->
+  <section class="sec-page" id="sec-pasaporte">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>🪪 Pasaporte Digital 3D</h2>
+          <p class="sub" style="margin-bottom:0">Inclina en 3D y toca para girar · Incluye QR SVG y PNG.</p>
+        </div>
+        <button type="button" class="primary sm" id="downloadPassportPngBtn">⬇️ PNG</button>
+      </div>
+
+      <div class="passport-stage" id="passportStage">
+        <div class="passport-body" id="passportBody">
+          <div class="passport-side passport-front">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="hero-tag">✦ SIMBA CLUB · PASAPORTE</span>
+              <span class="mono" style="font-size:11.5px;color:#c9a75c" id="ppIdCode">SC-2026-01</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:13px;margin:10px 0">
+              <img id="ppAvatarImg" class="avatar-box hidden" style="width:80px;height:80px;border-radius:18px" alt="Simba">
+              <div id="ppAvatarEmoji" class="avatar-box" style="width:80px;height:80px;border-radius:18px;font-size:36px">🐶</div>
+              <div style="flex:1;min-width:0">
+                <div class="serif" style="font-size:28px;font-weight:700;line-height:1" id="ppName">SIMBA</div>
+                <div style="font-size:12.5px;color:#d4d4d8;margin-top:4px" id="ppMeta">Criollito · Blanco crema · Macho</div>
+                <div style="font-size:12px;color:#a1a1aa" id="ppAgeLine">Edad: ~7 semanas</div>
+                <div style="font-size:12px;color:#e4e4e7" id="ppHumanLine">Edad Humana: ~1.5 años</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(201,167,92,0.35);padding-top:8px;font-size:11.5px;color:#d4d4d8">
+              <span id="ppCity">📍 Bogotá</span>
+              <span style="color:#c9a75c">↻ Toca para ver QR</span>
+            </div>
+          </div>
+
+          <div class="passport-side passport-back">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #e5e5ec;padding-bottom:6px">
+              <b style="font-size:11.5px;letter-spacing:0.06em">CONTACTO &amp; EMERGENCIA</b>
+              <span style="font-size:11px;font-weight:800;color:#b89650">QR ID</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0">
+              <div style="font-size:12.5px;line-height:1.65;flex:1">
+                <div><b>Tutor:</b> <span id="ppOwner">—</span></div>
+                <div><b>Teléfono:</b> <span id="ppPhone">—</span></div>
+                <div><b>Veterinario:</b> <span id="ppVet">—</span></div>
+                <div><b>Ciudad:</b> <span id="ppCityBack">—</span></div>
+              </div>
+              <div id="ppQrBox" style="width:92px;height:92px;border:1.5px solid #0a0a0a;border-radius:12px;padding:4px;background:#fff;flex-shrink:0"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:11px;color:#595962">Escanea para datos de contacto</span>
+              <button type="button" class="sm" id="ppFlipBtn" onclick="event.stopPropagation()">↻ Girar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📋 Ficha Editable de Simba</h2>
+      <form id="profileForm">
+        <div class="grid2">
+          <div><label>Nombre</label><input id="pfName" required></div>
+          <div><label>Raza / Cruce</label><input id="pfBreed"></div>
+        </div>
+        <div class="grid3">
+          <div><label>Pelaje</label><input id="pfCoat"></div>
+          <div><label>Sexo</label><select id="pfSex"><option value="Macho">Macho</option><option value="Hembra">Hembra</option></select></div>
+          <div><label>Ciudad</label><input id="pfCity"></div>
+        </div>
+        <div class="grid2">
+          <div><label>Fecha de nacimiento</label><input type="date" id="pfBirth" required></div>
+          <div><label>Tutor</label><input id="pfOwner"></div>
+        </div>
+        <div class="grid2">
+          <div><label>Teléfono de emergencia</label><input type="tel" id="pfPhone"></div>
+          <div><label>Veterinario</label><input id="pfVet"></div>
+        </div>
+        <button type="submit" class="primary" style="width:100%;margin-top:12px">Guardar Ficha (+10 XP)</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6. CRECIMIENTO -->
+  <section class="sec-page" id="sec-crecimiento">
+    <div class="card">
+      <div class="card-head">
+        <h2>📈 Registro y Evolución de Crecimiento</h2>
+        <span class="pill gold" id="growthLatestPill">2.30 kg</span>
+      </div>
+      <div class="notice" id="growthEvolutionSummary">Agrega mediciones para ver la evolución de peso y altura.</div>
+
+      <form id="growthForm" style="margin-top:12px">
+        <div class="grid3">
+          <div><label>Fecha</label><input type="date" id="gDate" required></div>
+          <div><label>Peso (kg)</label><input type="number" step="0.01" min="0.1" id="gWeight" required></div>
+          <div><label>Altura (cm)</label><input type="number" step="0.5" min="0" id="gHeight"></div>
+        </div>
+        <label>Notas</label>
+        <input id="gNotes" placeholder="Observaciones del crecimiento...">
+        <button type="submit" class="primary" style="width:100%;margin-top:11px">Guardar Medición (+15 XP)</button>
+      </form>
+      <div id="growthListBox" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 7. NUTRICIÓN -->
+  <section class="sec-page" id="sec-nutricion">
+    <div class="card">
+      <h2>🧮 Calculadora de Ración y Agua Diaria</h2>
+      <div class="grid3">
+        <div><label>Peso (kg)</label><input type="number" step="0.1" min="0.3" id="nutWeight" value="2.3"></div>
+        <div><label>Edad (semanas)</label><input type="number" step="1" min="4" max="780" id="nutWeeks" value="7"></div>
+        <div><label>Kcal/kg alimento</label><input type="number" step="50" min="2500" max="5000" id="nutKcal" value="3800"></div>
+      </div>
+      <div class="notice" id="nutResultBox" style="border-left:3px solid var(--gold)"></div>
+    </div>
+
+    <div class="card">
+      <h2>🥗 Guía de Alimentos Seguros vs. Tóxicos</h2>
+      <input type="search" id="foodSearchInput" placeholder="🔍 Buscar pollo, zanahoria, manzana, chocolate, uvas, cebolla...">
+      <div class="row" style="margin:9px 0" id="foodFilterRow">
+        <button type="button" class="primary sm" data-fcat="ALL">Todos</button>
+        <button type="button" class="soft sm" data-fcat="safe">✅ Seguros</button>
+        <button type="button" class="soft sm" data-fcat="mod">⚠️ Moderación</button>
+        <button type="button" class="soft sm" data-fcat="bad">🚫 Tóxicos</button>
+      </div>
+      <div id="foodGuideList"></div>
+    </div>
+  </section>
+
+  <!-- 8. SALUD -->
+  <section class="sec-page" id="sec-salud">
+    <div class="card">
+      <h2>🩺 Vacunas, Desparasitación y Visitas Vet</h2>
+      <form id="healthForm">
+        <div class="grid2">
+          <div>
+            <label>Tipo</label>
+            <select id="hKind">
+              <option value="💉 Vacuna">💉 Vacuna</option>
+              <option value="💊 Desparasitación">💊 Desparasitación</option>
+              <option value="🩺 Visita Vet">🩺 Visita Vet</option>
+            </select>
+          </div>
+          <div><label>Nombre / Motivo</label><input id="hTitle" placeholder="Ej. Primera vacuna múltiple" required></div>
+        </div>
+        <div class="grid2">
+          <div><label>Fecha realizada</label><input type="date" id="hDate" required></div>
+          <div><label>Próxima fecha / recordatorio</label><input type="date" id="hNext"></div>
+        </div>
+        <label>Notas / Veterinaria</label>
+        <input id="hNotes" placeholder="Indicaciones, dosis...">
+        <button type="submit" class="primary" style="width:100%;margin-top:11px">Guardar Registro (+15 XP)</button>
+      </form>
+      <div id="healthRecordsList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 9. SPA & HIGIENE -->
+  <section class="sec-page" id="sec-spa">
+    <div class="card">
+      <h2>✨ Anillos de Spa &amp; Higiene</h2>
+      <p class="sub">Toca «Registrar Hoy» en cada anillo circular para actualizar el ciclo y sumar XP.</p>
+      <div class="grid2" id="spaRingsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 10. RUTINA & TAPETE -->
+  <section class="sec-page" id="sec-rutina">
+    <div class="card">
+      <div class="card-head">
+        <h2>⏰ Rutina Diaria</h2>
+        <button type="button" class="soft sm" id="routineResetBtn">↻ Reiniciar</button>
+      </div>
+      <div id="routineListBox" style="margin-top:8px"></div>
+      <form id="routineAddForm" style="display:flex;gap:8px;margin-top:10px">
+        <input id="routineNewInput" placeholder="Nueva tarea de rutina..." required>
+        <button type="submit" class="primary fit">+ Añadir</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>🧻 Registro de Tapete (Aciertos y Accidentes)</h2>
+      <div class="grid2">
+        <button type="button" class="primary" id="pottyHitBtn">🐾 Acierto (+10 XP)</button>
+        <button type="button" class="soft" id="pottyMissBtn">🧽 Accidente</button>
+      </div>
+      <div class="notice" id="pottySummaryBox"></div>
+      <div id="pottyLogList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- 11. ESCUELA -->
+  <section class="sec-page" id="sec-escuela">
+    <div class="card">
+      <h2>🎓 Escuela de Obediencia Positiva (0–100%)</h2>
+      <p class="sub">Ajusta el nivel de dominio de cada habilidad con sesiones cortas y premios.</p>
+      <div id="schoolSkillsList"></div>
+    </div>
+  </section>
+
+  <!-- 12. SONIDO -->
+  <section class="sec-page" id="sec-sonido">
+    <div class="card" style="text-align:center">
+      <h2>🔔 Estudio de Sonido (Web Audio API)</h2>
+      <p class="sub">Clicker de adiestramiento, silbato de alta frecuencia y latido rítmico.</p>
+
+      <div class="grid2" style="margin:10px 0">
+        <button type="button" class="primary" style="flex-direction:column;padding:16px" id="soundClickerBtn">
+          <span style="font-size:24px">✦</span>
+          <b>Clicker</b>
+          <span class="tiny" style="color:inherit;opacity:0.8" id="clickCounterLabel">0 clics</span>
+        </button>
+        <button type="button" class="gold" style="flex-direction:column;padding:16px" id="soundHeartbeatBtn">
+          <span style="font-size:24px">💓</span>
+          <b>Latido Rítmico</b>
+          <span class="tiny" style="color:#fff">Calma y descanso</span>
+        </button>
+      </div>
+
+      <div class="tile" style="text-align:left;margin-top:10px">
+        <div class="card-head">
+          <b>📯 Silbato de Alta Frecuencia</b>
+          <span class="pill mono" id="whistleFreqLabel">10,000 Hz</span>
+        </div>
+        <input type="range" id="whistleSlider" min="5000" max="18000" step="500" value="10000" style="margin:8px 0">
+        <button type="button" class="primary" id="soundWhistleBtn" style="width:100%">📯 Emitir Silbato</button>
+      </div>
+
+      <button type="button" class="danger" id="soundStopBtn" style="width:100%;margin-top:12px">⏹️ Detener Sonido</button>
+    </div>
+  </section>
+
+  <!-- 13. ESTUDIO & ÁLBUM -->
+  <section class="sec-page" id="sec-estudio">
+    <div class="card">
+      <h2>📷 Estudio Fotográfico B&amp;N / Filtros (Canvas)</h2>
+      <p class="sub">Sube una foto, aplica filtros, descarga PNG o guárdala en el álbum.</p>
+      <div class="row" style="margin-bottom:8px">
+        <button type="button" class="primary sm" id="canvasUploadBtn">📷 Subir Foto</button>
+        <button type="button" class="soft sm" id="canvasUseProfileBtn">🐶 Usar Foto Perfil</button>
+      </div>
+      <input type="file" id="canvasFileInput" accept="image/*" class="hidden">
+
+      <canvas id="studioCanvas" width="600" height="680" style="width:100%;max-width:390px;display:block;margin:8px auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)"></canvas>
+
+      <div class="grid3" id="canvasFilterRow">
+        <button type="button" class="choice-pill selected" data-cflt="none"><b>Color</b></button>
+        <button type="button" class="choice-pill" data-cflt="bw"><b>B&amp;N Clásico</b></button>
+        <button type="button" class="choice-pill" data-cflt="noir"><b>Noir Contraste</b></button>
+        <button type="button" class="choice-pill" data-cflt="silver"><b>Plata Suave</b></button>
+        <button type="button" class="choice-pill" data-cflt="sepia"><b>Sepia</b></button>
+        <button type="button" class="choice-pill" data-cflt="warm"><b>Cálido Oro</b></button>
+      </div>
+
+      <label>Pie de foto</label>
+      <input id="canvasCaptionInput" placeholder="Simba · Recuerdo en Blanco y Negro">
+
+      <div class="row" style="margin-top:11px">
+        <button type="button" class="primary" id="canvasDownloadBtn">⬇️ Descargar PNG</button>
+        <button type="button" class="gold" id="canvasSaveAlbumBtn">🖼️ Guardar en Álbum (+20 XP)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🖼️ Álbum de Recuerdos</h2>
+      <form id="albumForm">
+        <div class="grid2">
+          <div><label>Título</label><input id="albTitle" placeholder="Ej. Primer día con Simba" required></div>
+          <div><label>Fecha</label><input type="date" id="albDate" required></div>
+        </div>
+        <label>Descripción</label>
+        <input id="albDesc" placeholder="¿Qué ocurrió este día?">
+        <label>📷 Fotografías (múltiples)</label>
+        <input type="file" id="albFilesInput" accept="image/*" multiple>
+        <div class="photo-grid" id="albDraftPreview"></div>
+        <button type="submit" class="primary" style="width:100%;margin-top:11px">Publicar en Álbum (+20 XP)</button>
+      </form>
+      <div id="albumFeedBox" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 14. PASEOS & GASTOS -->
+  <section class="sec-page" id="sec-paseos">
+    <div class="card" style="text-align:center">
+      <h2>⏱️ Cronómetro de Paseos</h2>
+      <div class="tile" style="padding:16px">
+        <div class="mono" style="font-size:36px;font-weight:800" id="walkClockText">00:00</div>
+        <input id="walkPlaceInput" placeholder="Lugar o ruta del paseo..." style="margin:10px 0">
+        <div class="row">
+          <button type="button" class="primary" id="walkStartBtn">▶ Iniciar</button>
+          <button type="button" class="soft" id="walkPauseBtn" disabled>⏸ Pausar</button>
+          <button type="button" class="gold" id="walkFinishBtn" disabled>✓ Guardar (+15 XP)</button>
+        </div>
+      </div>
+      <div id="walkHistoryBox" style="text-align:left;margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>💳 Control de Gastos</h2>
+        <span class="pill gold mono" id="expenseTotalBadge">$0</span>
+      </div>
+      <form id="expenseForm">
+        <div class="grid3">
+          <div><label>Concepto</label><input id="expName" placeholder="Alimento, correa..." required></div>
+          <div>
+            <label>Categoría</label>
+            <select id="expCategory">
+              <option value="Alimentación">Alimentación</option>
+              <option value="Salud">Salud</option>
+              <option value="Higiene">Higiene</option>
+              <option value="Accesorios">Accesorios</option>
+            </select>
+          </div>
+          <div><label>Monto</label><input type="number" step="0.01" min="0" id="expAmount" required></div>
+        </div>
+        <button type="submit" class="primary" style="width:100%;margin-top:11px">Registrar Gasto (+10 XP)</button>
+      </form>
+      <div class="notice" id="expenseBreakdownBox"></div>
+      <div id="expenseListBox" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- 15. IA & PLAY STORE -->
+  <section class="sec-page" id="sec-iaplay">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>🤖 Simba IA (Asistente Local)</h2>
+          <p class="sub" style="margin-bottom:0">Responde sobre morder, rasguñar, tapete y los datos actuales de Simba.</p>
+        </div>
+        <button type="button" class="soft sm" id="aiResetBtn">Limpiar</button>
+      </div>
+
+      <div class="row" style="margin:10px 0" id="aiQuickPrompts">
+        <button type="button" class="soft sm" data-aiq="¿Cómo evitar que muerda manos o muebles?">🦷 Morder</button>
+        <button type="button" class="soft sm" data-aiq="¿Cómo evitar que rasguñe puertas o personas?">🐾 Rasguñar</button>
+        <button type="button" class="soft sm" data-aiq="¿Cómo enseñarle dónde orinar o hacer popó?">🧻 Tapete</button>
+        <button type="button" class="soft sm" data-aiq="¿Cuáles son los datos y edad actual de Simba?">📊 Datos Simba</button>
+      </div>
+
+      <div class="ai-box" id="aiChatBox"></div>
+
+      <form id="aiChatForm" style="display:flex;gap:8px;margin-top:10px">
+        <input id="aiQuestionInput" placeholder="Pregúntale a Simba IA..." required>
+        <button type="submit" class="primary fit">Enviar</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>📲 Publicar en Google Play Store (HTTPS + TWA / Capacitor)</h2>
+      <p class="sub">Guía práctica para empaquetar esta web app como aplicación Android (.aab) y subirla a Google Play Console.</p>
+      <div class="tile" style="margin-bottom:8px">
+        <b>Paso 1 · Alojar con HTTPS obligatorio:</b>
+        <div class="tiny" style="margin-top:3px">Sube este archivo como <code>index.html</code> a un hosting con HTTPS válido (GitHub Pages, Netlify, Vercel o Firebase Hosting). Google Play exige HTTPS para TWA y WebView.</div>
+      </div>
+      <div class="tile" style="margin-bottom:8px">
+        <b>Paso 2A · Trusted Web Activity (TWA con Bubblewrap):</b>
+        <div class="tiny" style="margin-top:3px">Instala Node.js y <code>@bubblewrap/cli</code>, ejecuta <code>bubblewrap init --manifest=https://tu-dominio.com/manifest.json</code>, configura <code>assetlinks.json</code> en <code>/.well-known/assetlinks.json</code> con la huella SHA-256 de tu clave y genera el <code>.aab</code> con <code>bubblewrap build</code>.</div>
+      </div>
+      <div class="tile">
+        <b>Paso 2B · Capacitor (App Android nativa con WebView):</b>
+        <div class="tiny" style="margin-top:3px">Crea un proyecto Capacitor, coloca <code>index.html</code> en la carpeta <code>www/</code>, ejecuta <code>npx cap add android</code> y abre en Android Studio para firmar y exportar el <b>Android App Bundle (.aab)</b> para Google Play Console.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💾 Respaldo JSON &amp; Reinicio</h2>
+      <div class="row">
+        <button type="button" class="primary" id="exportJsonBtn">⬇️ Exportar JSON</button>
+        <button type="button" class="danger" id="resetAllBtn">🗑️ Borrar Todo</button>
+      </div>
+      <label style="margin-top:12px">Importar copia de seguridad (.JSON)</label>
+      <input type="file" id="importJsonFile" accept="application/json">
+    </div>
+  </section>
+
+</main>
+
+<!-- ========================================================================
+     3. BOTTOM DOCK & 15-TILE BENTO EXPLORER DRAWER
+     ======================================================================== -->
+<footer class="bottom-dock">
+  <div class="dock-inner">
+    <button type="button" class="dock-btn active" data-dock="inicio"><span class="ico">🖤</span><span>Inicio</span></button>
+    <button type="button" class="dock-btn" data-dock="calendario"><span class="ico">📅</span><span>Calendario</span></button>
+    <button type="button" class="dock-btn explore-cta" id="openBento15Btn"><span class="ico">❖</span><span>Menú (15)</span></button>
+    <button type="button" class="dock-btn" data-dock="guias"><span class="ico">📘</span><span>Hábitos</span></button>
+    <button type="button" class="dock-btn" data-dock="estudio"><span class="ico">📷</span><span>Álbum</span></button>
+    <button type="button" class="dock-btn" data-dock="iaplay"><span class="ico">🤖</span><span>IA / Play</span></button>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="bento15Backdrop">
+  <div class="drawer-sheet">
+    <div class="card-head">
+      <div>
+        <h2 class="serif" style="font-size:24px">15 Secciones · Simba Club</h2>
+        <div class="tiny">Selecciona cualquier módulo de la aplicación</div>
+      </div>
+      <button type="button" class="icon-btn" id="closeBento15Btn">✕</button>
+    </div>
+    <div class="bento-15-grid" id="bento15Grid"></div>
+  </div>
+</div>
+
+<!-- Avatar Crop / Zoom / Filter Modal -->
+<div class="modal-bg" id="avatarModal">
+  <div class="modal-card" style="text-align:center">
+    <div class="card-head" style="margin-bottom:8px">
+      <h2>✂️ Ajustar Foto de Perfil</h2>
+      <button type="button" class="icon-btn" id="closeAvatarModalBtn">✕</button>
+    </div>
+    <canvas id="avatarCropCanvas" width="360" height="360" style="width:210px;height:210px;border-radius:28px;border:2px solid var(--gold);margin:8px auto;display:block"></canvas>
+    <label style="text-align:left">Zoom</label>
+    <input type="range" id="avatarZoomSlider" min="1" max="2.4" step="0.05" value="1">
+    <label style="text-align:left">Filtro</label>
+    <div class="grid3" id="avatarFilterOptions" style="margin-bottom:12px">
+      <button type="button" class="choice-pill selected" data-avf="none"><b>Color</b></button>
+      <button type="button" class="choice-pill" data-avf="bw"><b>Blanco &amp; Negro</b></button>
+      <button type="button" class="choice-pill" data-avf="noir"><b>Noir</b></button>
+    </div>
+    <div class="row">
+      <button type="button" class="primary" id="applyAvatarCropBtn">✓ Guardar Foto</button>
+      <button type="button" class="danger" id="removeAvatarModalBtn">✕ Quitar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="modal-bg" id="lightboxModal">
+  <div class="modal-card" style="text-align:center">
+    <div class="card-head" style="margin-bottom:10px">
+      <h2 id="lbTitle">Fotografía</h2>
+      <button type="button" class="icon-btn" id="lbCloseBtn">✕</button>
+    </div>
+    <img id="lbImg" src="" alt="Vista ampliada" style="width:100%;max-height:62vh;object-fit:contain;border-radius:14px;border:1px solid var(--line)">
+    <p id="lbCaption" class="tiny" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   1. CONFIGURACIÓN DE 15 SECCIONES, ALIMENTOS Y HABILIDADES
+   ========================================================================== */
+const SECTIONS_15 = [
+  { id: 'inicio', icon: '🖤', short: 'Inicio', label: '1. Inicio' },
+  { id: 'calendario', icon: '📅', short: 'Calendario', label: '2. Calendario' },
+  { id: 'guias', icon: '📘', short: 'Guías Hábitos', label: '3. Guías Hábitos' },
+  { id: 'edad', icon: '🧬', short: 'Edad & Vitales', label: '4. Edad & Vitales' },
+  { id: 'pasaporte', icon: '🪪', short: 'Pasaporte', label: '5. Pasaporte & Ficha' },
+  { id: 'crecimiento', icon: '📈', short: 'Crecimiento', label: '6. Crecimiento' },
+  { id: 'nutricion', icon: '🥗', short: 'Nutrición', label: '7. Nutrición' },
+  { id: 'salud', icon: '🩺', short: 'Salud', label: '8. Salud' },
+  { id: 'spa', icon: '✨', short: 'Spa', label: '9. Spa & Higiene' },
+  { id: 'rutina', icon: '🧻', short: 'Rutina', label: '10. Rutina & Tapete' },
+  { id: 'escuela', icon: '🎓', short: 'Escuela', label: '11. Escuela' },
+  { id: 'sonido', icon: '🔔', short: 'Sonido', label: '12. Sonido' },
+  { id: 'estudio', icon: '📷', short: 'Estudio & Álbum', label: '13. Estudio & Álbum' },
+  { id: 'paseos', icon: '⏱️', short: 'Paseos & Gastos', label: '14. Paseos & Gastos' },
+  { id: 'iaplay', icon: '🤖', short: 'IA & Play Store', label: '15. IA & Play Store' }
+];
+
+const FOODS_LIST = [
+  { n: 'Pollo cocido sin hueso', e: '🍗', s: 'safe', d: 'Proteína magra cocida sin piel, sal ni huesos.' },
+  { n: 'Zanahoria cruda o cocida', e: '🥕', s: 'safe', d: 'Ideal para morder en etapa de dentición y rica en fibra.' },
+  { n: 'Manzana (sin semillas)', e: '🍎', s: 'safe', d: 'En trozos pequeños; retirar siempre semillas y corazón.' },
+  { n: 'Calabaza cocida', e: '🎃', s: 'safe', d: 'Ayuda al tránsito digestivo de forma natural.' },
+  { n: 'Huevo bien cocido', e: '🥚', s: 'safe', d: 'Excelente aporte proteico bien cocinado.' },
+  { n: 'Arroz blanco cocido', e: '🍚', s: 'safe', d: 'Simple y suave, sin condimentos.' },
+  { n: 'Arándanos', e: '🫐', s: 'safe', d: 'Premio fresco bajo en calorías.' },
+  { n: 'Sandía (sin semillas)', e: '🍉', s: 'safe', d: 'Hidratante; sin pepas ni cáscara.' },
+  { n: 'Banano / Plátano', e: '🍌', s: 'mod', d: 'Porciones pequeñas ocasionales por su azúcar natural.' },
+  { n: 'Queso fresco bajo en sal', e: '🧀', s: 'mod', d: 'Cubitos pequeños si lo tolera bien.' },
+  { n: 'Yogur natural sin azúcar', e: '🥛', s: 'mod', d: 'Una cucharadita ocasional sin endulzantes.' },
+  { n: 'Chocolate', e: '🍫', s: 'bad', d: 'Tóxico para perros; evitar por completo.' },
+  { n: 'Uvas y uvas pasas', e: '🍇', s: 'bad', d: 'Tóxicas; pueden causar daño renal grave.' },
+  { n: 'Cebolla y ajo', e: '🧅', s: 'bad', d: 'Tóxicos; dañan los glóbulos rojos.' },
+  { n: 'Aguacate / Palta', e: '🥑', s: 'bad', d: 'No recomendable; contiene persina y grasa.' },
+  { n: 'Xilitol / edulcorantes', e: '🍬', s: 'bad', d: 'Altamente peligroso para perros.' },
+  { n: 'Huesos cocidos', e: '🦴', s: 'bad', d: 'Riesgo de astillarse y lastimar el tracto digestivo.' },
+  { n: 'Café, té y alcohol', e: '☕', s: 'bad', d: 'Tóxicos para su sistema nervioso y corazón.' }
+];
+
+const SPA_ITEMS = [
+  { key: 'bath', title: '🛁 Baño', days: 21 },
+  { key: 'nails', title: '✂️ Uñas', days: 15 },
+  { key: 'ears', title: '👂 Oídos', days: 14 },
+  { key: 'teeth', title: '🦷 Dientes', days: 3 }
+];
+
+/* ==========================================================================
+   2. ESTADO PERSISTENTE (simbaClubBW_v4)
+   ========================================================================== */
+const $ = id => document.getElementById(id);
+const today = () => new Date().toISOString().slice(0, 10);
+
+function daysAgoIso(n) {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+const DEFAULT_STATE = {
+  theme: 'blanco',
+  soundEnabled: true,
+  xp: 25,
+  mood: 'Juguetón',
+  quote: '«Explorando cada rincón de mi nuevo hogar.» 🤍',
+  profilePhoto: '',
+  profilePhotoRaw: '',
+  coverPhoto: '',
+  featuredPhotos: [],
+  calendarEvents: [],
+  wellness: { energia: 88, hidratacion: 76, animo: 92, descanso: 84, higiene: 90 },
+  profile: {
+    idCode: 'SC-2026-01',
+    name: 'Simba',
+    breed: 'Criollito',
+    coat: 'Blanco crema',
+    sex: 'Macho',
+    city: 'Bogotá',
+    birthDate: daysAgoIso(47),
+    owner: 'Familia Simba',
+    phone: '+57 300 000 0000',
+    vet: 'Clínica Veterinaria'
+  },
+  letter: 'Querido Simba: cada día contigo es un nuevo capítulo lleno de cariño, juegos y aprendizaje.',
+  growth: [
+    { id: 'g1', date: daysAgoIso(14), weight: '1.85', height: '19.0', notes: 'Primer control en casa' },
+    { id: 'g2', date: today(), weight: '2.30', height: '21.5', notes: 'Activo y con buen apetito' }
+  ],
+  health: [
+    { id: 'h1', kind: '💊 Desparasitación', title: 'Desparasitación inicial', date: daysAgoIso(7), next: daysAgoIso(-8), notes: 'Sin novedades' }
+  ],
+  spaDates: {
+    bath: daysAgoIso(5),
+    nails: daysAgoIso(4),
+    ears: daysAgoIso(3),
+    teeth: today()
+  },
+  routineDate: today(),
+  routine: [
+    { text: 'Despertar: llevar al tapete', done: true },
+    { text: 'Desayuno y agua fresca', done: true },
+    { text: 'Juego con mordedor (sin manos)', done: false },
+    { text: 'Salida al tapete tras comer', done: false },
+    { text: 'Sesión corta de obediencia (3 min)', done: false },
+    { text: 'Tapete antes de dormir', done: false }
+  ],
+  potty: [
+    { id: 'p1', date: daysAgoIso(1), hit: true },
+    { id: 'p2', date: today(), hit: true }
+  ],
+  clickCount: 0,
+  skills: [
+    { id: 'sk1', name: 'Responder a su nombre', desc: 'Mirar al ser llamado con voz amable.', pct: 60 },
+    { id: 'sk2', name: 'Venir al llamado', desc: 'Acudir a corta distancia con premio.', pct: 45 },
+    { id: 'sk3', name: 'Sentado (Sit)', desc: 'Sentarse antes de recibir comida o caricias.', pct: 40 },
+    { id: 'sk4', name: 'Morder solo su juguete', desc: 'Redirigir mordiscos de manos/muebles a su mordedor.', pct: 50 },
+    { id: 'sk5', name: 'Calma ante el tapete', desc: 'Usar el tapete o zona asignada con constancia.', pct: 45 }
+  ],
+  memories: [],
+  walks: [],
+  expenses: [
+    { id: 'ex1', name: 'Alimento cachorro', cat: 'Alimentación', amt: 45000 },
+    { id: 'ex2', name: 'Tapetes y mordedores', cat: 'Accesorios', amt: 32000 }
+  ],
+  aiChat: [
+    { role: 'bot', text: 'Hola 🤍 Soy Simba IA. Pregúntame cómo evitar que muerda o rasguñe, cómo entrenar el tapete o consulta los datos actuales de Simba.' }
+  ]
+};
+
+let state;
+try {
+  const raw = JSON.parse(localStorage.getItem('simbaClubBW_v4') || '{}');
+  state = {
+    ...DEFAULT_STATE,
+    ...raw,
+    profile: { ...DEFAULT_STATE.profile, ...(raw.profile || {}) },
+    wellness: { ...DEFAULT_STATE.wellness, ...(raw.wellness || {}) },
+    spaDates: { ...DEFAULT_STATE.spaDates, ...(raw.spaDates || {}) },
+    featuredPhotos: Array.isArray(raw.featuredPhotos) ? raw.featuredPhotos : [],
+    calendarEvents: Array.isArray(raw.calendarEvents) ? raw.calendarEvents : []
+  };
+  if (state.routineDate !== today()) {
+    state.routineDate = today();
+    state.routine = state.routine.map(item => ({ ...item, done: false }));
+  }
+} catch (err) {
+  state = structuredClone(DEFAULT_STATE);
+}
+
+let activeSec = 'inicio';
+let lastLevel = Math.floor((state.xp || 0) / 100) + 1;
+
+function saveState() {
+  try {
+    const json = JSON.stringify(state);
+    localStorage.setItem('simbaClubBW_v4', json);
+    $('topSyncStatus').textContent = `simbaClubBW_v4 · ${Math.round(json.length / 1024)} KB`;
+  } catch (err) {
+    toast('Almacenamiento lleno: elimina alguna foto o exporta JSON.');
+  }
+}
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function esc(s = '') {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2300);
+}
+
+function addXp(pts) {
+  state.xp = (state.xp || 0) + pts;
+  const lv = Math.floor(state.xp / 100) + 1;
+  if (lv > lastLevel) {
+    lastLevel = lv;
+    playTone('chime');
+    toast(`✦ ¡Subiste a Vínculo Nivel ${lv}!`);
+  }
+}
+
+function readCompressedImage(file, maxSide = 880, quality = 0.8) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve('');
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxSide || height > maxSide) {
+          if (width > height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+          else { width = Math.round((width * maxSide) / height); height = maxSide; }
+        }
+        const cv = document.createElement('canvas');
+        cv.width = width; cv.height = height;
+        cv.getContext('2d').drawImage(img, 0, 0, width, height);
+        resolve(cv.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// PWA Manifest Blob
+const manifestBlob = new Blob([JSON.stringify({
+  name: 'Simba Club · Edición Blanco & Negro',
+  short_name: 'Simba Club',
+  start_url: './',
+  display: 'standalone',
+  background_color: '#ffffff',
+  theme_color: '#0a0a0a'
+})], { type: 'application/manifest+json' });
+const manifestLink = document.createElement('link');
+manifestLink.rel = 'manifest';
+manifestLink.href = URL.createObjectURL(manifestBlob);
+document.head.appendChild(manifestLink);
+
+/* ==========================================================================
+   3. EDAD HUMANA Y MÉTRICAS CALCULADAS
+   ========================================================================== */
+function getSimbaMetrics(birthIso, weightKg) {
+  const b = new Date((birthIso || daysAgoIso(47)) + 'T00:00:00');
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const days = Math.max(14, Math.floor((now - b) / 86400000));
+  const weeks = +(days / 7).toFixed(1);
+  const years = days / 365.25;
+
+  let humanAge;
+  let stage;
+  if (years <= 1) {
+    humanAge = +(Math.pow(years, 0.85) * 15).toFixed(1);
+  } else if (years <= 2) {
+    humanAge = +(15 + (years - 1) * 9).toFixed(1);
+  } else {
+    humanAge = Math.round(16 * Math.log(years) + 31);
+  }
+
+  if (weeks < 16) stage = 'Cachorro Bebé';
+  else if (weeks < 26) stage = 'Cachorro Junior';
+  else if (years < 1.2) stage = 'Adolescente';
+  else if (years < 7) stage = 'Adulto';
+  else stage = 'Senior';
+
+  const w = parseFloat(weightKg) || 2.3;
+  const waterMl = Math.round(w * 65);
+  const rer = 70 * Math.pow(w, 0.75);
+  const factor = weeks < 18 ? 3.0 : weeks < 52 ? 2.0 : 1.6;
+  const foodGrams = Math.round(((rer * factor) / 3800) * 1000);
+  const meals = weeks < 14 ? 4 : weeks < 26 ? 3 : 2;
+
+  return { days, weeks, years, humanAge, stage, waterMl, foodGrams, meals };
+}
+
+/* ==========================================================================
+   4. WEB AUDIO API (CLICKER, SILBATO Y LATIDO RÍTMICO)
+   ========================================================================== */
+let audioCtx = null;
+let stopHeartbeatFn = null;
+
+function ensureAudio() {
+  if (!state.soundEnabled) return null;
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function stopAllAudio() {
+  if (stopHeartbeatFn) {
+    try { stopHeartbeatFn(); } catch (e) {}
+    stopHeartbeatFn = null;
+  }
+}
+
+function playTone(kind, hz = 10000) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+
+  if (kind === 'tap') {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(540, t);
+    g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.045);
+  } else if (kind === 'chime') {
+    [523.25, 659.25, 783.99].forEach((f, idx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(f, t + idx * 0.07);
+      g.gain.setValueAtTime(0.14, t + idx * 0.07); g.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.07 + 0.25);
+      o.connect(g); g.connect(ctx.destination); o.start(t + idx * 0.07); o.stop(t + idx * 0.07 + 0.28);
+    });
+  } else if (kind === 'clicker') {
+    [0, 0.022].forEach((off, idx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(idx === 0 ? 2800 : 2000, t + off);
+      o.frequency.exponentialRampToValueAtTime(360, t + off + 0.015);
+      g.gain.setValueAtTime(0.5, t + off); g.gain.exponentialRampToValueAtTime(0.001, t + off + 0.02);
+      o.connect(g); g.connect(ctx.destination); o.start(t + off); o.stop(t + off + 0.024);
+    });
+  } else if (kind === 'whistle') {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(hz, t);
+    g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.58);
+  }
+}
+
+function toggleHeartbeatLoop() {
+  stopAllAudio();
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const beatOnce = () => {
+    const now = ctx.currentTime;
+    [0, 0.22].forEach((off, idx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(idx === 0 ? 78 : 62, now + off);
+      o.frequency.exponentialRampToValueAtTime(38, now + off + 0.15);
+      g.gain.setValueAtTime(idx === 0 ? 0.35 : 0.22, now + off);
+      g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.18);
+      o.connect(g); g.connect(ctx.destination); o.start(now + off); o.stop(now + off + 0.2);
+    });
+  };
+  beatOnce();
+  const timer = setInterval(beatOnce, 950);
+  stopHeartbeatFn = () => clearInterval(timer);
+  toast('💓 Latido rítmico activo (pulsa Detener para parar)');
+}
+
+function burstEmojis(icons, targetEl) {
+  let x = window.innerWidth / 2, y = window.innerHeight * 0.3;
+  if (targetEl) { const r = targetEl.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+  for (let i = 0; i < 6; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'particle-dot';
+    sp.textContent = icons[i % icons.length];
+    const ang = (Math.PI * 2 * i) / 6;
+    sp.style.left = x + 'px'; sp.style.top = y + 'px';
+    sp.style.setProperty('--dx', Math.cos(ang) * 52 + 'px');
+    sp.style.setProperty('--dy', (Math.sin(ang) * 52 - 22) + 'px');
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 1060);
+  }
+}
+
+/* ==========================================================================
+   5. NAVEGACIÓN (BARRA SUPERIOR, DOCK INFERIOR Y CAJÓN BENTO 15 SECCIONES)
+   ========================================================================== */
+function renderNavBars() {
+  $('topHorizontalNav').innerHTML = SECTIONS_15.map(s => `
+    <button type="button" class="hstrip-pill ${s.id === activeSec ? 'active' : ''}" data-secnav="${s.id}">
+      ${s.icon} ${s.short}
+    </button>
+  `).join('');
+
+  $('topHorizontalNav').querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => goSection(btn.dataset.secnav);
+  });
+
+  $('bento15Grid').innerHTML = SECTIONS_15.map(s => `
+    <button type="button" class="bento-tile-btn ${s.id === activeSec ? 'active' : ''}" onclick="goSection('${s.id}')">
+      <span style="font-size:17px">${s.icon}</span>
+      <b>${s.label}</b>
+    </button>
+  `).join('');
+}
+
+window.goSection = id => {
+  activeSec = id;
+  playTone('tap');
+  document.querySelectorAll('.sec-page').forEach(p => p.classList.toggle('active', p.id === 'sec-' + id));
+  document.querySelectorAll('.dock-btn[data-dock]').forEach(b => b.classList.toggle('active', b.dataset.dock === id));
+  renderNavBars();
+  const pill = $('topHorizontalNav').querySelector('.hstrip-pill.active');
+  if (pill) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  $('bento15Backdrop').classList.remove('open');
+  if (id === 'calendario') renderFullCalendar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+document.querySelectorAll('.dock-btn[data-dock]').forEach(btn => {
+  btn.onclick = () => goSection(btn.dataset.dock);
+});
+
+$('openBento15Btn').onclick = () => { playTone('tap'); $('bento15Backdrop').classList.add('open'); };
+$('closeBento15Btn').onclick = () => $('bento15Backdrop').classList.remove('open');
+$('bento15Backdrop').onclick = e => { if (e.target === $('bento15Backdrop')) $('bento15Backdrop').classList.remove('open'); };
+
+function applyTheme(t) {
+  state.theme = t;
+  document.body.setAttribute('data-theme', t);
+  $('metaThemeColor').setAttribute('content', t === 'negro' ? '#0a0a0a' : t === 'plata' ? '#f1f1f4' : '#ffffff');
+  document.querySelectorAll('.theme-pill').forEach(p => p.classList.toggle('active', p.dataset.themeSet === t));
+}
+
+document.querySelectorAll('.theme-pill').forEach(p => {
+  p.onclick = () => { applyTheme(p.dataset.themeSet); saveState(); toast(`Tema ${p.textContent}`); };
+});
+
+$('audioToggleBtn').onclick = () => {
+  state.soundEnabled = !state.soundEnabled;
+  if (!state.soundEnabled) stopAllAudio();
+  saveState(); renderAll();
+  toast(state.soundEnabled ? '🔊 Audio activado' : '🔇 Audio silenciado');
+};
+
+/* ==========================================================================
+   6. QR VECTORIAL & RENDERIZADO GENERAL
+   ========================================================================== */
+function buildQrSvg(text, size = 84) {
+  const n = 21;
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const grid = Array.from({ length: n }, () => Array(n).fill(false));
+  const finder = (r0, c0) => {
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++)
+      grid[r0 + r][c0 + c] = (r === 0 || r === 6 || c === 0 || c === 6) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+  };
+  finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
+  let seed = Math.abs(h) || 98765;
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (!((r < 8 && c < 8) || (r < 8 && c >= n - 8) || (r >= n - 8 && c < 8))) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      grid[r][c] = ((seed >>> 24) & 1) === 1;
+    }
+  }
+  let rects = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (grid[r][c]) rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0a0a0a"/>`;
+  return `<svg viewBox="0 0 ${n} ${n}" width="${size}" height="${size}" style="display:block;width:100%;height:100%">${rects}</svg>`;
+}
+
+function renderAll() {
+  applyTheme(state.theme || 'blanco');
+  $('audioToggleBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+  const prof = state.profile;
+  const sortedGrowth = [...state.growth].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const latestWeight = parseFloat(sortedGrowth.at(-1)?.weight) || 2.3;
+  const met = getSimbaMetrics(prof.birthDate, latestWeight);
+  const lv = Math.floor((state.xp || 0) / 100) + 1;
+
+  // 1. INICIO
+  const hasAvatar = Boolean(state.profilePhoto);
+  $('heroAvatarImg').src = state.profilePhoto || '';
+  $('heroAvatarImg').classList.toggle('hidden', !hasAvatar);
+  $('heroAvatarEmoji').classList.toggle('hidden', hasAvatar);
+  $('homeEditAvatarCropBtn').classList.toggle('hidden', !hasAvatar);
+  $('homeRemoveAvatarBtn').classList.toggle('hidden', !hasAvatar);
+
+  const hasCover = Boolean(state.coverPhoto);
+  $('heroCoverLayer').style.backgroundImage = hasCover ? `url("${state.coverPhoto}")` : 'none';
+  $('heroCoverLayer').classList.toggle('hidden', !hasCover);
+  $('heroCoverVignette').classList.toggle('hidden', !hasCover);
+  $('homeRemoveCoverBtn').classList.toggle('hidden', !hasCover);
+
+  $('heroXpBadge').textContent = `✦ Nivel ${lv} · ${state.xp || 0} XP`;
+  $('heroIdBadge').textContent = `ID: ${prof.idCode || 'SC-2026-01'}`;
+  $('heroTitleName').textContent = prof.name || 'Simba';
+  $('heroSubtitleMeta').textContent = `${prof.breed} · ${prof.coat} · ${latestWeight} kg`;
+  $('heroQuoteBubble').textContent = state.quote;
+
+  const wEntries = [
+    ['Energía', state.wellness.energia],
+    ['Hidratación', state.wellness.hidratacion],
+    ['Ánimo', state.wellness.animo],
+    ['Descanso', state.wellness.descanso],
+    ['Higiene', state.wellness.higiene]
+  ];
+  $('wellnessBarsGrid').innerHTML = wEntries.map(([lbl, v]) => `
+    <div class="need-pill">
+      <div class="n-top"><span>${lbl}</span><b>${v}%</b></div>
+      <div class="n-bar"><i style="width:${v}%"></i></div>
+    </div>
+  `).join('');
+
+  $('heroStatsRow').innerHTML = `
+    <div class="tile" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#fff">
+      <b style="font-size:16px">${latestWeight} kg</b><div style="font-size:11px;color:#d4d4d8">Último peso</div>
+    </div>
+    <div class="tile" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#fff">
+      <b style="font-size:16px">${state.growth.length}</b><div style="font-size:11px;color:#d4d4d8">Registros peso</div>
+    </div>
+    <div class="tile" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#fff">
+      <b style="font-size:16px">${state.memories.length + state.featuredPhotos.length}</b><div style="font-size:11px;color:#d4d4d8">Fotos / recuerdos</div>
+    </div>
+  `;
+
+  renderFeaturedStrip();
+  renderHomeUpcomingEvents();
+
+  $('heroLifeStagePill').textContent = met.stage;
+  $('bento6VitalsGrid').innerHTML = `
+    <div class="bento-kpi"><span class="k-lbl">EDAD</span><span class="k-val">${met.weeks} sem</span><span class="k-sub">${met.days} días</span></div>
+    <div class="bento-kpi"><span class="k-lbl">EDAD HUMANA</span><span class="k-val">~${met.humanAge} años</span><span class="k-sub">${met.stage}</span></div>
+    <div class="bento-kpi"><span class="k-lbl">RACIÓN DIARIA</span><span class="k-val">${met.foodGrams} g</span><span class="k-sub">${met.meals} tomas/día</span></div>
+    <div class="bento-kpi"><span class="k-lbl">AGUA SUGERIDA</span><span class="k-val">${met.waterMl} ml</span><span class="k-sub">Agua fresca diaria</span></div>
+    <div class="bento-kpi"><span class="k-lbl">PUNTOS XP</span><span class="k-val">${state.xp} XP</span><span class="k-sub">Nivel ${lv}</span></div>
+    <div class="bento-kpi"><span class="k-lbl">TAPETE</span><span class="k-val">${state.potty.filter(x => x.hit).length}/${state.potty.length}</span><span class="k-sub">Aciertos</span></div>
+  `;
+
+  document.querySelectorAll('#liveMoodRow button').forEach(b => b.classList.toggle('selected', b.dataset.mood === state.mood));
+  if (document.activeElement !== $('personalLetterArea')) $('personalLetterArea').value = state.letter || '';
+
+  // 4. EDAD & VITALES
+  $('ageNowPill').textContent = `~${met.humanAge} años humanos`;
+  $('humanAgeCardsGrid').innerHTML = `
+    <div class="tile"><div class="tiny">Edad real</div><b>${met.weeks} semanas</b></div>
+    <div class="tile"><div class="tiny">Equivalente humano</div><b>~${met.humanAge} años</b></div>
+    <div class="tile"><div class="tiny">Etapa</div><b>${met.stage}</b></div>
+  `;
+  updateAgeSim();
+
+  // 5. PASAPORTE & FICHA
+  $('ppIdCode').textContent = prof.idCode || 'SC-2026-01';
+  $('ppAvatarImg').src = state.profilePhoto || '';
+  $('ppAvatarImg').classList.toggle('hidden', !hasAvatar);
+  $('ppAvatarEmoji').classList.toggle('hidden', hasAvatar);
+  $('ppName').textContent = (prof.name || 'SIMBA').toUpperCase();
+  $('ppMeta').textContent = `${prof.breed} · ${prof.coat} · ${prof.sex}`;
+  $('ppAgeLine').textContent = `Edad: ${met.weeks} semanas (${met.days} días)`;
+  $('ppHumanLine').textContent = `Edad Humana: ~${met.humanAge} años`;
+  $('ppCity').textContent = `📍 ${prof.city}`;
+  $('ppOwner').textContent = prof.owner;
+  $('ppPhone').textContent = prof.phone;
+  $('ppVet').textContent = prof.vet;
+  $('ppCityBack').textContent = prof.city;
+  $('ppQrBox').innerHTML = buildQrSvg(`${prof.name}|${prof.owner}|${prof.phone}|${prof.vet}`, 84);
+
+  if (document.activeElement !== $('pfName')) {
+    $('pfName').value = prof.name || '';
+    $('pfBreed').value = prof.breed || '';
+    $('pfCoat').value = prof.coat || '';
+    $('pfSex').value = prof.sex || 'Macho';
+    $('pfCity').value = prof.city || '';
+    $('pfBirth').value = prof.birthDate || daysAgoIso(47);
+    $('pfOwner').value = prof.owner || '';
+    $('pfPhone').value = prof.phone || '';
+    $('pfVet').value = prof.vet || '';
+  }
+
+  // 6. CRECIMIENTO
+  $('growthLatestPill').textContent = `${latestWeight} kg`;
+  if (sortedGrowth.length >= 2) {
+    const first = sortedGrowth[0], last = sortedGrowth.at(-1);
+    const diff = (parseFloat(last.weight) - parseFloat(first.weight)).toFixed(2);
+    $('growthEvolutionSummary').innerHTML = `Desde <b>${esc(first.date)}</b> (${esc(first.weight)} kg) hasta <b>${esc(last.date)}</b> (${esc(last.weight)} kg): variación de <b>${diff >= 0 ? '+' : ''}${diff} kg</b>.`;
+  } else {
+    $('growthEvolutionSummary').textContent = 'Agrega al menos 2 mediciones para comparar su evolución.';
+  }
+  $('growthListBox').innerHTML = sortedGrowth.slice().reverse().map(g => `
+    <div class="entry">
+      <div class="entry-head">
+        <div><b>${esc(g.date)}</b> · <span class="pill gold">${esc(g.weight)} kg</span> ${g.height ? `<span class="pill">${esc(g.height)} cm</span>` : ''}</div>
+        <button type="button" class="danger sm fit" onclick="deleteItem('growth','${g.id}')">Eliminar</button>
+      </div>
+      ${g.notes ? `<p>${esc(g.notes)}</p>` : ''}
+    </div>
+  `).join('') || '<div class="empty">Sin registros de crecimiento.</div>';
+
+  // 7. NUTRICIÓN
+  if (document.activeElement !== $('nutWeight')) $('nutWeight').value = latestWeight;
+  if (document.activeElement !== $('nutWeeks')) $('nutWeeks').value = Math.round(met.weeks);
+  calcNutrition();
+  renderFoodGuide();
+
+  // 8. SALUD
+  $('healthRecordsList').innerHTML = state.health.slice().reverse().map(h => `
+    <div class="entry">
+      <div class="entry-head">
+        <div><b>${esc(h.kind)} · ${esc(h.title)}</b><div class="tiny">Fecha: ${esc(h.date)} ${h.next ? `· Próxima: <b>${esc(h.next)}</b>` : ''}</div></div>
+        <button type="button" class="danger sm fit" onclick="deleteItem('health','${h.id}')">Eliminar</button>
+      </div>
+      ${h.notes ? `<p>${esc(h.notes)}</p>` : ''}
+    </div>
+  `).join('') || '<div class="empty">Sin registros de salud todavía.</div>';
+
+  // 9. SPA & HIGIENE
+  renderSpaRings();
+
+  // 10. RUTINA & TAPETE
+  $('routineListBox').innerHTML = state.routine.map((item, i) => `
+    <div class="check">
+      <label class="check-left" style="margin:0;cursor:pointer;color:var(--ink);font-weight:500">
+        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleRoutine(${i},this.checked)">
+        <span style="${item.done ? 'text-decoration:line-through;opacity:0.6' : ''}">${esc(item.text)}</span>
+      </label>
+      <button type="button" class="danger sm fit" onclick="deleteRoutine(${i})">✕</button>
+    </div>
+  `).join('');
+  renderPottySection();
+
+  // 11. ESCUELA
+  $('schoolSkillsList').innerHTML = state.skills.map((sk, idx) => `
+    <div class="entry">
+      <div class="entry-head"><b>🎓 ${esc(sk.name)}</b><span class="pill ${sk.pct >= 100 ? 'gold' : ''}">${sk.pct}%</span></div>
+      <div class="tiny" style="margin:4px 0 8px">${esc(sk.desc)}</div>
+      <input type="range" min="0" max="100" step="5" value="${sk.pct}" onchange="updateSkillPct(${idx},this.value)">
+    </div>
+  `).join('');
+
+  // 12. SONIDO
+  $('clickCounterLabel').textContent = `${state.clickCount || 0} clics`;
+
+  // 13. ESTUDIO & ÁLBUM
+  renderAlbumFeed();
+
+  // 14. PASEOS & GASTOS
+  $('walkHistoryBox').innerHTML = state.walks.slice().reverse().map(w => `
+    <div class="entry">
+      <div class="entry-head"><b>🦮 ${esc(w.place || 'Paseo')} · <span class="mono">${esc(w.duration)}</span></b><button type="button" class="danger sm fit" onclick="deleteItem('walks','${w.id}')">✕</button></div>
+      <div class="tiny">${esc(w.date)}</div>
+    </div>
+  `).join('') || '<div class="empty">Aún no hay paseos guardados.</div>';
+  renderExpenses();
+
+  // 15. IA & PLAY STORE
+  renderAiMessages();
+
+  // 2. CALENDARIO
+  renderFullCalendar();
+}
+
+window.deleteItem = (col, id) => {
+  state[col] = state[col].filter(x => x.id !== id);
+  saveState(); renderAll(); toast('Registro eliminado');
+};
+
+/* ==========================================================================
+   7. SECCIÓN 1: INICIO (AVATAR CROP MODAL, PORTADA, FOTOS DESTACADAS)
+   ========================================================================== */
+$('heroAvatarClick').onclick = () => {
+  const el = state.profilePhoto ? $('heroAvatarImg') : $('heroAvatarEmoji');
+  el.classList.remove('avatar-pop'); void el.offsetWidth; el.classList.add('avatar-pop');
+  playTone('chime');
+  burstEmojis(['🤍', '✦', '🐾'], $('heroAvatarClick'));
+  state.quote = '«¡Qué alegría verte! Listo para jugar o descansar.» 🤍';
+  addXp(5); saveState(); renderAll();
+};
+
+document.querySelectorAll('#liveMoodRow button').forEach(btn => {
+  btn.onclick = () => {
+    state.mood = btn.dataset.mood;
+    state.quote = btn.dataset.quote;
+    state.wellness.animo = Math.min(100, state.wellness.animo + 3);
+    playTone('tap'); saveState(); renderAll();
+  };
+});
+
+document.querySelectorAll('[data-care]').forEach(btn => {
+  btn.onclick = () => {
+    const c = btn.dataset.care;
+    if (c === 'agua') { state.wellness.hidratacion = Math.min(100, state.wellness.hidratacion + 12); state.quote = '«Agua fresca servida.» 💧'; }
+    if (c === 'comida') { state.wellness.energia = Math.min(100, state.wellness.energia + 12); state.quote = '«¡Hora de comer!» 🥣'; }
+    if (c === 'siesta') { state.wellness.descanso = Math.min(100, state.wellness.descanso + 12); state.quote = '«Siesta tranquila en marcha.» 💤'; }
+    if (c === 'cepillar') { state.wellness.higiene = Math.min(100, state.wellness.higiene + 12); state.quote = '«Cepillado suave del pelaje.» 🪮'; }
+    playTone('chime'); burstEmojis(['🤍', '✦'], btn); addXp(8); saveState(); renderAll();
+    toast('+8 XP de cuidado');
+  };
+});
+
+let cropImgObj = null, cropZoomVal = 1, cropFilterMode = 'none';
+
+function openAvatarModal(src) {
+  const img = new Image();
+  img.onload = () => {
+    cropImgObj = img; cropZoomVal = 1; cropFilterMode = 'none';
+    $('avatarZoomSlider').value = '1';
+    document.querySelectorAll('#avatarFilterOptions button').forEach(b => b.classList.toggle('selected', b.dataset.avf === 'none'));
+    paintAvatarCrop();
+    $('avatarModal').classList.add('open');
+  };
+  img.src = src;
+}
+
+function paintAvatarCrop() {
+  if (!cropImgObj) return;
+  const cv = $('avatarCropCanvas'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.save();
+  ctx.filter = cropFilterMode === 'bw' ? 'grayscale(1)'
+             : cropFilterMode === 'noir' ? 'grayscale(1) contrast(1.3)'
+             : 'none';
+  const base = Math.max(cv.width / cropImgObj.width, cv.height / cropImgObj.height);
+  const sc = base * cropZoomVal;
+  const dw = cropImgObj.width * sc, dh = cropImgObj.height * sc;
+  ctx.drawImage(cropImgObj, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+  ctx.restore();
+}
+
+$('homeChangeAvatarBtn').onclick = () => $('homeAvatarFile').click();
+$('homeAvatarFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const raw = await readCompressedImage(f, 900, 0.85);
+  state.profilePhotoRaw = raw;
+  $('homeAvatarFile').value = '';
+  openAvatarModal(raw);
+};
+$('homeEditAvatarCropBtn').onclick = () => {
+  const src = state.profilePhotoRaw || state.profilePhoto;
+  if (src) openAvatarModal(src);
+};
+$('homeRemoveAvatarBtn').onclick = () => {
+  state.profilePhoto = ''; state.profilePhotoRaw = '';
+  saveState(); renderAll(); toast('Foto de perfil quitada');
+};
+$('avatarZoomSlider').oninput = e => { cropZoomVal = parseFloat(e.target.value) || 1; paintAvatarCrop(); };
+document.querySelectorAll('#avatarFilterOptions button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#avatarFilterOptions button').forEach(x => x.classList.remove('selected'));
+    b.classList.add('selected'); cropFilterMode = b.dataset.avf; paintAvatarCrop();
+  };
+});
+$('applyAvatarCropBtn').onclick = () => {
+  state.profilePhoto = $('avatarCropCanvas').toDataURL('image/jpeg', 0.85);
+  $('avatarModal').classList.remove('open');
+  playTone('chime'); addXp(10); saveState(); renderAll(); toast('Foto de perfil guardada (+10 XP)');
+};
+$('removeAvatarModalBtn').onclick = () => {
+  state.profilePhoto = ''; state.profilePhotoRaw = '';
+  $('avatarModal').classList.remove('open');
+  saveState(); renderAll(); toast('Foto de perfil quitada');
+};
+$('closeAvatarModalBtn').onclick = () => $('avatarModal').classList.remove('open');
+
+$('homeChangeCoverBtn').onclick = () => $('homeCoverFile').click();
+$('homeCoverFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  state.coverPhoto = await readCompressedImage(f, 1100, 0.8);
+  $('homeCoverFile').value = '';
+  addXp(10); saveState(); renderAll(); toast('Portada actualizada (+10 XP)');
+};
+$('homeRemoveCoverBtn').onclick = () => { state.coverPhoto = ''; saveState(); renderAll(); toast('Portada quitada'); };
+
+$('homeQuickPhotoBtn').onclick = () => $('homeQuickPhotoFile').click();
+$('homeQuickPhotoFile').onchange = async e => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  const imgs = await Promise.all(files.map(f => readCompressedImage(f, 800, 0.78)));
+  imgs.forEach(src => state.featuredPhotos.unshift({ id: uid(), date: today(), src }));
+  $('homeQuickPhotoFile').value = '';
+  playTone('chime'); addXp(10); saveState(); renderAll(); toast('Foto destacada añadida');
+};
+window.deleteFeaturedPhoto = id => {
+  state.featuredPhotos = state.featuredPhotos.filter(x => x.id !== id);
+  saveState(); renderAll(); toast('Foto eliminada');
+};
+
+function renderFeaturedStrip() {
+  const cards = state.featuredPhotos.map(item => `
+    <div class="photo-thumb">
+      <img src="${item.src}" alt="Foto Simba" onclick="openLightbox('Foto Destacada · ${esc(item.date)}','${item.src}','')">
+      <div class="photo-actions-overlay">
+        <button type="button" class="mini-overlay-btn" onclick="deleteFeaturedPhoto('${item.id}')">✕</button>
+      </div>
+    </div>
+  `).join('');
+  $('homeFeaturedStrip').innerHTML = cards + `
+    <button type="button" class="featured-add-tile" onclick="$('homeQuickPhotoFile').click()">
+      <span style="font-size:20px">＋</span><b>Añadir</b>
+    </button>
+  `;
+}
+
+$('saveLetterBtn').onclick = () => {
+  state.letter = $('personalLetterArea').value;
+  addXp(10); saveState(); renderAll(); toast('Nota guardada (+10 XP)');
+};
+
+/* ==========================================================================
+   8. SECCIÓN 2: CALENDARIO MENSUAL SINCRONIZADO
+   ========================================================================== */
+let calMonthDate = new Date();
+calMonthDate.setDate(1);
+let calSelectedDay = today();
+$('calEvDate').value = calSelectedDay;
+
+function getSyncedEvents() {
+  const list = [];
+  const p = state.profile || {};
+
+  (state.calendarEvents || []).forEach(ev => {
+    list.push({ id: ev.id, date: ev.date, time: ev.time || '', title: ev.title, cat: ev.cat, note: ev.note || '', done: !!ev.done, dot: 'gold', custom: true });
+  });
+  (state.health || []).forEach(h => {
+    if (h.date) list.push({ date: h.date, time: '', title: `${h.kind}: ${h.title}`, cat: 'Salud', note: h.notes || '', dot: 'gold', custom: false });
+    if (h.next) list.push({ date: h.next, time: '', title: `⏰ Próximo: ${h.title}`, cat: 'Recordatorio Salud', note: h.notes || '', dot: 'gold', custom: false });
+  });
+  (state.growth || []).forEach(g => {
+    if (g.date) list.push({ date: g.date, time: '', title: `⚖️ Peso: ${g.weight} kg`, cat: 'Crecimiento', note: g.notes || '', dot: 'ink', custom: false });
+  });
+  (state.memories || []).forEach(m => {
+    if (m.date) list.push({ date: m.date, time: '', title: `📷 Recuerdo: ${m.title}`, cat: 'Álbum', note: m.desc || '', dot: 'ink', custom: false });
+  });
+  (state.walks || []).forEach(w => {
+    if (w.date) list.push({ date: w.date, time: '', title: `🦮 Paseo (${w.duration})`, cat: 'Paseos', note: w.place || '', dot: 'muted', custom: false });
+  });
+
+  if (p.birthDate) {
+    const parts = p.birthDate.split('-');
+    if (parts.length === 3) {
+      const bY = parseInt(parts[0], 10), bM = parseInt(parts[1], 10), bD = parseInt(parts[2], 10);
+      const yrs = new Set([new Date().getFullYear(), calMonthDate.getFullYear(), calMonthDate.getFullYear() + 1]);
+      yrs.forEach(yr => {
+        for (let m = 1; m <= 12; m++) {
+          const totalM = (yr - bY) * 12 + (m - bM);
+          if (totalM <= 0) continue;
+          const dMax = new Date(yr, m, 0).getDate();
+          const iso = `${yr}-${String(m).padStart(2, '0')}-${String(Math.min(bD, dMax)).padStart(2, '0')}`;
+          if (totalM % 12 === 0) {
+            list.push({ date: iso, time: '', title: `🎂 ¡Cumpleaños ${totalM / 12} de ${p.name || 'Simba'}!`, cat: 'Cumpleaños', note: '', dot: 'gold', custom: false });
+          } else if (totalM <= 12) {
+            list.push({ date: iso, time: '', title: `✦ Cumple-${totalM} mes(es) de ${p.name || 'Simba'}`, cat: 'Cumple-mes', note: '', dot: 'gold', custom: false });
+          }
+        }
+      });
+    }
+  }
+  return list;
+}
+
+function renderHomeUpcomingEvents() {
+  const nowStr = today();
+  const upcoming = getSyncedEvents()
+    .filter(e => e.date >= nowStr && !e.done)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, 3);
+
+  $('homeCalendarWidget').innerHTML = upcoming.length
+    ? upcoming.map(ev => `
+      <div class="tile" style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer" onclick="jumpToCalendarDate('${ev.date}')">
+        <div style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ev.title)}</b><div class="tiny">${esc(ev.cat)}</div></div>
+        <span class="pill gold mono fit">${ev.date === nowStr ? 'HOY' : esc(ev.date.slice(5))}</span>
+      </div>
+    `).join('')
+    : '<div class="empty">Sin eventos próximos. Agenda uno en Calendario.</div>';
+}
+
+window.jumpToCalendarDate = iso => {
+  calSelectedDay = iso;
+  const p = iso.split('-');
+  if (p.length === 3) calMonthDate = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, 1);
+  goSection('calendario');
+};
+
+function renderFullCalendar() {
+  const y = calMonthDate.getFullYear(), m = calMonthDate.getMonth();
+  $('calMonthYearTitle').textContent = calMonthDate.toLocaleDateString('es-CO', { month: 'long', year: 'numeric' });
+  const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+  const totalDays = new Date(y, m + 1, 0).getDate();
+  const todayStr = today();
+
+  const map = {};
+  getSyncedEvents().forEach(ev => {
+    if (!map[ev.date]) map[ev.date] = [];
+    map[ev.date].push(ev);
+  });
+
+  let html = '';
+  for (let i = 0; i < offset; i++) html += `<div class="fcal-day empty-pad"></div>`;
+  for (let d = 1; d <= totalDays; d++) {
+    const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const dayEvs = map[iso] || [];
+    const cls = ['fcal-day', iso === todayStr ? 'is-today' : '', iso === calSelectedDay ? 'is-selected' : ''].filter(Boolean).join(' ');
+    const dots = dayEvs.slice(0, 4).map(ev => `<span class="fcal-dot ${ev.dot || 'gold'}"></span>`).join('');
+    html += `<div class="${cls}" onclick="pickCalendarDay('${iso}')"><span class="fcal-day-num">${d}</span><div class="fcal-dots">${dots}</div></div>`;
+  }
+  $('fullCalendarGrid').innerHTML = html;
+
+  $('calSelectedIsoPill').textContent = calSelectedDay;
+  if (document.activeElement !== $('calEvDate')) $('calEvDate').value = calSelectedDay;
+  const dObj = new Date(calSelectedDay + 'T00:00:00');
+  $('calSelectedDayHeading').textContent = '📌 ' + dObj.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  const dayList = map[calSelectedDay] || [];
+  $('calSelectedDayEventsList').innerHTML = dayList.length
+    ? dayList.map(ev => `
+      <div class="entry" style="${ev.done ? 'opacity:0.6' : ''}">
+        <div class="entry-head">
+          <div><b style="${ev.done ? 'text-decoration:line-through' : ''}">${esc(ev.title)}</b><div class="tiny">${esc(ev.cat)}${ev.time ? ` · ${esc(ev.time)}` : ''}</div></div>
+          ${ev.custom ? `
+            <div class="row fit" style="gap:5px">
+              <button type="button" class="soft sm fit" onclick="toggleCalEv('${ev.id}')">${ev.done ? '↩️' : '✓'}</button>
+              <button type="button" class="danger sm fit" onclick="removeCalEv('${ev.id}')">✕</button>
+            </div>
+          ` : '<span class="pill">Auto</span>'}
+        </div>
+        ${ev.note ? `<p>${esc(ev.note)}</p>` : ''}
+      </div>
+    `).join('')
+    : '<div class="empty">No hay eventos en esta fecha.</div>';
+}
+
+window.pickCalendarDay = iso => { calSelectedDay = iso; $('calEvDate').value = iso; playTone('tap'); renderFullCalendar(); };
+$('calPrevMonthBtn').onclick = () => { calMonthDate = new Date(calMonthDate.getFullYear(), calMonthDate.getMonth() - 1, 1); playTone('tap'); renderFullCalendar(); };
+$('calNextMonthBtn').onclick = () => { calMonthDate = new Date(calMonthDate.getFullYear(), calMonthDate.getMonth() + 1, 1); playTone('tap'); renderFullCalendar(); };
+$('calTodayBtn').onclick = () => { const n = new Date(); calMonthDate = new Date(n.getFullYear(), n.getMonth(), 1); calSelectedDay = today(); $('calEvDate').value = calSelectedDay; playTone('tap'); renderFullCalendar(); };
+
+$('calNewEventForm').onsubmit = e => {
+  e.preventDefault();
+  const dt = $('calEvDate').value || calSelectedDay;
+  state.calendarEvents.push({
+    id: uid(), title: $('calEvTitle').value.trim(), cat: $('calEvCat').value,
+    date: dt, time: $('calEvTime').value, note: $('calEvNote').value.trim(), done: false
+  });
+  calSelectedDay = dt;
+  const p = dt.split('-');
+  if (p.length === 3) calMonthDate = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, 1);
+  $('calNewEventForm').reset(); $('calEvDate').value = calSelectedDay;
+  playTone('chime'); addXp(15); saveState(); renderAll(); toast('Evento guardado (+15 XP)');
+};
+
+window.toggleCalEv = id => { const ev = state.calendarEvents.find(x => x.id === id); if (ev) { ev.done = !ev.done; saveState(); renderAll(); } };
+window.removeCalEv = id => { state.calendarEvents = state.calendarEvents.filter(x => x.id !== id); saveState(); renderAll(); toast('Evento eliminado'); };
+
+/* ==========================================================================
+   9. SECCIONES 4 A 14: EDAD, PASAPORTE 3D, CRECIMIENTO, NUTRICIÓN, SALUD,
+      SPA, RUTINA & TAPETE, ESCUELA, SONIDO, ESTUDIO & ÁLBUM, PASEOS & GASTOS
+   ========================================================================== */
+function updateAgeSim() {
+  const wks = parseInt($('ageSimSlider').value, 10) || 7;
+  const yrs = wks / 52.14;
+  const hAge = yrs <= 1 ? +(Math.pow(yrs, 0.85) * 15).toFixed(1)
+             : yrs <= 2 ? +(15 + (yrs - 1) * 9).toFixed(1)
+             : Math.round(16 * Math.log(yrs) + 31);
+  $('ageSimLabel').textContent = wks < 52 ? `${wks} semanas` : `${yrs.toFixed(1)} años`;
+  $('ageSimOutput').innerHTML = `Equivale a <b>~${hAge} años humanos</b> (${wks} semanas).`;
+}
+$('ageSimSlider').oninput = updateAgeSim;
+
+// Tap Pulse / Respiration Counter
+let tapMode = 'pulse', tapHits = 0, tapStart = null, tapTicker = null;
+$('modePulseBtn').onclick = () => { tapMode = 'pulse'; $('modePulseBtn').className = 'primary sm'; $('modeRespBtn').className = 'soft sm'; resetTap(); };
+$('modeRespBtn').onclick = () => { tapMode = 'resp'; $('modeRespBtn').className = 'primary sm'; $('modePulseBtn').className = 'soft sm'; resetTap(); };
+function resetTap() {
+  clearInterval(tapTicker); tapTicker = null; tapHits = 0; tapStart = null;
+  $('tapCountVal').textContent = '0'; $('tapCountSub').textContent = 'TOCAR (10s)'; $('tapResultBox').classList.add('hidden');
+}
+$('tapResetBtn').onclick = resetTap;
+$('tapCounterBtn').onclick = () => {
+  playTone('tap');
+  if (!tapStart) {
+    tapStart = Date.now();
+    tapTicker = setInterval(() => {
+      const rem = Math.max(0, 10 - (Date.now() - tapStart) / 1000);
+      $('tapCountSub').textContent = `${rem.toFixed(1)}s`;
+      if (rem <= 0) {
+        clearInterval(tapTicker); tapTicker = null;
+        const rate = tapHits * 6;
+        const isPulse = tapMode === 'pulse';
+        const minR = isPulse ? 120 : 15, maxR = isPulse ? 160 : 30;
+        const status = rate >= minR && rate <= maxR ? '✅ Rango habitual' : '⚠️ Revisa con tu veterinario';
+        $('tapResultBox').classList.remove('hidden');
+        $('tapResultBox').innerHTML = `Medición: <b>${rate} ${isPulse ? 'LPM' : 'RPM'}</b> (Ref: ${minR}–${maxR}) · ${status}`;
+        playTone('chime');
+      }
+    }, 100);
+  }
+  tapHits++;
+  $('tapCountVal').textContent = String(tapHits);
+};
+
+// 3D Passport Flip & Tilt + PNG
+let ppFlip = false;
+$('passportStage').onclick = () => { ppFlip = !ppFlip; $('passportBody').style.transform = ppFlip ? 'rotateY(180deg)' : 'rotateY(0deg)'; };
+$('ppFlipBtn').onclick = () => { ppFlip = !ppFlip; $('passportBody').style.transform = ppFlip ? 'rotateY(180deg)' : 'rotateY(0deg)'; };
+$('passportStage').onmousemove = e => {
+  const r = $('passportStage').getBoundingClientRect();
+  const rx = ((e.clientX - r.left) / r.width - 0.5) * 14;
+  const ry = ((e.clientY - r.top) / r.height - 0.5) * -14;
+  $('passportBody').style.transform = `rotateY(${(ppFlip ? 180 : 0) + rx}deg) rotateX(${ry}deg)`;
+};
+$('passportStage').onmouseleave = () => { $('passportBody').style.transform = ppFlip ? 'rotateY(180deg)' : 'rotateY(0deg)'; };
+
+$('downloadPassportPngBtn').onclick = () => {
+  const cv = document.createElement('canvas'); cv.width = 900; cv.height = 520;
+  const ctx = cv.getContext('2d'), p = state.profile;
+  ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, 900, 520);
+  ctx.strokeStyle = '#b89650'; ctx.lineWidth = 4; ctx.strokeRect(18, 18, 864, 484);
+  ctx.fillStyle = '#b89650'; ctx.font = 'bold 20px sans-serif'; ctx.fillText(`SIMBA CLUB · ${p.idCode}`, 48, 66);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 48px Georgia, serif'; ctx.fillText((p.name || 'SIMBA').toUpperCase(), 48, 135);
+  ctx.fillStyle = '#e4e4e7'; ctx.font = '22px sans-serif';
+  ctx.fillText(`${p.breed} · ${p.coat} · ${p.sex}`, 48, 195);
+  ctx.fillText(`Tutor: ${p.owner} · Tel: ${p.phone}`, 48, 240);
+  ctx.fillText(`Veterinario: ${p.vet} · Ciudad: ${p.city}`, 48, 285);
+  const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'pasaporte-simba.png'; a.click();
+  toast('Pasaporte PNG descargado');
+};
+
+$('profileForm').onsubmit = e => {
+  e.preventDefault();
+  state.profile = {
+    ...state.profile,
+    name: $('pfName').value.trim() || 'Simba', breed: $('pfBreed').value.trim(), coat: $('pfCoat').value.trim(),
+    sex: $('pfSex').value, city: $('pfCity').value.trim(), birthDate: $('pfBirth').value,
+    owner: $('pfOwner').value.trim(), phone: $('pfPhone').value.trim(), vet: $('pfVet').value.trim()
+  };
+  addXp(10); saveState(); renderAll(); toast('Ficha guardada (+10 XP)');
+};
+
+// Growth
+$('gDate').value = today();
+$('growthForm').onsubmit = e => {
+  e.preventDefault();
+  state.growth.push({ id: uid(), date: $('gDate').value, weight: parseFloat($('gWeight').value).toFixed(2), height: $('gHeight').value, notes: $('gNotes').value.trim() });
+  $('growthForm').reset(); $('gDate').value = today();
+  addXp(15); saveState(); renderAll(); toast('Medición guardada (+15 XP)');
+};
+
+// Nutrition
+function calcNutrition() {
+  const w = parseFloat($('nutWeight').value) || 2.3;
+  const wks = parseInt($('nutWeeks').value, 10) || 7;
+  const kcalKg = parseFloat($('nutKcal').value) || 3800;
+  const rer = 70 * Math.pow(w, 0.75);
+  const mult = wks < 18 ? 3.0 : wks < 52 ? 2.0 : 1.6;
+  const grams = Math.round(((rer * mult) / kcalKg) * 1000);
+  const water = Math.round(w * 65);
+  $('nutResultBox').innerHTML = `Ración orientativa: <b>${grams} g/día</b> · Agua diaria: <b>${water} ml/día</b> (${Math.round(rer * mult)} kcal/día).`;
+}
+$('nutWeight').oninput = calcNutrition; $('nutWeeks').oninput = calcNutrition; $('nutKcal').oninput = calcNutrition;
+
+let foodCat = 'ALL';
+function renderFoodGuide() {
+  const q = ($('foodSearchInput').value || '').toLowerCase().trim();
+  const badge = { safe: ['✅ Seguro', 'ok'], mod: ['⚠️ Moderación', 'warn'], bad: ['🚫 Tóxico', 'bad'] };
+  const items = FOODS_LIST.filter(f => (foodCat === 'ALL' || f.s === foodCat) && (!q || f.n.toLowerCase().includes(q) || f.d.toLowerCase().includes(q)));
+  $('foodGuideList').innerHTML = items.map(f => {
+    const [lbl, cls] = badge[f.s];
+    return `<div class="tile" style="margin-bottom:7px"><div class="entry-head"><b>${f.e} ${esc(f.n)}</b><span class="pill ${cls}">${lbl}</span></div><div class="tiny" style="margin-top:3px">${esc(f.d)}</div></div>`;
+  }).join('') || '<div class="empty">Sin coincidencias.</div>';
+}
+$('foodSearchInput').oninput = renderFoodGuide;
+document.querySelectorAll('#foodFilterRow button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#foodFilterRow button').forEach(x => { x.className = 'soft sm'; });
+    b.className = 'primary sm'; foodCat = b.dataset.fcat; renderFoodGuide();
+  };
+});
+
+// Health
+$('hDate').value = today();
+$('healthForm').onsubmit = e => {
+  e.preventDefault();
+  state.health.push({ id: uid(), kind: $('hKind').value, title: $('hTitle').value.trim(), date: $('hDate').value, next: $('hNext').value, notes: $('hNotes').value.trim() });
+  $('healthForm').reset(); $('hDate').value = today();
+  addXp(15); saveState(); renderAll(); toast('Registro de salud guardado (+15 XP)');
+};
+
+// Spa Rings
+function renderSpaRings() {
+  const R = 32, C = 2 * Math.PI * R;
+  $('spaRingsGrid').innerHTML = SPA_ITEMS.map(sp => {
+    const last = state.spaDates[sp.key] || today();
+    const past = Math.max(0, Math.floor((new Date(today() + 'T00:00:00') - new Date(last + 'T00:00:00')) / 86400000));
+    const rem = Math.max(0, sp.days - past);
+    const off = C * (1 - Math.max(0.05, rem / sp.days));
+    return `
+      <div class="tile" style="text-align:center">
+        <b>${sp.title}</b>
+        <svg width="82" height="82" viewBox="0 0 82 82" style="display:block;margin:6px auto">
+          <circle cx="41" cy="41" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/>
+          <circle cx="41" cy="41" r="${R}" fill="none" stroke="var(--gold)" stroke-width="7" stroke-dasharray="${C}" stroke-dashoffset="${off}" stroke-linecap="round" transform="rotate(-90 41 41)"/>
+          <text x="41" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">${rem}d</text>
+        </svg>
+        <div class="tiny">Último: ${esc(last)}</div>
+        <button type="button" class="primary sm" style="width:100%;margin-top:8px" onclick="logSpa('${sp.key}','${esc(sp.title)}')">✓ Registrar Hoy (+15 XP)</button>
+      </div>
+    `;
+  }).join('');
+}
+window.logSpa = (key, title) => { state.spaDates[key] = today(); state.wellness.higiene = 100; playTone('chime'); addXp(15); saveState(); renderAll(); toast(`${title} registrado hoy`); };
+
+// Routine & Potty
+window.toggleRoutine = (i, val) => { state.routine[i].done = val; if (val) addXp(5); saveState(); renderAll(); };
+window.deleteRoutine = i => { state.routine.splice(i, 1); saveState(); renderAll(); };
+$('routineResetBtn').onclick = () => { state.routine.forEach(x => { x.done = false; }); saveState(); renderAll(); toast('Rutina reiniciada'); };
+$('routineAddForm').onsubmit = e => {
+  e.preventDefault();
+  state.routine.push({ text: $('routineNewInput').value.trim(), done: false });
+  $('routineNewInput').value = ''; saveState(); renderAll();
+};
+
+$('pottyHitBtn').onclick = () => { state.potty.push({ id: uid(), date: today(), hit: true }); playTone('chime'); burstEmojis(['🐾', '✦'], $('pottyHitBtn')); addXp(10); saveState(); renderAll(); toast('Acierto en tapete (+10 XP)'); };
+$('pottyMissBtn').onclick = () => { state.potty.push({ id: uid(), date: today(), hit: false }); saveState(); renderAll(); toast('Accidente registrado'); };
+
+function renderPottySection() {
+  const hits = state.potty.filter(x => x.hit).length;
+  const tot = state.potty.length;
+  const pct = tot ? Math.round((hits / tot) * 100) : 0;
+  $('pottySummaryBox').innerHTML = `<b>Aciertos: ${hits}/${tot} (${pct}%)</b><div class="progress" style="margin-top:6px"><i style="width:${pct}%"></i></div>`;
+  $('pottyLogList').innerHTML = state.potty.slice(-8).reverse().map(p => `
+    <div class="check"><span>${p.hit ? '🐾 Acierto en tapete' : '🧽 Accidente'} · <span class="tiny">${esc(p.date)}</span></span><button type="button" class="danger sm fit" onclick="deleteItem('potty','${p.id}')">✕</button></div>
+  `).join('');
+}
+
+// School
+window.updateSkillPct = (i, v) => { state.skills[i].pct = parseInt(v, 10); if (state.skills[i].pct >= 100) addXp(20); saveState(); renderAll(); };
+
+// Sound
+$('soundClickerBtn').onclick = () => { playTone('clicker'); state.clickCount = (state.clickCount || 0) + 1; burstEmojis(['✦'], $('soundClickerBtn')); saveState(); renderAll(); };
+$('whistleSlider').oninput = e => { $('whistleFreqLabel').textContent = `${Number(e.target.value).toLocaleString()} Hz`; };
+$('soundWhistleBtn').onclick = () => { playTone('whistle', parseInt($('whistleSlider').value, 10) || 10000); toast('📯 Silbato emitido'); };
+$('soundHeartbeatBtn').onclick = toggleHeartbeatLoop;
+$('soundStopBtn').onclick = () => { stopAllAudio(); toast('⏹️ Sonido detenido'); };
+
+// Canvas Photo Studio & Album
+$('albDate').value = today();
+let stSource = null, stFilter = 'none', draftAlbumPhotos = [];
+
+function drawStudio() {
+  const cv = $('studioCanvas'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+
+  const px = 28, py = 28, pw = cv.width - 56, ph = 510;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+
+  if (stSource) {
+    ctx.filter = stFilter === 'bw' ? 'grayscale(1)'
+               : stFilter === 'noir' ? 'grayscale(1) contrast(1.3)'
+               : stFilter === 'silver' ? 'grayscale(1) brightness(1.08) contrast(1.05)'
+               : stFilter === 'sepia' ? 'sepia(0.65)'
+               : stFilter === 'warm' ? 'sepia(0.28) saturate(1.25)'
+               : 'none';
+    const sc = Math.max(pw / stSource.width, ph / stSource.height);
+    const dw = stSource.width * sc, dh = stSource.height * sc;
+    ctx.drawImage(stSource, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+  } else {
+    ctx.fillStyle = '#0a0a0a'; ctx.fillRect(px, py, pw, ph);
+    ctx.fillStyle = '#b89650'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Sube una foto para aplicar filtros', cv.width / 2, py + ph / 2);
+  }
+  ctx.restore();
+
+  const cap = $('canvasCaptionInput').value.trim() || `${state.profile.name || 'Simba'} · Blanco & Negro`;
+  ctx.fillStyle = '#0a0a0a'; ctx.font = 'italic bold 24px Georgia, serif'; ctx.textAlign = 'center';
+  ctx.fillText(cap, cv.width / 2, 594);
+  ctx.fillStyle = '#595962'; ctx.font = '15px monospace';
+  ctx.fillText(today(), cv.width / 2, 628);
+}
+
+function loadStudioImage(src) {
+  if (!src) return toast('Primero sube una foto de perfil');
+  const img = new Image(); img.onload = () => { stSource = img; drawStudio(); }; img.src = src;
+}
+$('canvasUploadBtn').onclick = () => $('canvasFileInput').click();
+$('canvasFileInput').onchange = async e => { const f = e.target.files[0]; if (f) loadStudioImage(await readCompressedImage(f, 900, 0.85)); };
+$('canvasUseProfileBtn').onclick = () => loadStudioImage(state.profilePhoto);
+document.querySelectorAll('#canvasFilterRow button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#canvasFilterRow button').forEach(x => x.classList.remove('selected'));
+    b.classList.add('selected'); stFilter = b.dataset.cflt; drawStudio();
+  };
+});
+$('canvasCaptionInput').oninput = drawStudio;
+$('canvasDownloadBtn').onclick = () => {
+  const a = document.createElement('a'); a.href = $('studioCanvas').toDataURL('image/png'); a.download = `simba-estudio-${today()}.png`; a.click();
+  toast('PNG descargado');
+};
+$('canvasSaveAlbumBtn').onclick = () => {
+  const url = $('studioCanvas').toDataURL('image/jpeg', 0.82);
+  state.memories.push({ id: uid(), title: $('canvasCaptionInput').value.trim() || 'Foto Estudio', date: today(), desc: 'Creada en Estudio B&N', photos: [url] });
+  addXp(20); saveState(); renderAll(); toast('Guardado en el álbum (+20 XP)');
+};
+drawStudio();
+
+function renderDraftPhotos() {
+  $('albDraftPreview').innerHTML = draftAlbumPhotos.map((src, idx) => `
+    <div class="photo-thumb"><img src="${src}" alt="Borrador"><div class="photo-actions-overlay"><button type="button" class="mini-overlay-btn" onclick="removeDraftPhoto(${idx})">✕</button></div></div>
+  `).join('');
+}
+window.removeDraftPhoto = idx => { draftAlbumPhotos.splice(idx, 1); renderDraftPhotos(); };
+$('albFilesInput').onchange = async e => {
+  const arr = await Promise.all(Array.from(e.target.files || []).map(f => readCompressedImage(f, 900, 0.78)));
+  draftAlbumPhotos = [...draftAlbumPhotos, ...arr];
+  renderDraftPhotos(); $('albFilesInput').value = '';
+};
+$('albumForm').onsubmit = e => {
+  e.preventDefault();
+  if (!draftAlbumPhotos.length) return toast('Selecciona al menos una foto');
+  state.memories.push({ id: uid(), title: $('albTitle').value.trim(), date: $('albDate').value, desc: $('albDesc').value.trim(), photos: draftAlbumPhotos });
+  $('albumForm').reset(); $('albDate').value = today(); draftAlbumPhotos = []; renderDraftPhotos();
+  addXp(20); saveState(); renderAll(); toast('Recuerdo publicado (+20 XP)');
+};
+window.removeAlbumPhoto = (memId, pIdx) => {
+  const m = state.memories.find(x => x.id === memId);
+  if (m) { m.photos.splice(pIdx, 1); saveState(); renderAll(); toast('Foto eliminada'); }
+};
+function renderAlbumFeed() {
+  $('albumFeedBox').innerHTML = state.memories.slice().reverse().map(m => `
+    <article class="entry">
+      <div class="entry-head">
+        <div><b>${esc(m.title)}</b> <span class="tiny">· ${esc(m.date)}</span></div>
+        <button type="button" class="danger sm fit" onclick="deleteItem('memories','${m.id}')">Eliminar</button>
+      </div>
+      ${m.desc ? `<p>${esc(m.desc)}</p>` : ''}
+      <div class="photo-grid">
+        ${(m.photos || []).map((src, i) => `
+          <div class="photo-thumb">
+            <img src="${src}" alt="${esc(m.title)}" onclick="openLightbox('${esc(m.title)}','${src}','${esc(m.date)}')">
+            <div class="photo-actions-overlay"><button type="button" class="mini-overlay-btn" onclick="removeAlbumPhoto('${m.id}',${i})">✕</button></div>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `).join('') || '<div class="empty">Aún no hay recuerdos en el álbum.</div>';
+}
+
+window.openLightbox = (title, src, cap) => {
+  $('lbTitle').textContent = title; $('lbImg').src = src; $('lbCaption').textContent = cap;
+  $('lightboxModal').classList.add('open');
+};
+$('lbCloseBtn').onclick = () => $('lightboxModal').classList.remove('open');
+$('lightboxModal').onclick = e => { if (e.target === $('lightboxModal')) $('lightboxModal').classList.remove('open'); };
+
+// Walk Stopwatch & Expenses
+let walkSec = 0, walkTimer = null;
+function fmtWalk(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+$('walkStartBtn').onclick = () => {
+  if (walkTimer) return;
+  $('walkStartBtn').disabled = true; $('walkPauseBtn').disabled = false; $('walkFinishBtn').disabled = false;
+  walkTimer = setInterval(() => { walkSec++; $('walkClockText').textContent = fmtWalk(walkSec); }, 1000);
+};
+$('walkPauseBtn').onclick = () => { clearInterval(walkTimer); walkTimer = null; $('walkStartBtn').disabled = false; $('walkPauseBtn').disabled = true; };
+$('walkFinishBtn').onclick = () => {
+  clearInterval(walkTimer); walkTimer = null;
+  state.walks.push({ id: uid(), date: today(), duration: fmtWalk(walkSec), place: $('walkPlaceInput').value.trim() });
+  walkSec = 0; $('walkClockText').textContent = '00:00'; $('walkPlaceInput').value = '';
+  $('walkStartBtn').disabled = false; $('walkPauseBtn').disabled = true; $('walkFinishBtn').disabled = true;
+  addXp(15); saveState(); renderAll(); toast('Paseo guardado (+15 XP)');
+};
+
+function renderExpenses() {
+  const byCat = { Alimentación: 0, Salud: 0, Higiene: 0, Accesorios: 0 };
+  let total = 0;
+  state.expenses.forEach(x => { const v = parseFloat(x.amt) || 0; total += v; if (byCat[x.cat] !== undefined) byCat[x.cat] += v; });
+  $('expenseTotalBadge').textContent = `$${total.toLocaleString('es-CO')}`;
+  $('expenseBreakdownBox').innerHTML = Object.entries(byCat).map(([k, v]) => `<span class="pill" style="margin:2px">${k}: $${v.toLocaleString('es-CO')}</span>`).join('');
+  $('expenseListBox').innerHTML = state.expenses.slice().reverse().map(x => `
+    <div class="check">
+      <div><b>${esc(x.name)}</b> <span class="pill">${esc(x.cat)}</span></div>
+      <div class="row fit" style="gap:6px"><span class="mono tiny">$${Number(x.amt || 0).toLocaleString('es-CO')}</span><button type="button" class="danger sm fit" onclick="deleteItem('expenses','${x.id}')">✕</button></div>
+    </div>
+  `).join('');
+}
+$('expenseForm').onsubmit = e => {
+  e.preventDefault();
+  state.expenses.push({ id: uid(), name: $('expName').value.trim(), cat: $('expCategory').value, amt: parseFloat($('expAmount').value) || 0 });
+  $('expenseForm').reset(); addXp(10); saveState(); renderAll(); toast('Gasto registrado (+10 XP)');
+};
+
+/* ==========================================================================
+   10. SECCIÓN 15: SIMBA IA LOCAL & RESPALDO JSON
+   ========================================================================== */
+function answerSimbaAi(prompt) {
+  const q = prompt.toLowerCase();
+  const w = parseFloat([...state.growth].sort((a, b) => (a.date || '').localeCompare(b.date || '')).at(-1)?.weight) || 2.3;
+  const m = getSimbaMetrics(state.profile.birthDate, w);
+
+  if (q.includes('mord')) {
+    return `🦷 Para evitar que ${state.profile.name} muerda:\n• Redirige de inmediato hacia un mordedor o juguete seguro.\n• Evita jugar con manos o dedos y prémialo cuando muerda su juguete.\n• Si muerde con fuerza, pausa el juego unos segundos con calma sin gritar ni golpear.`;
+  }
+  if (q.includes('rasgu')) {
+    return `🐾 Para evitar que ${state.profile.name} rasguñe:\n• No premies ni abras puertas mientras rasguña; espera calma y 4 patas en el suelo.\n• Mantén sus uñas recortadas con cuidado y dale alternativas de juego y descanso.`;
+  }
+  if (q.includes('tapete') || q.includes('orin') || q.includes('popó')) {
+    return `🧻 Para enseñar dónde hacer pis o popó:\n• Llévalo al tapete al despertar, tras comer/beber y después de jugar.\n• Premia en los primeros 3 segundos al acertar y limpia accidentes con limpiador enzimático (sin castigos).`;
+  }
+  return `📊 Datos actuales de ${state.profile.name}:\n• Edad: ${m.weeks} semanas (${m.days} días) · ~${m.humanAge} años humanos (${m.stage})\n• Peso: ${w} kg · Ración orientativa: ${m.foodGrams} g/día (${m.meals} tomas) · Agua: ${m.waterMl} ml/día\n• XP: ${state.xp} · Aciertos tapete: ${state.potty.filter(x => x.hit).length}/${state.potty.length}`;
+}
+
+function renderAiMessages() {
+  const box = $('aiChatBox');
+  box.innerHTML = state.aiChat.map(msg => `<div class="ai-bubble ${msg.role === 'user' ? 'user' : 'bot'}">${esc(msg.text)}</div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+$('aiChatForm').onsubmit = e => {
+  e.preventDefault();
+  const txt = $('aiQuestionInput').value.trim();
+  if (!txt) return;
+  $('aiQuestionInput').value = '';
+  state.aiChat.push({ role: 'user', text: txt });
+  state.aiChat.push({ role: 'bot', text: answerSimbaAi(txt) });
+  playTone('chime'); saveState(); renderAiMessages();
+};
+
+document.querySelectorAll('#aiQuickPrompts button').forEach(btn => {
+  btn.onclick = () => {
+    const q = btn.dataset.aiq;
+    state.aiChat.push({ role: 'user', text: q });
+    state.aiChat.push({ role: 'bot', text: answerSimbaAi(q) });
+    playTone('tap'); saveState(); renderAiMessages();
+  };
+});
+
+$('aiResetBtn').onclick = () => { state.aiChat = [DEFAULT_STATE.aiChat[0]]; saveState(); renderAiMessages(); };
+
+$('exportJsonBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `simbaClubBW_v4-${today()}.json`; a.click();
+  toast('Respaldo JSON exportado');
+};
+
+$('importJsonFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      if (!parsed || !parsed.profile) throw new Error('Invalid');
+      state = { ...DEFAULT_STATE, ...parsed, profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) }, wellness: { ...DEFAULT_STATE.wellness, ...(parsed.wellness || {}) }, spaDates: { ...DEFAULT_STATE.spaDates, ...(parsed.spaDates || {}) } };
+      saveState(); renderAll(); toast('Respaldo importado');
+    } catch (err) { toast('Archivo JSON no válido'); }
+  };
+  r.readAsText(f);
+};
+
+$('resetAllBtn').onclick = () => {
+  state = structuredClone(DEFAULT_STATE);
+  saveState(); renderAll(); toast('Datos reiniciados a valores iniciales');
+};
+
+// Inicio
+renderNavBars();
+saveState();
+renderAll();
+</script>
+<div id="simbaLockScreen" style="position:fixed;inset:0;z-index:99999;background:#0a0a0a;color:#fafaf8;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="width:100%;max-width:360px;background:#141418;border:1px solid #282830;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.75);">
+    <div style="width:48px;height:48px;margin:0 auto 14px;border-radius:14px;background:#fafaf8;color:#0a0a0a;border:2px solid #c9a75c;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:24px;">SC</div>
+    <h2 style="margin:0 0 6px;font-size:20px;font-weight:800;">Simba Club · Acceso Privado</h2>
+    <p style="margin:0 0 20px;font-size:13px;color:#9e9ea8;">Inicia sesión para sincronizar los datos de Simba entre ambos celulares.</p>
+    <input id="simbaEmail" type="email" placeholder="Correo electrónico" style="width:100%;padding:12px;margin-bottom:10px;border-radius:12px;border:1px solid #282830;background:#0a0a0a;color:#fff;outline:none;">
+    <input id="simbaPass" type="password" placeholder="Contraseña" style="width:100%;padding:12px;margin-bottom:14px;border-radius:12px;border:1px solid #282830;background:#0a0a0a;color:#fff;outline:none;">
+    <button id="simbaLoginBtn" type="button" style="width:100%;padding:12px;border-radius:12px;border:none;background:#c9a75c;color:#fff;font-weight:800;cursor:pointer;">Entrar al Club</button>
+    <p id="simbaAuthErr" style="margin:12px 0 0;font-size:12px;color:#fca5a5;display:none;"></p>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://gstatic.com";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC7bSuMYGbH7m6fVQOWmqH39Ke9lYfp-dM",
+    authDomain: "://firebaseapp.com",
+    projectId: "simba-app-c2df1",
+    storageBucket: "simba-app-c2df1.firebasestorage.app",
+    messagingSenderId: "576808259506",
+    appId: "1:576808259506:web:3f1226e62b1bbc6c889eab",
+    measurementId: "G-E6FEG387EJ"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const STORAGE_KEY = "simbaClubBW_v4";
+  const docRef = doc(db, "simba_club", "estado_compartido");
+
+  let bloqueandoSubida = false;
+  let ultimoJsonSubido = "";
+
+  // Intercepta cada guardado de tu app y lo sube a Firebase
+  const originalSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(key, value) {
+    originalSetItem(key, value);
+    if (key === STORAGE_KEY && !bloqueandoSubida && auth.currentUser && value !== ultimoJsonSubido) {
+      ultimoJsonSubido = value;
+      setDoc(docRef, { payload: value, updatedAt: Date.now() })
+        .then(() => {
+          const el = document.getElementById("topSyncStatus");
+          if (el) el.textContent = "☁️ Sincronizado en la nube";
+        })
+        .catch(() => {
+          if (typeof toast === "function") toast("⚠️ Error al subir (revisa si subiste una foto muy pesada)");
+        });
+    }
+  };
+
+  // Botón de inicio de sesión
+  const lockScreen = document.getElementById("simbaLockScreen");
+  const errEl = document.getElementById("simbaAuthErr");
+
+  document.getElementById("simbaLoginBtn").onclick = async () => {
+    const email = document.getElementById("simbaEmail").value.trim();
+    const pass = document.getElementById("simbaPass").value;
+    errEl.style.display = "none";
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (e) {
+      errEl.textContent = "Correo o contraseña incorrectos.";
+      errEl.style.display = "block";
+    }
+  };
+
+  // Escucha de sesión y cambios en tiempo real
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      lockScreen.style.display = "none";
+      onSnapshot(docRef, (snap) => {
+        if (snap.exists()) {
+          const nubeData = snap.data().payload;
+          const localData = localStorage.getItem(STORAGE_KEY);
+          if (nubeData && nubeData !== localData) {
+            bloqueandoSubida = true;
+            ultimoJsonSubido = nubeData;
+            originalSetItem(STORAGE_KEY, nubeData);
+            try {
+              const parsed = JSON.parse(nubeData);
+              if (typeof state !== "undefined") {
+                Object.assign(state, parsed);
+                if (typeof renderAll === "function") renderAll();
+                if (typeof renderFullCalendar === "function" && typeof activeSec !== "undefined" && activeSec === "calendario") {
+                  renderFullCalendar();
+                }
+              } else {
+                location.reload();
+              }
+              const el = document.getElementById("topSyncStatus");
+              if (el) el.textContent = "☁️ Actualizado desde otro celular";
+            } catch (err) {
+              location.reload();
+            }
+            bloqueandoSubida = false;
+          }
+        } else {
+          const inicial = localStorage.getItem(STORAGE_KEY);
+          if (inicial) {
+            ultimoJsonSubido = inicial;
+            setDoc(docRef, { payload: inicial, updatedAt: Date.now() });
+          }
+        }
+      });
+    } else {
+      lockScreen.style.display = "flex";
+    }
+  });
+</script>
+
+
+<div id="simbaLockScreen" style="position:fixed;inset:0;z-index:99999;background:#0a0a0a;color:#fafaf8;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="width:100%;max-width:360px;background:#141418;border:1px solid #282830;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.75);">
+    <div style="width:48px;height:48px;margin:0 auto 14px;border-radius:14px;background:#fafaf8;color:#0a0a0a;border:2px solid #c9a75c;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:24px;">SC</div>
+    <h2 style="margin:0 0 6px;font-size:20px;font-weight:800;">Simba Club · Acceso Privado</h2>
+    <p style="margin:0 0 20px;font-size:13px;color:#9e9ea8;">Inicia sesión para sincronizar los datos de Simba entre ambos celulares.</p>
+    <input id="simbaEmail" type="email" placeholder="Correo electrónico" style="width:100%;padding:12px;margin-bottom:10px;border-radius:12px;border:1px solid #282830;background:#0a0a0a;color:#fff;outline:none;">
+    <input id="simbaPass" type="password" placeholder="Contraseña" style="width:100%;padding:12px;margin-bottom:14px;border-radius:12px;border:1px solid #282830;background:#0a0a0a;color:#fff;outline:none;">
+    <button id="simbaLoginBtn" type="button" style="width:100%;padding:12px;border-radius:12px;border:none;background:#c9a75c;color:#fff;font-weight:800;cursor:pointer;">Entrar al Club</button>
+    <p id="simbaAuthErr" style="margin:12px 0 0;font-size:12px;color:#fca5a5;display:none;"></p>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://gstatic.com";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC7bSuMYGbH7m6fVQOWmqH39Ke9lYfp-dM",
+    authDomain: "://firebaseapp.com",
+    projectId: "simba-app-c2df1",
+    storageBucket: "simba-app-c2df1.firebasestorage.app",
+    messagingSenderId: "576808259506",
+    appId: "1:576808259506:web:3f1226e62b1bbc6c889eab",
+    measurementId: "G-E6FEG387EJ"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const STORAGE_KEY = "simbaClubBW_v4";
+  const docRef = doc(db, "simba_club", "estado_compartido");
+
+  let bloqueandoSubida = false;
+  let ultimoJsonSubido = "";
+
+  // Intercepta cada guardado de tu app y lo sube a Firebase
+  const originalSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(key, value) {
+    originalSetItem(key, value);
+    if (key === STORAGE_KEY && !bloqueandoSubida && auth.currentUser && value !== ultimoJsonSubido) {
+      ultimoJsonSubido = value;
+      setDoc(docRef, { payload: value, updatedAt: Date.now() })
+        .then(() => {
+          const el = document.getElementById("topSyncStatus");
+          if (el) el.textContent = "☁️ Sincronizado en la nube";
+        })
+        .catch(() => {
+          if (typeof toast === "function") toast("⚠️ Error al subir (revisa si subiste una foto muy pesada)");
+        });
+    }
+  };
+
+  // Botón de inicio de sesión
+  const lockScreen = document.getElementById("simbaLockScreen");
+  const errEl = document.getElementById("simbaAuthErr");
+
+  document.getElementById("simbaLoginBtn").onclick = async () => {
+    const email = document.getElementById("simbaEmail").value.trim();
+    const pass = document.getElementById("simbaPass").value;
+    errEl.style.display = "none";
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (e) {
+      errEl.textContent = "Correo o contraseña incorrectos.";
+      errEl.style.display = "block";
+    }
+  };
+
+  // Escucha de sesión y cambios en tiempo real
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      lockScreen.style.display = "none";
+      onSnapshot(docRef, (snap) => {
+        if (snap.exists()) {
+          const nubeData = snap.data().payload;
+          const localData = localStorage.getItem(STORAGE_KEY);
+          if (nubeData && nubeData !== localData) {
+            bloqueandoSubida = true;
+            ultimoJsonSubido = nubeData;
+            originalSetItem(STORAGE_KEY, nubeData);
+            try {
+              const parsed = JSON.parse(nubeData);
+              if (typeof state !== "undefined") {
+                Object.assign(state, parsed);
+                if (typeof renderAll === "function") renderAll();
+                if (typeof renderFullCalendar === "function" && typeof activeSec !== "undefined" && activeSec === "calendario") {
+                  renderFullCalendar();
+                }
+              } else {
+                location.reload();
+              }
+              const el = document.getElementById("topSyncStatus");
+              if (el) el.textContent = "☁️ Actualizado desde otro celular";
+            } catch (err) {
+              location.reload();
+            }
+            bloqueandoSubida = false;
+          }
+        } else {
+          const inicial = localStorage.getItem(STORAGE_KEY);
+          if (inicial) {
+            ultimoJsonSubido = inicial;
+            setDoc(docRef, { payload: inicial, updatedAt: Date.now() });
+          }
+        }
+      });
+    } else {
+      lockScreen.style.display = "flex";
+    }
+  });
+</script>
+</body>
+</html>
