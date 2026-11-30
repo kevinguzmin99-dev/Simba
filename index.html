@@ -3224,22 +3224,9 @@ renderAll();
     }
   });
 </script>
-<!-- === BLOQUE COMPLETO SIMBA CLUB === -->
-<div id="simbaLockScreen" style="position:fixed;inset:0;z-index:99999;background:#0a0a0a;color:#fafaf8;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
-  <div style="width:100%;max-width:360px;background:#141418;border:1px solid #282830;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.75);">
-    <div style="width:48px;height:48px;margin:0 auto 14px;border-radius:14px;background:#fafaf8;color:#0a0a0a;border:2px solid #c9a75c;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:24px;">SC</div>
-    <h2 style="margin:0 0 6px;font-size:20px;font-weight:800;">Simba Club · Acceso Privado</h2>
-    <p style="margin:0 0 20px;font-size:13px;color:#9e9ea8;">Inicia sesión para sincronizar los datos de Simba entre ambos celulares.</p>
-    <input id="simbaEmail" type="email" placeholder="Correo electrónico" style="width:100%;padding:12px;margin-bottom:10px;border-radius:12px;border:1px solid #282830;background:#0a0a0a;color:#fff;outline:none;">
-    <input id="simbaPass" type="password" placeholder="Contraseña" style="width:100%;padding:12px;margin-bottom:14px;border-radius:12px;border:1px solid #282830;background:#0a0a0a;color:#fff;outline:none;">
-    <button id="simbaLoginBtn" type="button" style="width:100%;padding:12px;border-radius:12px;border:none;background:#c9a75c;color:#fff;font-weight:800;cursor:pointer;">Entrar al Club</button>
-    <p id="simbaAuthErr" style="margin:12px 0 0;font-size:12px;color:#fca5a5;display:none;"></p>
-  </div>
-</div>
-
+                <!-- === SINCRONIZACIÓN DIRECTA EN TIEMPO REAL · SIMBA CLUB === -->
 <script type="module">
   import { initializeApp } from "https://gstatic.com";
-  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://gstatic.com";
   import { getFirestore, doc, setDoc, onSnapshot } from "https://gstatic.com";
 
   const firebaseConfig = {
@@ -3253,19 +3240,18 @@ renderAll();
   };
 
   const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
   const db = getFirestore(app);
   const STORAGE_KEY = "simbaClubBW_v4";
   const docRef = doc(db, "simba_club", "estado_compartido");
 
   let bloqueandoSubida = false;
   let ultimoJsonSubido = "";
-  let unsubscribeSnapshot = null;
 
+  // Sube automáticamente cada cambio local a la nube
   const originalSetItem = localStorage.setItem.bind(localStorage);
   localStorage.setItem = function(key, value) {
     originalSetItem(key, value);
-    if (key === STORAGE_KEY && !bloqueandoSubida && auth.currentUser && value !== ultimoJsonSubido) {
+    if (key === STORAGE_KEY && !bloqueandoSubida && value !== ultimoJsonSubido) {
       ultimoJsonSubido = value;
       setDoc(docRef, { payload: value, updatedAt: Date.now() })
         .then(() => {
@@ -3273,71 +3259,42 @@ renderAll();
           if (el) el.textContent = "☁️ Sincronizado en la nube";
         })
         .catch(() => {
-          if (typeof toast === "function") toast("⚠️ Error al subir a la nube");
+          if (typeof toast === "function") toast("⚠️ Error al sincronizar");
         });
     }
   };
 
-  const lockScreen = document.getElementById("simbaLockScreen");
-  const errEl = document.getElementById("simbaAuthErr");
-  const btn = document.getElementById("simbaLoginBtn");
-
-  btn.addEventListener("click", async () => {
-    const email = document.getElementById("simbaEmail").value.trim();
-    const pass = document.getElementById("simbaPass").value;
-    errEl.style.display = "none";
-    btn.textContent = "Entrando...";
-    btn.disabled = true;
-    try {
-      await setPersistence(auth, browserLocalPersistence);
-      await signInWithEmailAndPassword(auth, email, pass);
-    } catch (err) {
-      errEl.textContent = "Error: " + (err.code || err.message);
-      errEl.style.display = "block";
-    } finally {
-      btn.textContent = "Entrar al Club";
-      btn.disabled = false;
-    }
-  });
-
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      lockScreen.style.setProperty("display", "none", "important");
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
-      unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
-        if (snap.exists()) {
-          const nubeData = snap.data().payload;
-          const localData = localStorage.getItem(STORAGE_KEY);
-          if (nubeData && nubeData !== localData) {
-            bloqueandoSubida = true;
-            ultimoJsonSubido = nubeData;
-            originalSetItem(STORAGE_KEY, nubeData);
-            try {
-              const parsed = JSON.parse(nubeData);
-              if (typeof state !== "undefined") {
-                Object.assign(state, parsed);
-                if (typeof renderAll === "function") renderAll();
-                if (typeof renderFullCalendar === "function" && typeof activeSec !== "undefined" && activeSec === "calendario") {
-                  renderFullCalendar();
-                }
-              }
-              const el = document.getElementById("topSyncStatus");
-              if (el) el.textContent = "☁️ Actualizado en tiempo real";
-            } catch (err) {
-              console.error(err);
+  // Recibe cambios del otro celular al instante
+  onSnapshot(docRef, (snap) => {
+    if (snap.exists()) {
+      const nubeData = snap.data().payload;
+      const localData = localStorage.getItem(STORAGE_KEY);
+      if (nubeData && nubeData !== localData) {
+        bloqueandoSubida = true;
+        ultimoJsonSubido = nubeData;
+        originalSetItem(STORAGE_KEY, nubeData);
+        try {
+          const parsed = JSON.parse(nubeData);
+          if (typeof state !== "undefined") {
+            Object.assign(state, parsed);
+            if (typeof renderAll === "function") renderAll();
+            if (typeof renderFullCalendar === "function" && typeof activeSec !== "undefined" && activeSec === "calendario") {
+              renderFullCalendar();
             }
-            bloqueandoSubida = false;
           }
-        } else {
-          const inicial = localStorage.getItem(STORAGE_KEY);
-          if (inicial) {
-            ultimoJsonSubido = inicial;
-            setDoc(docRef, { payload: inicial, updatedAt: Date.now() });
-          }
+          const el = document.getElementById("topSyncStatus");
+          if (el) el.textContent = "☁️ Actualizado desde otro celular";
+        } catch (err) {
+          console.error(err);
         }
-      });
+        bloqueandoSubida = false;
+      }
     } else {
-      lockScreen.style.setProperty("display", "flex", "important");
+      const inicial = localStorage.getItem(STORAGE_KEY);
+      if (inicial) {
+        ultimoJsonSubido = inicial;
+        setDoc(docRef, { payload: inicial, updatedAt: Date.now() });
+      }
     }
   });
 </script>
