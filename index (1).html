@@ -1,0 +1,1933 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Simba Club · Edición Blanco & Negro</title>
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#f7f7f7;
+  --surface-2:#eeeeee;
+  --ink:#0a0a0a;
+  --ink-soft:#383838;
+  --muted:#6d6d6d;
+  --line:#e4e4e4;
+  --line-strong:#0a0a0a;
+  --accent:#b89650;
+  --accent-soft:rgba(184,150,80,.14);
+  --card-bg:#ffffff;
+  --hero-bg:#0c0c0c;
+  --hero-fg:#ffffff;
+  --hero-muted:rgba(255,255,255,.74);
+  --bar-bg:rgba(255,255,255,.94);
+  --shadow:0 10px 28px rgba(0,0,0,.05);
+  --shadow-lg:0 22px 52px rgba(0,0,0,.16);
+  --radius-xl:26px;
+  --radius-lg:20px;
+  --radius-md:15px;
+  --radius-sm:11px;
+}
+
+body.theme-noir{
+  --bg:#0a0a0a;
+  --surface:#141414;
+  --surface-2:#1f1f1f;
+  --ink:#ffffff;
+  --ink-soft:#d8d8d8;
+  --muted:#959595;
+  --line:#262626;
+  --line-strong:#ffffff;
+  --accent:#d2b16a;
+  --accent-soft:rgba(210,177,106,.16);
+  --card-bg:#111111;
+  --hero-bg:#161616;
+  --hero-fg:#ffffff;
+  --hero-muted:rgba(255,255,255,.74);
+  --bar-bg:rgba(12,12,12,.94);
+  --shadow:0 12px 30px rgba(0,0,0,.45);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.72);
+}
+
+body.theme-silver{
+  --bg:#f2f3f5;
+  --surface:#ffffff;
+  --surface-2:#e6e8ec;
+  --ink:#111214;
+  --ink-soft:#3c3f46;
+  --muted:#686c75;
+  --line:#d8dbe0;
+  --line-strong:#111214;
+  --accent:#9e7d3b;
+  --accent-soft:rgba(158,125,59,.14);
+  --card-bg:#ffffff;
+  --hero-bg:#121316;
+  --hero-fg:#ffffff;
+  --hero-muted:rgba(255,255,255,.74);
+  --bar-bg:rgba(242,243,245,.94);
+  --shadow:0 10px 26px rgba(17,18,20,.06);
+  --shadow-lg:0 20px 48px rgba(17,18,20,.14);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease;overflow-x:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px;background:var(--surface);color:var(--ink);font-weight:650;transition:transform .14s ease,background .18s ease,border-color .18s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{border-color:var(--line-strong)}
+button:active{transform:scale(.97)}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.theme-noir button.primary{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+button.gold{background:var(--accent);color:#0a0a0a;border-color:var(--accent);font-weight:750}
+button.ghost{background:transparent;border-color:transparent}
+button.ghost:hover{background:var(--surface)}
+button.danger{background:transparent;border-color:var(--line);color:var(--ink-soft)}
+button.danger:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.app{max-width:820px;margin:0 auto;padding:14px 14px 104px}
+
+/* Top Bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 14px;flex-wrap:wrap}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:-.04em;flex-shrink:0}
+body.theme-noir .brand-mark{background:#ffffff;color:#0a0a0a}
+.brand-title{font-weight:900;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.brand-sub{font-size:11px;color:var(--muted)}
+.top-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.theme-switch{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.theme-btn{border:0;background:transparent;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;color:var(--muted)}
+.theme-btn.active{background:var(--ink);color:var(--bg)}
+body.theme-noir .theme-btn.active{background:#ffffff;color:#0a0a0a}
+
+/* Section Header Banner */
+.section-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:10px 14px;margin-bottom:12px}
+.section-bar b{font-size:14.5px;font-weight:850}
+
+/* Hero Profile Card */
+.hero{background:var(--hero-bg);color:var(--hero-fg);border-radius:var(--radius-xl);padding:22px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.hero-cover{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:0}
+.hero-cover.has-cover{opacity:.32;filter:contrast(1.06)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.88) 100%);pointer-events:none;z-index:1}
+.hero-content{position:relative;z-index:2}
+.hero-top{display:flex;gap:16px;align-items:center}
+.avatar-box{position:relative;width:102px;height:102px;border-radius:25px;background:#1a1a1a;border:2px solid rgba(255,255,255,.24);overflow:hidden;flex-shrink:0;display:grid;place-items:center;cursor:pointer}
+.avatar-box img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-glyph{font-size:38px;font-weight:900;color:#ffffff}
+.avatar-badge{position:absolute;right:6px;bottom:6px;background:rgba(10,10,10,.84);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:2px 7px;font-size:10px;font-weight:700}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#f3e5c4}
+.hero h1{margin:7px 0 4px;font-size:clamp(27px,5vw,36px);line-height:1.05;letter-spacing:-.03em;font-weight:900}
+.hero-subline{font-size:13px;color:rgba(255,255,255,.82);font-weight:500}
+.hero-quote{margin:8px 0 0;font-size:13px;font-style:italic;color:var(--hero-muted);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:7px 12px;border-radius:12px;display:inline-block}
+
+.hero-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.hero-actions button{background:rgba(255,255,255,.1);color:#ffffff;border-color:rgba(255,255,255,.18);font-size:12px;padding:8px 12px}
+.hero-actions button:hover{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+.hero-actions button.gold-pill{background:var(--accent);color:#0a0a0a;border-color:var(--accent);font-weight:800}
+
+/* Editable Identity Grid inside Hero */
+.identity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(min-width:640px){.identity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.id-cell{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:10px 12px}
+.id-cell small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.58);font-weight:700}
+.id-cell b{display:block;font-size:13.5px;font-weight:750;margin-top:2px;color:#ffffff;word-break:break-word}
+
+/* Pages & Cards */
+.page{display:none;animation:fadeIn .2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card-bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.card h2{margin:0;font-size:18px;font-weight:850;letter-spacing:-.02em}
+.card h3{margin:14px 0 6px;font-size:14.5px;font-weight:800}
+.sub{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.tiny{font-size:11.5px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:750;background:var(--surface);border:1px solid var(--line);color:var(--ink-soft)}
+.badge.gold{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+body.theme-noir .badge.gold{color:#f3d99b}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:660px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px;min-width:0}
+.tile small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.tile b{display:block;font-size:15.5px;font-weight:850;margin-top:3px;word-break:break-word}
+.tile .sub-note{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* Featured Profile Photos */
+.featured-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px;margin-top:10px}
+.feat-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:var(--surface)}
+.feat-card img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.feat-del{position:absolute;top:5px;right:5px;width:23px;height:23px;padding:0;border-radius:999px;font-size:11px;background:rgba(10,10,10,.82);color:#fff;border:1px solid rgba(255,255,255,.35)}
+
+/* Forms */
+label{display:block;font-size:12px;font-weight:750;margin:10px 0 4px;color:var(--ink-soft)}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);outline:none;transition:border-color .15s ease,background .15s ease}
+textarea{min-height:78px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);background:var(--card-bg)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>.grow{flex:1;min-width:140px}
+.actions-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.actions-row>*{flex:1;min-width:110px}
+
+.notice{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:var(--radius-sm);padding:11px 13px;font-size:12.5px;color:var(--ink-soft);margin-top:10px}
+body.theme-noir .notice{border-left-color:#ffffff}
+.empty{text-align:center;padding:22px 14px;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:var(--radius-md);margin-top:8px}
+
+.entry{border:1px solid var(--line);border-radius:var(--radius-md);padding:13px;margin:9px 0;background:var(--surface)}
+.entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.entry p{margin:7px 0 0;font-size:13.5px;color:var(--ink-soft);white-space:pre-line}
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:9px}
+.thumb-wrap{position:relative;border-radius:11px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:var(--surface-2)}
+.thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.thumb-del{position:absolute;top:4px;right:4px;width:22px;height:22px;padding:0;border-radius:999px;font-size:11px;background:rgba(10,10,10,.78);color:#fff;border:1px solid rgba(255,255,255,.3)}
+
+.check-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.check-row:last-child{border-bottom:0}
+.check-left{display:flex;align-items:flex-start;gap:10px;cursor:pointer;flex:1}
+.check-left input[type="checkbox"]{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex-shrink:0;cursor:pointer}
+.done-text{text-decoration:line-through;opacity:.5}
+
+/* Clean User-Only Calendar */
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;text-align:center}
+.cal-weekdays span{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-cell{min-height:58px;border:1px solid var(--line);border-radius:12px;padding:6px;background:var(--surface);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.cal-cell:hover{border-color:var(--line-strong)}
+.cal-cell.muted-day{opacity:.35}
+.cal-cell.is-today{border:2px solid var(--ink);font-weight:850}
+body.theme-noir .cal-cell.is-today{border-color:#ffffff}
+.cal-cell.is-selected{background:var(--accent-soft);border-color:var(--accent)}
+.cal-num{font-size:12px;font-weight:750}
+.cal-dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:4px}
+.cal-dot{width:7px;height:7px;border-radius:999px;background:var(--accent)}
+
+/* Guides & Recipes */
+.guide-card{border:1px solid var(--line);border-radius:16px;padding:15px;background:var(--surface);margin-bottom:10px}
+.guide-card h4{margin:0 0 6px;font-size:15px;font-weight:850;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-list{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-soft)}
+.guide-list li{margin-bottom:6px}
+
+/* 3D Passport */
+.passport-stage{perspective:1100px;max-width:440px;margin:10px auto}
+.passport-card{position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.8,.36,1);cursor:pointer;border-radius:22px}
+.passport-card.flipped{transform:rotateY(180deg)}
+.passport-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0b0b0b;color:#ffffff;border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:20px;box-shadow:var(--shadow-lg)}
+.passport-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between}
+.qr-box{background:#ffffff;padding:8px;border-radius:12px;display:inline-grid;place-items:center}
+
+/* Spa Rings */
+.rings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.rings-grid{grid-template-columns:repeat(4,1fr)}}
+.ring-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.ring-svg{width:76px;height:76px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:7}
+.ring-fg{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .4s ease}
+body.theme-noir .ring-fg{stroke:#ffffff}
+.ring-fg.gold{stroke:var(--accent)}
+
+/* Canvas Studio */
+.studio-canvas{width:100%;max-width:440px;aspect-ratio:1/1;border-radius:18px;border:1px solid var(--line);background:#111;display:block;margin:0 auto}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip-btn{padding:6px 11px;font-size:11.5px;border-radius:999px}
+.chip-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.theme-noir .chip-btn.active{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+
+/* AI Chat */
+.chat-box{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.msg{max-width:86%;padding:10px 13px;border-radius:15px;font-size:13px;line-height:1.45;white-space:pre-line}
+.msg.ai{align-self:flex-start;background:var(--card-bg);border:1px solid var(--line)}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--bg)}
+body.theme-noir .msg.user{background:#ffffff;color:#0a0a0a}
+
+/* Minimal 2-Item Bottom Bar (Inicio + Menú) */
+.bottom-dock{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--bar-bg);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+.dock-inner{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dock-btn{padding:10px 14px;border-radius:14px;font-size:13px;font-weight:800;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.dock-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.theme-noir .dock-btn.active{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+
+/* Organized Categorized Menu Drawer */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(4px);z-index:45;display:none;align-items:flex-end;justify-content:center}
+.drawer-backdrop.open{display:flex}
+.drawer-panel{width:100%;max-width:820px;max-height:86vh;overflow-y:auto;background:var(--bg);color:var(--ink);border-top-left-radius:26px;border-top-right-radius:26px;padding:20px 16px 32px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.menu-group{margin-top:16px}
+.menu-group-title{font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;padding-left:2px}
+.bento-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:640px){.bento-sections{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sec-tile{text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;padding:12px;border-radius:15px;background:var(--surface)}
+.sec-tile.active{border-color:var(--ink);background:var(--accent-soft)}
+.sec-tile b{font-size:13px}
+.sec-tile small{font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+
+/* Modals & Lightbox */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal-card{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:var(--card-bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow-lg)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;color:#fff}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:74vh;border-radius:16px;object-fit:contain}
+
+.toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:100;display:none;box-shadow:var(--shadow-lg);white-space:nowrap}
+body.theme-noir .toast{background:#ffffff;color:#0a0a0a}
+.hidden{display:none!important}
+
+@media(max-width:620px){
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="brand-wrap" onclick="navigateTo('home')" style="cursor:pointer">
+      <div class="brand-mark">SC</div>
+      <div>
+        <div class="brand-title">SIMBA CLUB · B&amp;W</div>
+        <div class="brand-sub" id="topSyncStatus">☁️ Conectando nube...</div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="theme-switch" role="group" aria-label="Tema visual">
+        <button class="theme-btn active" data-theme="light">Blanco</button>
+        <button class="theme-btn" data-theme="noir">Negro</button>
+        <button class="theme-btn" data-theme="silver">Plata</button>
+      </div>
+      <button class="primary" onclick="openDrawer()">☰ Menú</button>
+    </div>
+  </div>
+
+  <!-- Sub-page Navigation Banner -->
+  <div class="section-bar hidden" id="sectionBar">
+    <b id="sectionBarTitle">Sección</b>
+    <div class="row">
+      <button onclick="navigateTo('home')">← Volver a Inicio</button>
+      <button class="primary" onclick="openDrawer()">☰ Menú</button>
+    </div>
+  </div>
+
+  <!-- 1. INICIO -->
+  <section class="page active" id="page-home">
+    <header class="hero">
+      <div class="hero-cover" id="heroCover"></div>
+      <div class="hero-content">
+        <div class="hero-top">
+          <div class="avatar-box" id="avatarBox" title="Editar foto de perfil">
+            <img id="heroAvatarImg" class="hidden" alt="Foto de Simba">
+            <div id="heroAvatarGlyph" class="avatar-glyph">S</div>
+            <div class="avatar-badge">✎ Foto</div>
+          </div>
+          <div style="min-width:0;flex:1">
+            <div class="hero-tag">✦ PERFIL OFICIAL · <span id="heroIdTag">SC-2026-01</span></div>
+            <h1 id="heroName">Simba</h1>
+            <div class="hero-subline" id="heroSubline">Criollito · Blanco crema · Macho</div>
+            <div class="hero-quote" id="heroQuote">«Pequeño paso hoy, gran compañero toda la vida.»</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="gold-pill" id="btnOpenEditProfile">✎ Editar datos</button>
+          <button id="btnOpenPhotoModal">📷 Foto perfil</button>
+          <button id="btnOpenCoverModal">🖼️ Portada</button>
+          <button id="btnRemoveCoverQuick" class="hidden">✕ Quitar portada</button>
+        </div>
+
+        <div class="identity-grid" id="heroIdentityGrid"></div>
+      </div>
+    </header>
+
+    <!-- Featured Photos on Home -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>📸 Fotos Destacadas del Perfil</h2>
+          <p class="sub">Añade fotos (se optimizan automáticamente para sincronizar en ambos celulares).</p>
+        </div>
+        <button class="primary" id="btnAddFeaturedPhoto">+ Añadir foto</button>
+      </div>
+      <input type="file" id="featuredFileInput" accept="image/*" multiple class="hidden">
+      <div class="featured-strip" id="featuredStrip"></div>
+    </div>
+
+    <!-- Clean Age & Care Summary -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>✦ Resumen de Edad y Cuidado</h2>
+          <p class="sub">Calculado automáticamente con su fecha de nacimiento o edad aproximada.</p>
+        </div>
+        <span class="badge gold" id="ageStageBadge">Cachorro</span>
+      </div>
+      <div class="grid4" id="homeSummaryTiles"></div>
+    </div>
+
+    <!-- Personal Love Note -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>💌 Nota personal para Simba</h2>
+          <p class="sub">Un espacio íntimo para escribir recuerdos, dedicatorias o promesas.</p>
+        </div>
+      </div>
+      <textarea id="loveNote" placeholder="Escribe aquí una dedicatoria o recuerdo especial..."></textarea>
+      <div class="actions-row">
+        <button class="primary" id="btnSaveNote">Guardar nota</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CALENDARIO -->
+  <section class="page" id="page-calendar">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>📅 Mi Calendario de Simba</h2>
+          <p class="sub">Un calendario limpio donde solo aparecen las citas, fechas y notas que tú agregues.</p>
+        </div>
+        <div class="row">
+          <button id="calPrev">‹ Mes</button>
+          <button id="calToday">Hoy</button>
+          <button id="calNext">Mes ›</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <b id="calMonthTitle" style="font-size:16px;text-transform:capitalize"></b>
+        <span class="tiny">Toca un día para ver o agregar eventos</span>
+      </div>
+      <div class="cal-weekdays">
+        <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="calSelectedTitle">Eventos del día</h2>
+      <p class="sub">Solo se muestran los eventos programados para esta fecha.</p>
+      <div id="calDayEvents" style="margin-top:8px"></div>
+
+      <form id="calEventForm" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+        <h3>Agregar nuevo evento en este día</h3>
+        <div class="grid2">
+          <div>
+            <label for="evDate">Fecha</label>
+            <input type="date" id="evDate" required>
+          </div>
+          <div>
+            <label for="evTime">Hora (opcional)</label>
+            <input type="time" id="evTime">
+          </div>
+        </div>
+        <label for="evTitle">¿Qué quieres anotar?</label>
+        <input type="text" id="evTitle" placeholder="Ej. Cita veterinaria, baño, comprar concentrado..." required>
+        <label for="evNotes">Detalles o notas (opcional)</label>
+        <input type="text" id="evNotes" placeholder="Dirección, recordatorio o indicaciones">
+        <div class="actions-row">
+          <button type="submit" class="primary">Guardar en mi calendario</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. GUÍAS DE CONDUCTA -->
+  <section class="page" id="page-guides">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>🐾 Guías de Conducta y Educación Positiva</h2>
+          <p class="sub">Consejos claros para que aprenda a no morder, no rasguñar y orinar donde debe.</p>
+        </div>
+        <span class="badge gold">Sin castigos</span>
+      </div>
+
+      <div class="guide-card">
+        <h4>1. Cómo lograr que orine y defeque donde debe (tapete o exterior)</h4>
+        <ul class="guide-list">
+          <li><b>Los 4 momentos clave:</b> llévalo siempre a su tapete <b>al despertar</b>, <b>10 a 20 min después de comer o beber</b>, <b>justo después de jugar</b> y <b>antes de dormir</b>.</li>
+          <li><b>Palabra señal:</b> cuando olfatee en círculos, llévalo con calma y usa una palabra corta (ej. <i>"pipí"</i>).</li>
+          <li><b>Premio inmediato (0–2 segundos):</b> apenas termine en el sitio correcto, felicítalo y dale un premio pequeño.</li>
+          <li><b>Si ocurre un accidente:</b> nunca lo regañes ni acerques su hocico; limpia con limpiador enzimático.</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h4>2. Cómo evitar que muerda manos, tobillos, ropa o muebles</h4>
+        <ul class="guide-list">
+          <li><b>Técnica "Estatua y Cambio":</b> si muerde tu mano o ropa, quédate quieto 5–10 segundos sin gritar ni jalar y dale un mordedor permitido en cuanto suelte.</li>
+          <li><b>Alivio en dentición:</b> ofrece mordedores de caucho suave o paño húmedo refrigerado supervisado.</li>
+          <li><b>No juegues con las manos desnudas:</b> usa juguetes con cuerda o peluche para crear distancia segura.</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h4>3. Cómo evitar que rasguñe puertas, piernas o muebles</h4>
+        <ul class="guide-list">
+          <li><b>No premies el rasguño con atención:</b> espera a que tenga las 4 patas en el suelo antes de abrir o saludarlo.</li>
+          <li><b>Cansancio mental con olfato:</b> esconde croquetas en una toalla enrollada para canalizar su energía.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. RECETAS CASERAS -->
+  <section class="page" id="page-recipes">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>🥣 Recetas Caseras y Premios Saludables</h2>
+          <p class="sub">Preparaciones sencillas, sin sal, azúcar ni condimentos.</p>
+        </div>
+        <span class="badge gold">100% Aptas</span>
+      </div>
+      <div class="guide-card">
+        <h4>1. Premios blandos de pollo y zanahoria <span class="badge">Entrenamiento</span></h4>
+        <ul class="guide-list">
+          <li><b>Ingredientes:</b> 100 g de pechuga de pollo sin piel ni hueso, 1/2 zanahoria rallada y 2 cdas de avena triturada.</li>
+          <li><b>Preparación:</b> cocina el pollo y zanahoria solo en agua, mezcla con la avena, forma bolitas diminutas y hornea 12 min a 180 °C.</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h4>2. Puré calmante de calabaza y manzana <span class="badge">Digestivo</span></h4>
+        <ul class="guide-list">
+          <li><b>Ingredientes:</b> 3 cdas de calabaza cocida al vapor y 2 cdas de manzana pelada sin semillas rallada.</li>
+          <li><b>Preparación:</b> mezcla tibio hasta obtener puré suave y ofrece 1 cucharadita como premio.</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h4>3. Heladitos de caldo natural para encías <span class="badge">Dentición</span></h4>
+        <ul class="guide-list">
+          <li><b>Ingredientes:</b> caldo natural de pollo hervido solo en agua (sin sal ni cebolla) y trocitos diminutos de zanahoria cocida.</li>
+          <li><b>Preparación:</b> congela en cubeteras pequeñas y ofrece bajo supervisión.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CRECIMIENTO -->
+  <section class="page" id="page-growth">
+    <div class="card">
+      <h2>📈 Diario de Peso y Crecimiento</h2>
+      <form id="growthForm">
+        <div class="grid3">
+          <div><label for="gDate">Fecha</label><input type="date" id="gDate" required></div>
+          <div><label for="gWeight">Peso (kg)</label><input type="number" step="0.01" min="0.05" id="gWeight" required></div>
+          <div><label for="gHeight">Altura (cm)</label><input type="number" step="0.1" min="0" id="gHeight"></div>
+        </div>
+        <label for="gNotes">Observaciones</label>
+        <input id="gNotes" placeholder="Apetito, energía, cambios...">
+        <div class="actions-row"><button type="submit" class="primary">Guardar medida</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Historial registrado</h2>
+      <div id="growthChartSummary" class="notice">Agrega al menos 2 registros para comparar su evolución.</div>
+      <div id="growthList"></div>
+    </div>
+  </section>
+
+  <!-- 6. NUTRICIÓN -->
+  <section class="page" id="page-nutrition">
+    <div class="card">
+      <h2>🍽️ Calculadora Orientativa de Ración y Agua</h2>
+      <div class="grid3">
+        <div><label for="calcWeight">Peso actual (kg)</label><input type="number" step="0.1" id="calcWeight" value="2.3"></div>
+        <div><label for="calcMeals">Tomas al día</label><select id="calcMeals"><option value="4">4 tomas</option><option value="3" selected>3 tomas</option><option value="2">2 tomas</option></select></div>
+        <div><label for="calcType">Etapa</label><select id="calcType"><option value="puppy">Cachorro</option><option value="adult">Adulto</option></select></div>
+      </div>
+      <div class="grid3" style="margin-top:12px" id="calcResults"></div>
+    </div>
+    <div class="card">
+      <h2>Buscador de alimentos (seguros vs. evitar)</h2>
+      <div class="row">
+        <input type="search" id="foodSearch" class="grow" placeholder="Buscar alimento: zanahoria, manzana, chocolate, uva...">
+        <select id="foodFilter" style="width:auto">
+          <option value="all">Todos</option>
+          <option value="safe">Aptos con moderación</option>
+          <option value="danger">Evitar / Tóxicos</option>
+        </select>
+      </div>
+      <div id="foodList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 7. SALUD -->
+  <section class="page" id="page-health">
+    <div class="card">
+      <h2>🩺 Vacunas, Desparasitación y Consultas</h2>
+      <form id="healthForm">
+        <div class="grid3">
+          <div><label for="hDate">Fecha</label><input type="date" id="hDate" required></div>
+          <div><label for="hType">Tipo</label><select id="hType"><option>Vacuna</option><option>Desparasitación</option><option>Consulta veterinaria</option></select></div>
+          <div><label for="hNext">Próxima fecha</label><input type="date" id="hNext"></div>
+        </div>
+        <label for="hTitle">Detalle / dosis / motivo</label>
+        <input id="hTitle" placeholder="Ej. Primera múltiple o control general" required>
+        <label for="hNotes">Indicaciones del veterinario</label>
+        <textarea id="hNotes" placeholder="Anota recomendaciones o dosis..."></textarea>
+        <div class="actions-row"><button type="submit" class="primary">Guardar registro médico</button></div>
+      </form>
+      <div id="healthList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 8. SPA -->
+  <section class="page" id="page-spa">
+    <div class="card">
+      <h2>✦ Anillos de Higiene y Spa</h2>
+      <p class="sub">Toca cada cuidado para marcarlo como completado.</p>
+      <div class="rings-grid" id="spaRings"></div>
+    </div>
+  </section>
+
+  <!-- 9. RUTINA Y TAPETE -->
+  <section class="page" id="page-routine">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>🧻 Rutina Diaria</h2>
+          <p class="sub">Lista rápida para organizar sus horarios del día.</p>
+        </div>
+        <button id="btnResetRoutine">Reiniciar día</button>
+      </div>
+      <div id="routineList"></div>
+      <div class="row" style="margin-top:10px">
+        <input id="newRoutineInput" class="grow" placeholder="Añadir hábito diario...">
+        <button class="primary" id="btnAddRoutine">Añadir</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Control de tapete / baño</h2>
+      <div class="grid2">
+        <button class="primary" id="btnPottyHit">✓ Acierto en su lugar</button>
+        <button class="danger" id="btnPottyMiss">· Accidente en otro sitio</button>
+      </div>
+      <div class="notice" id="pottySummary">Sin registros aún.</div>
+      <div id="pottyLogList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- 10. ESTUDIO Y ÁLBUM -->
+  <section class="page" id="page-album">
+    <div class="card">
+      <h2>📸 Estudio Fotográfico B&amp;W</h2>
+      <input type="file" id="studioFile" accept="image/*">
+      <div class="filter-chips" id="studioFilters">
+        <button class="chip-btn active" data-filter="none">Natural</button>
+        <button class="chip-btn" data-filter="grayscale(100%) contrast(1.12)">B&amp;N Editorial</button>
+        <button class="chip-btn" data-filter="grayscale(100%) contrast(1.32) brightness(0.96)">Noir Contraste</button>
+        <button class="chip-btn" data-filter="sepia(20%) contrast(1.05)">Cálido Suave</button>
+      </div>
+      <label for="studioCaption">Pie de foto</label>
+      <input id="studioCaption" placeholder="Ej. Simba en su rincón favorito">
+      <canvas id="studioCanvas" class="studio-canvas" width="600" height="600" style="margin-top:10px"></canvas>
+      <div class="actions-row">
+        <button id="btnDownloadStudio">⬇ Descargar PNG</button>
+        <button class="primary" id="btnSaveStudioMemory">Guardar en álbum</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Álbum de recuerdos</h2>
+      <form id="memoryForm">
+        <div class="grid2">
+          <div><label for="mTitle">Título</label><input id="mTitle" required placeholder="Ej. Primera siesta"></div>
+          <div><label for="mDate">Fecha</label><input type="date" id="mDate" required></div>
+        </div>
+        <label for="mText">Historia</label>
+        <textarea id="mText" placeholder="¿Qué pasó ese día?"></textarea>
+        <label for="mPhotos">Fotos</label>
+        <input type="file" id="mPhotos" accept="image/*" multiple>
+        <div class="actions-row"><button type="submit" class="primary">Guardar recuerdo</button></div>
+      </form>
+      <div id="memoryList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 11. PASEOS Y GASTOS -->
+  <section class="page" id="page-walks">
+    <div class="card">
+      <h2>🚶 Cronómetro de Paseo</h2>
+      <div style="font-size:32px;font-weight:900;letter-spacing:-.03em;margin:6px 0" id="walkClock">00:00:00</div>
+      <div class="row">
+        <button class="primary" id="btnWalkStart">▶ Iniciar</button>
+        <button id="btnWalkPause">⏸ Pausar</button>
+        <button class="gold" id="btnWalkSave">✓ Guardar paseo</button>
+      </div>
+      <div id="walkHistory" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Control de gastos</h2>
+      <form id="expenseForm">
+        <div class="grid3">
+          <div><label for="exDate">Fecha</label><input type="date" id="exDate" required></div>
+          <div><label for="exCat">Categoría</label><select id="exCat"><option>Alimentación</option><option>Salud / Vacunas</option><option>Juguetes / Tapete</option><option>Accesorios / Higiene</option></select></div>
+          <div><label for="exAmount">Monto</label><input type="number" step="0.01" min="0" id="exAmount" required></div>
+        </div>
+        <label for="exDesc">Concepto</label>
+        <input id="exDesc" placeholder="Ej. Tapetes absorbentes o concentrado">
+        <div class="actions-row"><button type="submit" class="primary">Registrar gasto</button></div>
+      </form>
+      <div class="notice" id="expenseTotal">Total acumulado: 0</div>
+      <div id="expenseList"></div>
+    </div>
+  </section>
+
+  <!-- 12. PASAPORTE -->
+  <section class="page" id="page-passport">
+    <div class="card">
+      <h2>🪪 Pasaporte Digital 3D</h2>
+      <div class="passport-stage">
+        <div class="passport-card" id="passportCard" onclick="this.classList.toggle('flipped')">
+          <div class="passport-face">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.1em;opacity:.75">
+              <span>SIMBA CLUB · PASAPORTE</span>
+              <span style="color:var(--accent)">✦ OFICIAL</span>
+            </div>
+            <div style="display:flex;gap:14px;align-items:center;margin-top:14px">
+              <img id="passImg" class="hidden" style="width:74px;height:74px;border-radius:16px;object-fit:cover;border:1px solid rgba(255,255,255,.25)" alt="Simba">
+              <div id="passGlyph" style="width:74px;height:74px;border-radius:16px;background:#1c1c1c;display:grid;place-items:center;font-size:28px;font-weight:900;border:1px solid rgba(255,255,255,.2)">S</div>
+              <div>
+                <div style="font-size:22px;font-weight:900" id="passName">Simba</div>
+                <div style="font-size:12px;opacity:.78" id="passSub">Macho · Blanco crema</div>
+                <div style="font-size:11px;color:var(--accent);margin-top:4px" id="passParents">Familia: Por completar</div>
+              </div>
+            </div>
+            <div style="margin-top:16px;font-size:11px;opacity:.6">Toca para girar →</div>
+          </div>
+          <div class="passport-face passport-back">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <div>
+                <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Registro</div>
+                <div style="font-size:14px;font-weight:800;margin-top:2px" id="passCode">SC-2026-01</div>
+                <div style="font-size:11.5px;opacity:.78;margin-top:5px" id="passDates">Nac.: — · Adop.: —</div>
+              </div>
+              <div class="qr-box" id="passQr"></div>
+            </div>
+            <div style="font-size:11px;opacity:.65;margin-top:12px">← Toca para volver al frente</div>
+          </div>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="primary" id="btnDownloadPassport">⬇ Descargar pasaporte PNG</button>
+        <button onclick="openEditProfileModal()">✎ Editar datos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. EDAD HUMANA -->
+  <section class="page" id="page-age">
+    <div class="card">
+      <h2>⏳ Edad Humana y Simulador</h2>
+      <div class="grid3" id="ageCards"></div>
+      <label for="ageSimSlider">Simulador de edad: <b id="ageSimLabel">7 semanas</b></label>
+      <input type="range" id="ageSimSlider" min="4" max="192" value="7">
+      <div class="notice" id="ageSimResult"></div>
+    </div>
+    <div class="card">
+      <h2>Medidor de pulsaciones / respiración</h2>
+      <div class="row">
+        <button class="primary grow" id="btnTapPulse">◉ Tocar al ritmo</button>
+        <button id="btnResetPulse">Reiniciar</button>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="tile"><small>Frecuencia estimada</small><b id="tapBpm">— por min</b><div class="sub-note" id="tapCountLabel">0 toques</div></div>
+        <div class="tile"><small>Nota</small><b>Reposo calmado</b><div class="sub-note">Consulta al veterinario ante jadeo o esfuerzo</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. SONIDO -->
+  <section class="page" id="page-audio">
+    <div class="card">
+      <h2>🔔 Estudio de Sonido y Obediencia</h2>
+      <div class="grid2">
+        <button class="primary" id="btnClicker">🔔 Clicker de premio</button>
+        <button id="btnWhistle">🎵 Silbato suave (6 kHz)</button>
+        <button id="btnHeartbeat">💓 Latido rítmico (10s)</button>
+        <button id="btnStopAudio">⏹ Detener sonido</button>
+      </div>
+      <h3 style="margin-top:16px">Nivel de aprendizaje</h3>
+      <div id="trainingList"></div>
+    </div>
+  </section>
+
+  <!-- 15. SIMBA IA, NUBE Y RESPALDO -->
+  <section class="page" id="page-ai">
+    <div class="card">
+      <h2>🤖 Simba IA · Asistente del Diario</h2>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="row" style="margin-top:10px">
+        <input id="chatInput" class="grow" placeholder="Escribe tu pregunta...">
+        <button class="primary" id="btnSendChat">Enviar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>☁️ Sincronización Firebase en Tiempo Real</h2>
+      <p class="sub" id="cloudAccountLabel">Sincronización directa activa entre ambos celulares</p>
+      <div class="actions-row">
+        <button class="primary" id="btnForceSync">↻ Forzar sincronización ahora</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💾 Copia de Seguridad (.JSON)</h2>
+      <div class="actions-row">
+        <button class="primary" id="btnExportJson">⬇ Descargar copia .JSON</button>
+        <button id="btnTriggerImport">⬆ Restaurar copia .JSON</button>
+        <button class="danger" id="btnWipeData">Borrar todo</button>
+      </div>
+      <input type="file" id="importJsonInput" accept="application/json" class="hidden">
+    </div>
+  </section>
+</div>
+
+<!-- Minimal 2-Item Bottom Bar (Inicio + Menú) -->
+<div class="bottom-dock">
+  <div class="dock-inner">
+    <button class="dock-btn active" id="dockHomeBtn" onclick="navigateTo('home')">⌂ Inicio</button>
+    <button class="dock-btn" id="dockMenuBtn" onclick="openDrawer()">☰ Menú</button>
+  </div>
+</div>
+
+<!-- Categorized Menu Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="if(event.target===this)closeDrawer()">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:900;font-size:17px">Menú de Simba Club</div>
+        <div class="tiny">Todo organizado por categorías</div>
+      </div>
+      <button onclick="closeDrawer()">✕ Cerrar</button>
+    </div>
+    <div id="categorizedMenuContainer"></div>
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-backdrop" id="editProfileModal" onclick="if(event.target===this)closeEditProfileModal()">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h3 style="margin:0">Editar datos de Simba</h3>
+      <button class="ghost" onclick="closeEditProfileModal()">✕</button>
+    </div>
+    <form id="profileForm">
+      <div class="grid2">
+        <div><label for="pName">Nombre</label><input id="pName" required></div>
+        <div><label for="pSex">Sexo</label><input id="pSex" placeholder="Macho / Hembra"></div>
+        <div><label for="pBirth">Fecha de nacimiento</label><input type="date" id="pBirth"></div>
+        <div><label for="pAdopt">Fecha de adopción / llegada</label><input type="date" id="pAdopt"></div>
+        <div><label for="pBreed">Raza o cruce</label><input id="pBreed" placeholder="Criollito"></div>
+        <div><label for="pCoat">Color / pelaje</label><input id="pCoat" placeholder="Blanco crema"></div>
+      </div>
+      <label for="pParents">Papás / Familia</label>
+      <input id="pParents" placeholder="Ej. Kevin y Lizeth">
+      <label for="pAge">Edad aproximada (texto)</label>
+      <input id="pAge" placeholder="Ej. 7 semanas aprox.">
+      <label for="pQuote">Frase destacada del perfil</label>
+      <input id="pQuote" placeholder="Ej. Pequeño paso hoy, gran compañero toda la vida.">
+      <div class="actions-row">
+        <button type="submit" class="primary">Guardar cambios</button>
+        <button type="button" onclick="closeEditProfileModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Photo & Cover Modal -->
+<div class="modal-backdrop" id="photoModal" onclick="if(event.target===this)closePhotoModal()">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 id="photoModalTitle" style="margin:0">Foto de perfil</h3>
+      <button class="ghost" onclick="closePhotoModal()">✕</button>
+    </div>
+    <input type="file" id="modalFileInput" accept="image/*" style="margin-top:8px">
+    <label for="modalZoom">Zoom: <span id="modalZoomVal">1.0x</span></label>
+    <input type="range" id="modalZoom" min="1" max="2.2" step="0.05" value="1">
+    <label for="modalFilter">Estilo visual</label>
+    <select id="modalFilter">
+      <option value="none">Color natural</option>
+      <option value="grayscale(100%) contrast(1.1)">Blanco y negro clásico</option>
+      <option value="grayscale(100%) contrast(1.3)">Alto contraste B&amp;N</option>
+    </select>
+    <canvas id="cropCanvas" width="320" height="320" style="width:100%;max-width:250px;aspect-ratio:1;display:block;margin:12px auto;border-radius:16px;border:1px solid var(--line);background:#111"></canvas>
+    <div class="actions-row">
+      <button class="primary" id="btnApplyPhotoModal">Aplicar</button>
+      <button class="danger" id="btnRemovePhotoModal">Quitar foto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <img id="lightboxImg" alt="Vista ampliada">
+  <div id="lightboxCaption" style="margin-top:10px;font-size:13px;opacity:.85;text-align:center"></div>
+  <button style="margin-top:12px" onclick="closeLightbox()">Cerrar</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'simbaClubBW_v4';
+const todayStr = () => new Date().toISOString().slice(0,10);
+
+const MENU_GROUPS = [
+  {
+    title: 'Agenda, Educación y Hogar',
+    items: [
+      {id:'calendar', name:'Calendario', ico:'📅', desc:'Solo tus citas, fechas y recordatorios'},
+      {id:'guides', name:'Guías de Conducta', ico:'🐾', desc:'No morder, no rasguñar y usar tapete'},
+      {id:'routine', name:'Rutina y Tapete', ico:'🧻', desc:'Hábitos diarios y registro de aciertos'},
+      {id:'audio', name:'Sonido y Escuela', ico:'🔔', desc:'Clicker, silbato y niveles de avance'}
+    ]
+  },
+  {
+    title: 'Salud, Nutrición y Recetas',
+    items: [
+      {id:'recipes', name:'Recetas Caseras', ico:'🥣', desc:'Premios blandos, heladitos y snacks sanos'},
+      {id:'nutrition', name:'Nutrición y Alimentos', ico:'🍽️', desc:'Ración diaria y buscador de alimentos'},
+      {id:'growth', name:'Crecimiento y Peso', ico:'📈', desc:'Historial de peso y medidas'},
+      {id:'health', name:'Salud y Vacunas', ico:'🩺', desc:'Vacunas, desparasitación y visitas'},
+      {id:'spa', name:'Spa e Higiene', ico:'✦', desc:'Baño, uñas, orejas y boca'}
+    ]
+  },
+  {
+    title: 'Recuerdos, Identidad y Paseos',
+    items: [
+      {id:'album', name:'Estudio B&W y Álbum', ico:'📸', desc:'Editor fotográfico y recuerdos con fotos'},
+      {id:'passport', name:'Pasaporte Digital 3D', ico:'🪪', desc:'Tarjeta 3D con datos y descarga PNG'},
+      {id:'age', name:'Edad Humana y Vitales', ico:'⏳', desc:'Equivalencia humana y medidor de ritmo'},
+      {id:'walks', name:'Paseos y Gastos', ico:'🚶', desc:'Cronómetro de paseo y control de gastos'}
+    ]
+  },
+  {
+    title: 'Asistente y Nube',
+    items: [
+      {id:'ai', name:'Simba IA, Nube y Copia', ico:'🤖', desc:'Asistente, sincronización y respaldo .JSON'}
+    ]
+  }
+];
+
+const ALL_SECTIONS = [{id:'home', name:'Inicio', ico:'⌂'}, ...MENU_GROUPS.flatMap(g => g.items)];
+
+const FOODS = [
+  {name:'Zanahoria cocida o cruda en trozos seguros', status:'safe', note:'Baja en calorías y crujiente.'},
+  {name:'Manzana sin semillas ni corazón', status:'safe', note:'Aporta fibra y frescura en porciones pequeñas.'},
+  {name:'Calabaza / ahuyama natural cocida sin sal', status:'safe', note:'Muy suave para apoyar su digestión.'},
+  {name:'Pechuga de pollo cocida sin piel, hueso ni sal', status:'safe', note:'Proteína ligera ideal para premios caseros.'},
+  {name:'Chocolate', status:'danger', note:'Tóxico para perros por la teobromina y cafeína.'},
+  {name:'Uvas y pasas', status:'danger', note:'Pueden provocar daño renal grave.'},
+  {name:'Cebolla, ajo, cebollín y puerro', status:'danger', note:'Dañan los glóbulos rojos en cualquier forma.'},
+  {name:'Aguacate / palta', status:'danger', note:'Evitar por persina y exceso de grasa.'},
+  {name:'Xilitol / edulcorantes', status:'danger', note:'Altamente peligroso incluso en cantidades mínimas.'}
+];
+
+const DEFAULT_DATA = {
+  theme: 'light',
+  profile: {
+    name: 'Simba',
+    sex: 'Macho',
+    breed: 'Criollito (por confirmar)',
+    coat: 'Blanco crema',
+    age: '6–7 semanas aprox.',
+    birthDate: '',
+    adoptionDate: '',
+    parents: 'Por completar',
+    quote: 'Pequeño paso hoy, gran compañero toda la vida.'
+  },
+  profilePhoto: '',
+  coverPhoto: '',
+  featuredPhotos: [],
+  note: '',
+  events: [],
+  growth: [],
+  health: [],
+  spa: { bath: false, nails: false, ears: false, teeth: false },
+  routine: [
+    {text:'Despertar: llevar al tapete o zona de baño', done:false},
+    {text:'Agua fresca y limpia disponible', done:false},
+    {text:'Comida según indicación veterinaria', done:false},
+    {text:'Juego con mordedor (sin manos)', done:false},
+    {text:'Siesta tranquila en su cama', done:false},
+    {text:'Antes de dormir: último paso por el tapete', done:false}
+  ],
+  potty: [],
+  training: [
+    {name:'Acudir a su nombre', pct:45},
+    {name:'Usar el tapete / baño', pct:35},
+    {name:'Morder solo sus juguetes', pct:30},
+    {name:'Calma al tocar patas y orejas', pct:50}
+  ],
+  memories: [],
+  walks: [],
+  expenses: [],
+  chat: [
+    {role:'ai', text:'Hola, soy Simba IA. Pregúntame cómo lograr que Simba no muerda ni rasguñe, cómo enseñarle el tapete o ideas de recetas caseras.'}
+  ]
+};
+
+window.data = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    return {
+      ...DEFAULT_DATA,
+      ...saved,
+      profile: {...DEFAULT_DATA.profile, ...(saved.profile || {})},
+      spa: {...DEFAULT_DATA.spa, ...(saved.spa || {})}
+    };
+  } catch {
+    return structuredClone(DEFAULT_DATA);
+  }
+})();
+
+let currentSection = 'home';
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedDate = todayStr();
+
+window.save = function() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(window.data));
+  } catch {
+    toast('Almacenamiento lleno: descarga tu copia .JSON o quita algunas fotos');
+  }
+};
+
+window.toast = function(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window.toast._t);
+  window.toast._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+};
+
+function esc(s = '') {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function formatDateNice(iso) {
+  if (!iso) return 'Por definir';
+  const d = new Date(iso + 'T12:00:00');
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('es-CO', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function compressImageFile(file, maxSide = 680, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * scale);
+        cv.height = Math.round(img.height * scale);
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        resolve({
+          id: 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
+          src: cv.toDataURL('image/jpeg', quality)
+        });
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function readFilesAsDataUrls(fileList) {
+  return Promise.all(Array.from(fileList || []).map(f => compressImageFile(f, 680, 0.72)));
+}
+
+window.applyTheme = function(theme) {
+  window.data.theme = theme;
+  document.body.classList.remove('theme-noir', 'theme-silver');
+  if (theme === 'noir') document.body.classList.add('theme-noir');
+  if (theme === 'silver') document.body.classList.add('theme-silver');
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+  save();
+};
+
+function navigateTo(secId) {
+  if (!ALL_SECTIONS.some(s => s.id === secId)) secId = 'home';
+  currentSection = secId;
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + secId));
+  document.getElementById('dockHomeBtn').classList.toggle('active', secId === 'home');
+  document.getElementById('dockMenuBtn').classList.toggle('active', secId !== 'home');
+
+  const bar = document.getElementById('sectionBar');
+  if (secId === 'home') {
+    bar.classList.add('hidden');
+  } else {
+    const found = ALL_SECTIONS.find(s => s.id === secId);
+    document.getElementById('sectionBarTitle').textContent = found ? `${found.ico} ${found.name}` : 'Sección';
+    bar.classList.remove('hidden');
+  }
+
+  closeDrawer();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.renderAll();
+}
+
+function openDrawer() {
+  renderMenuDrawer();
+  document.getElementById('drawerBackdrop').classList.add('open');
+}
+function closeDrawer() { document.getElementById('drawerBackdrop').classList.remove('open'); }
+
+function renderMenuDrawer() {
+  document.getElementById('categorizedMenuContainer').innerHTML = MENU_GROUPS.map(g => `
+    <div class="menu-group">
+      <div class="menu-group-title">${esc(g.title)}</div>
+      <div class="bento-sections">
+        ${g.items.map(it => `
+          <button class="sec-tile ${currentSection === it.id ? 'active' : ''}" onclick="navigateTo('${it.id}')">
+            <b>${it.ico} ${esc(it.name)}</b>
+            <small>${esc(it.desc)}</small>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* Edit Profile Modal */
+function openEditProfileModal() {
+  const p = window.data.profile;
+  document.getElementById('pName').value = p.name || '';
+  document.getElementById('pSex').value = p.sex || '';
+  document.getElementById('pBirth').value = p.birthDate || '';
+  document.getElementById('pAdopt').value = p.adoptionDate || '';
+  document.getElementById('pBreed').value = p.breed || '';
+  document.getElementById('pCoat').value = p.coat || '';
+  document.getElementById('pParents').value = p.parents || '';
+  document.getElementById('pAge').value = p.age || '';
+  document.getElementById('pQuote').value = p.quote || '';
+  document.getElementById('editProfileModal').classList.add('open');
+}
+function closeEditProfileModal() { document.getElementById('editProfileModal').classList.remove('open'); }
+
+/* Photo & Cover Modal */
+let photoModalMode = 'avatar';
+let modalSourceImg = null;
+
+function openPhotoModal(mode = 'avatar') {
+  photoModalMode = mode;
+  document.getElementById('photoModalTitle').textContent = mode === 'avatar' ? 'Foto de perfil de Simba' : 'Portada del perfil';
+  document.getElementById('modalZoom').value = '1';
+  document.getElementById('modalZoomVal').textContent = '1.0x';
+  document.getElementById('modalFilter').value = 'none';
+  const existing = mode === 'avatar' ? window.data.profilePhoto : window.data.coverPhoto;
+  if (existing) {
+    const img = new Image();
+    img.onload = () => { modalSourceImg = img; drawCropCanvas(); };
+    img.src = existing;
+  } else {
+    modalSourceImg = null;
+    drawCropCanvas();
+  }
+  document.getElementById('photoModal').classList.add('open');
+}
+function closePhotoModal() { document.getElementById('photoModal').classList.remove('open'); }
+
+function drawCropCanvas() {
+  const cv = document.getElementById('cropCanvas');
+  const ctx = cv.getContext('2d');
+  const zoom = parseFloat(document.getElementById('modalZoom').value || '1');
+  const filter = document.getElementById('modalFilter').value || 'none';
+  document.getElementById('modalZoomVal').textContent = zoom.toFixed(2) + 'x';
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle = '#141414';
+  ctx.fillRect(0,0,cv.width,cv.height);
+  if (!modalSourceImg) {
+    ctx.fillStyle = '#888';
+    ctx.font = '600 13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Elige una foto arriba', cv.width/2, cv.height/2);
+    return;
+  }
+  ctx.save();
+  ctx.filter = filter;
+  const scale = Math.max(cv.width / modalSourceImg.width, cv.height / modalSourceImg.height) * zoom;
+  const w = modalSourceImg.width * scale;
+  const h = modalSourceImg.height * scale;
+  ctx.drawImage(modalSourceImg, (cv.width - w)/2, (cv.height - h)/2, w, h);
+  ctx.restore();
+}
+
+function openLightbox(src, caption = '') {
+  if (!src) return;
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxCaption').textContent = caption;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+/* Web Audio */
+let audioCtx = null, hbTimer = null;
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playClickSound() {
+  const ctx = ensureAudio();
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(1450, ctx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(620, ctx.currentTime + 0.045);
+  g.gain.setValueAtTime(0.18, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(); o.stop(ctx.currentTime + 0.055);
+}
+function playWhistleSound() {
+  const ctx = ensureAudio();
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(6000, ctx.currentTime);
+  g.gain.setValueAtTime(0.08, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(); o.stop(ctx.currentTime + 0.36);
+}
+function playHeartbeatLoop() {
+  stopAudioLoop();
+  const beat = () => {
+    const ctx = ensureAudio();
+    [0, 0.16].forEach((offset, idx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(idx === 0 ? 78 : 64, ctx.currentTime + offset);
+      g.gain.setValueAtTime(0.22, ctx.currentTime + offset);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.12);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + offset); o.stop(ctx.currentTime + offset + 0.13);
+    });
+  };
+  beat();
+  hbTimer = setInterval(beat, 950);
+  setTimeout(stopAudioLoop, 10000);
+  toast('Latido rítmico activo (10s)');
+}
+function stopAudioLoop() { if (hbTimer) { clearInterval(hbTimer); hbTimer = null; } }
+
+/* Age Helpers */
+function calcAgeStats() {
+  const p = window.data.profile;
+  if (p.birthDate) {
+    const born = new Date(p.birthDate + 'T12:00:00');
+    const diffDays = Math.max(1, Math.floor((Date.now() - born.getTime()) / 86400000));
+    const weeks = +(diffDays / 7).toFixed(1);
+    const human = weeks <= 8 ? '~1.5 años' : weeks <= 26 ? `~${Math.max(2, Math.round(weeks/3.2))} años` : `~${Math.round(16 * Math.log(weeks/52) + 31)} años`;
+    return { ageText: weeks < 16 ? `${weeks} semanas` : `${(weeks/4.345).toFixed(1)} meses`, daysText: `${diffDays} días de vida`, humanText: human, stage: weeks < 24 ? 'Cachorro Bebé' : weeks < 52 ? 'Cachorro Juvenil' : 'Adulto' };
+  }
+  return { ageText: p.age || '6–7 semanas', daysText: 'Edad estimada', humanText: '~1.5 – 2 años', stage: 'Cachorro Bebé' };
+}
+
+function estimateHumanYearsFromWeeks(weeks) {
+  if (weeks <= 8) return '1.0 – 1.5 años humanos';
+  if (weeks <= 16) return '2 – 4 años humanos';
+  if (weeks <= 26) return '5 – 8 años humanos';
+  const years = weeks / 52;
+  const approx = Math.round(16 * Math.log(Math.max(years, 0.25)) + 31);
+  return `~${Math.max(8, approx)} años humanos (${years.toFixed(1)} años caninos)`;
+}
+
+/* Renderers */
+function renderHeroAndHome() {
+  const p = window.data.profile;
+  const lastW = window.data.growth.at(-1);
+  document.getElementById('heroName').textContent = p.name || 'Simba';
+  document.getElementById('heroIdTag').textContent = `SC-${(p.name||'SIMBA').toUpperCase().slice(0,5)}-01`;
+  document.getElementById('heroSubline').textContent = `${p.breed || 'Criollito'} · ${p.coat || 'Blanco crema'}${lastW ? ' · ' + lastW.weight + ' kg' : ''}`;
+  document.getElementById('heroQuote').textContent = `«${p.quote || 'Pequeño paso hoy, gran compañero toda la vida.'}»`;
+
+  const img = document.getElementById('heroAvatarImg');
+  const glyph = document.getElementById('heroAvatarGlyph');
+  if (window.data.profilePhoto) {
+    img.src = window.data.profilePhoto;
+    img.classList.remove('hidden');
+    glyph.classList.add('hidden');
+  } else {
+    img.classList.add('hidden');
+    glyph.classList.remove('hidden');
+    glyph.textContent = (p.name || 'S').slice(0,1).toUpperCase();
+  }
+
+  const cover = document.getElementById('heroCover');
+  const rmCoverBtn = document.getElementById('btnRemoveCoverQuick');
+  if (window.data.coverPhoto) {
+    cover.style.backgroundImage = `url("${window.data.coverPhoto}")`;
+    cover.classList.add('has-cover');
+    rmCoverBtn.classList.remove('hidden');
+  } else {
+    cover.style.backgroundImage = '';
+    cover.classList.remove('has-cover');
+    rmCoverBtn.classList.add('hidden');
+  }
+
+  document.getElementById('heroIdentityGrid').innerHTML = `
+    <div class="id-cell"><small>Nombre</small><b>${esc(p.name || 'Simba')}</b></div>
+    <div class="id-cell"><small>Nacimiento</small><b>${esc(formatDateNice(p.birthDate))}</b></div>
+    <div class="id-cell"><small>Adopción / Llegada</small><b>${esc(formatDateNice(p.adoptionDate))}</b></div>
+    <div class="id-cell"><small>Papás / Familia</small><b>${esc(p.parents || 'Por completar')}</b></div>
+    <div class="id-cell"><small>Raza / Pelaje</small><b>${esc(p.breed || 'Criollito')} · ${esc(p.coat || 'Blanco crema')}</b></div>
+    <div class="id-cell"><small>Sexo / Edad</small><b>${esc(p.sex || 'Macho')} · ${esc(p.age || '6–7 sem.')}</b></div>
+  `;
+
+  const strip = document.getElementById('featuredStrip');
+  if (!window.data.featuredPhotos.length) {
+    strip.innerHTML = `<div class="empty" style="grid-column:1/-1">Aún no hay fotos destacadas. Toca "+ Añadir foto" para subir las mejores de ${esc(p.name || 'Simba')}.</div>`;
+  } else {
+    strip.innerHTML = window.data.featuredPhotos.map((ph, idx) => `
+      <div class="feat-card">
+        <img src="${ph.src}" alt="Foto de Simba" onclick="openLightbox('${ph.src}', 'Foto de ${esc(p.name || 'Simba')}')">
+        <button class="feat-del" title="Quitar foto" onclick="removeFeaturedPhoto(${idx})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  const ageInfo = calcAgeStats();
+  document.getElementById('ageStageBadge').textContent = ageInfo.stage;
+  const wNum = parseFloat(lastW?.weight || 2.3);
+  document.getElementById('homeSummaryTiles').innerHTML = `
+    <div class="tile"><small>Edad actual</small><b>${esc(ageInfo.ageText)}</b><div class="sub-note">${esc(ageInfo.daysText)}</div></div>
+    <div class="tile"><small>Edad humana</small><b>${esc(ageInfo.humanText)}</b><div class="sub-note">${esc(ageInfo.stage)}</div></div>
+    <div class="tile"><small>Ración orientativa</small><b>~${Math.round(wNum * 38)} g/día</b><div class="sub-note">Según ${wNum.toFixed(2)} kg</div></div>
+    <div class="tile"><small>Agua diaria</small><b>~${Math.round(wNum * 55)} ml</b><div class="sub-note">Agua fresca siempre</div></div>
+  `;
+
+  if (document.activeElement !== document.getElementById('loveNote')) {
+    document.getElementById('loveNote').value = window.data.note || '';
+  }
+}
+
+function removeFeaturedPhoto(idx) {
+  window.data.featuredPhotos.splice(idx, 1);
+  save(); renderHeroAndHome(); toast('Foto eliminada');
+}
+
+/* Calendar */
+function renderCalendar() {
+  const firstDay = new Date(calYear, calMonth, 1);
+  document.getElementById('calMonthTitle').textContent = firstDay.toLocaleDateString('es-CO', { month:'long', year:'numeric' });
+  const startOffset = (firstDay.getDay() + 6) % 7;
+  const gridStart = new Date(calYear, calMonth, 1 - startOffset);
+  const today = todayStr();
+
+  let html = '';
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+    const iso = d.toISOString().slice(0,10);
+    const inMonth = d.getMonth() === calMonth;
+    const dayEvs = (window.data.events || []).filter(e => e.date === iso);
+    const dots = dayEvs.slice(0, 4).map(() => `<span class="cal-dot"></span>`).join('');
+    html += `
+      <div class="cal-cell ${!inMonth ? 'muted-day' : ''} ${iso === today ? 'is-today' : ''} ${iso === selectedDate ? 'is-selected' : ''}" onclick="selectCalendarDate('${iso}')">
+        <span class="cal-num">${d.getDate()}</span>
+        <div class="cal-dots">${dots}</div>
+      </div>
+    `;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+  document.getElementById('evDate').value = selectedDate;
+
+  document.getElementById('calSelectedTitle').textContent = `Eventos del ${formatDateNice(selectedDate)}`;
+  const items = (window.data.events || []).filter(e => e.date === selectedDate);
+  const box = document.getElementById('calDayEvents');
+  if (!items.length) {
+    box.innerHTML = `<div class="empty">No tienes eventos anotados para esta fecha.</div>`;
+    return;
+  }
+  box.innerHTML = items.map(ev => `
+    <div class="entry">
+      <div class="entry-head">
+        <b class="${ev.done ? 'done-text' : ''}">${esc(ev.title)}</b>
+        ${ev.time ? `<span class="badge gold">${esc(ev.time)}</span>` : ''}
+      </div>
+      ${ev.notes ? `<p>${esc(ev.notes)}</p>` : ''}
+      <div class="actions-row">
+        <button onclick="toggleCustomEvent('${ev.id}')">${ev.done ? 'Reabrir' : '✓ Listo'}</button>
+        <button class="danger" onclick="deleteCustomEvent('${ev.id}')">Eliminar</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectCalendarDate(iso) {
+  selectedDate = iso;
+  const d = new Date(iso + 'T12:00:00');
+  calYear = d.getFullYear();
+  calMonth = d.getMonth();
+  renderCalendar();
+}
+function toggleCustomEvent(id) {
+  const ev = window.data.events.find(e => e.id === id);
+  if (ev) { ev.done = !ev.done; save(); renderCalendar(); }
+}
+function deleteCustomEvent(id) {
+  window.data.events = window.data.events.filter(e => e.id !== id);
+  save(); renderCalendar(); toast('Evento eliminado');
+}
+
+function renderGrowth() {
+  const list = document.getElementById('growthList');
+  if (!window.data.growth.length) {
+    list.innerHTML = `<div class="empty">Aún no hay registros de peso.</div>`;
+    document.getElementById('growthChartSummary').textContent = 'Agrega al menos 2 registros para comparar su evolución.';
+    return;
+  }
+  if (window.data.growth.length >= 2) {
+    const first = parseFloat(window.data.growth[0].weight), last = parseFloat(window.data.growth.at(-1).weight);
+    const diff = (last - first).toFixed(2);
+    document.getElementById('growthChartSummary').textContent = `Inicio: ${first} kg · Actual: ${last} kg · Variación: ${diff >= 0 ? '+' : ''}${diff} kg`;
+  }
+  list.innerHTML = window.data.growth.slice().reverse().map((g, revIdx) => {
+    const idx = window.data.growth.length - 1 - revIdx;
+    return `<div class="entry"><div class="entry-head"><b>${esc(g.date)}</b><span class="badge gold">${esc(g.weight)} kg${g.height ? ' · ' + esc(g.height) + ' cm' : ''}</span></div>${g.notes ? `<p>${esc(g.notes)}</p>` : ''}<div class="actions-row"><button class="danger" onclick="deleteGrowth(${idx})">Eliminar</button></div></div>`;
+  }).join('');
+}
+function deleteGrowth(idx) { window.data.growth.splice(idx,1); save(); renderGrowth(); renderHeroAndHome(); toast('Registro eliminado'); }
+
+function renderNutrition() {
+  const w = Math.max(0.2, parseFloat(document.getElementById('calcWeight').value || '2.3'));
+  const meals = parseInt(document.getElementById('calcMeals').value || '3', 10);
+  const type = document.getElementById('calcType').value;
+  const totalGrams = Math.round(w * (type === 'puppy' ? 38 : 24));
+  document.getElementById('calcResults').innerHTML = `
+    <div class="tile"><small>Total orientativo</small><b>~${totalGrams} g/día</b></div>
+    <div class="tile"><small>Por toma (${meals})</small><b>~${Math.round(totalGrams / meals)} g</b></div>
+    <div class="tile"><small>Agua orientativa</small><b>~${Math.round(w * 55)} ml/día</b></div>
+  `;
+  const q = (document.getElementById('foodSearch').value || '').toLowerCase().trim();
+  const f = document.getElementById('foodFilter').value;
+  const filtered = FOODS.filter(it => (f === 'all' || it.status === f) && (!q || it.name.toLowerCase().includes(q) || it.note.toLowerCase().includes(q)));
+  document.getElementById('foodList').innerHTML = filtered.map(it => `
+    <div class="entry"><div class="entry-head"><b>${esc(it.name)}</b><span class="badge ${it.status === 'safe' ? 'gold' : ''}">${it.status === 'safe' ? '✓ Apto con moderación' : '✕ Evitar'}</span></div><p>${esc(it.note)}</p></div>
+  `).join('') || `<div class="empty">No se encontraron alimentos con ese filtro.</div>`;
+}
+
+function renderHealth() {
+  const box = document.getElementById('healthList');
+  if (!window.data.health.length) { box.innerHTML = `<div class="empty">Sin registros médicos aún.</div>`; return; }
+  box.innerHTML = window.data.health.slice().reverse().map((h, revIdx) => {
+    const idx = window.data.health.length - 1 - revIdx;
+    return `<div class="entry"><div class="entry-head"><b>${esc(h.title)}</b><span class="badge">${esc(h.type)} · ${esc(h.date)}</span></div>${h.nextDate ? `<div class="tiny" style="margin-top:4px">Próxima: ${esc(h.nextDate)}</div>` : ''}${h.notes ? `<p>${esc(h.notes)}</p>` : ''}<div class="actions-row"><button class="danger" onclick="deleteHealth(${idx})">Eliminar</button></div></div>`;
+  }).join('');
+}
+function deleteHealth(idx) { window.data.health.splice(idx,1); save(); renderHealth(); toast('Registro médico eliminado'); }
+
+function renderSpa() {
+  const items = [
+    {key:'bath', label:'Baño suave', gold:false},
+    {key:'nails', label:'Uñas revisadas', gold:true},
+    {key:'ears', label:'Orejas limpias', gold:false},
+    {key:'teeth', label:'Boca / encías', gold:true}
+  ];
+  const circ = 2 * Math.PI * 30;
+  document.getElementById('spaRings').innerHTML = items.map(it => {
+    const done = !!window.data.spa[it.key];
+    return `
+      <div class="ring-card" onclick="toggleSpa('${it.key}')" style="cursor:pointer">
+        <svg class="ring-svg" viewBox="0 0 76 76"><circle class="ring-bg" cx="38" cy="38" r="30"></circle><circle class="ring-fg ${it.gold ? 'gold' : ''}" cx="38" cy="38" r="30" stroke-dasharray="${circ}" stroke-dashoffset="${done ? 0 : circ * 0.72}"></circle></svg>
+        <div style="font-weight:800;font-size:13.5px;margin-top:4px">${esc(it.label)}</div>
+        <div class="tiny">${done ? 'Completado' : 'Tocar para marcar'}</div>
+      </div>
+    `;
+  }).join('');
+}
+function toggleSpa(key) { window.data.spa[key] = !window.data.spa[key]; save(); renderSpa(); playClickSound(); }
+
+function renderRoutineAndPotty() {
+  document.getElementById('routineList').innerHTML = window.data.routine.map((r, i) => `
+    <div class="check-row"><label class="check-left"><input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleRoutine(${i}, this.checked)"><span class="${r.done ? 'done-text' : ''}">${esc(r.text)}</span></label><button class="ghost" onclick="deleteRoutine(${i})">✕</button></div>
+  `).join('');
+  const hits = window.data.potty.filter(p => p.ok).length;
+  document.getElementById('pottySummary').textContent = window.data.potty.length
+    ? `Aciertos en su lugar: ${hits} · Accidentes: ${window.data.potty.length - hits} · Total: ${window.data.potty.length}`
+    : 'Sin registros aún.';
+  document.getElementById('pottyLogList').innerHTML = window.data.potty.slice(-8).reverse().map(p => `
+    <div class="entry" style="padding:8px 11px"><div class="entry-head"><span class="${p.ok ? 'badge gold' : 'badge'}">${p.ok ? '✓ Acierto' : '· Accidente'}</span><span class="tiny">${esc(p.time)}</span></div></div>
+  `).join('');
+}
+function toggleRoutine(i, v) { window.data.routine[i].done = v; save(); renderRoutineAndPotty(); }
+function deleteRoutine(i) { window.data.routine.splice(i,1); save(); renderRoutineAndPotty(); }
+
+function makeQrSvg(text) {
+  const size = 64, cells = 11, cellSize = Math.floor(size / cells);
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) { hash ^= text.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+  let rects = '';
+  for (let r = 0; r < cells; r++) for (let c = 0; c < cells; c++) {
+    if (((hash >>> ((r * cells + c) % 24)) ^ (r * 7 + c * 13)) & 1) rects += `<rect x="${c*cellSize}" y="${r*cellSize}" width="${cellSize}" height="${cellSize}" fill="#0a0a0a"/>`;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+}
+
+function renderPassport() {
+  const p = window.data.profile;
+  document.getElementById('passName').textContent = p.name || 'Simba';
+  document.getElementById('passSub').textContent = `${p.sex || 'Macho'} · ${p.coat || 'Blanco crema'} · ${p.breed || 'Criollito'}`;
+  document.getElementById('passParents').textContent = `Familia: ${p.parents || 'Por completar'}`;
+  document.getElementById('passCode').textContent = `SC-${(p.name||'SIMBA').toUpperCase().slice(0,5)}-01`;
+  document.getElementById('passDates').textContent = `Nac.: ${formatDateNice(p.birthDate)} · Adop.: ${formatDateNice(p.adoptionDate)}`;
+  document.getElementById('passQr').innerHTML = makeQrSvg(`${p.name}|${p.parents}|${p.birthDate}`);
+  const img = document.getElementById('passImg'), gl = document.getElementById('passGlyph');
+  if (window.data.profilePhoto) { img.src = window.data.profilePhoto; img.classList.remove('hidden'); gl.classList.add('hidden'); }
+  else { img.classList.add('hidden'); gl.classList.remove('hidden'); gl.textContent = (p.name||'S').slice(0,1).toUpperCase(); }
+}
+
+function renderAgeSection() {
+  const weeks = parseInt(document.getElementById('ageSimSlider').value || '7', 10);
+  document.getElementById('ageSimLabel').textContent = weeks < 52 ? `${weeks} semanas` : `${(weeks/52).toFixed(1)} años (${weeks} sem.)`;
+  document.getElementById('ageSimResult').textContent = `Equivalencia orientativa: ${estimateHumanYearsFromWeeks(weeks)}.`;
+  document.getElementById('ageCards').innerHTML = `
+    <div class="tile"><small>6–8 semanas</small><b>~1.5 años hum.</b><div class="sub-note">Socialización y hábitos base</div></div>
+    <div class="tile"><small>6 meses</small><b>~10 años hum.</b><div class="sub-note">Cambio dental y crecimiento</div></div>
+    <div class="tile"><small>1 año</small><b>~15 años hum.</b><div class="sub-note">Madurez juvenil</div></div>
+  `;
+}
+
+let tapTimes = [];
+function handlePulseTap() {
+  const now = performance.now();
+  tapTimes = tapTimes.filter(t => now - t < 12000);
+  tapTimes.push(now);
+  playClickSound();
+  document.getElementById('tapCountLabel').textContent = `${tapTimes.length} toques registrados`;
+  if (tapTimes.length >= 2) {
+    const intervals = [];
+    for (let i = 1; i < tapTimes.length; i++) intervals.push((tapTimes[i] - tapTimes[i-1]) / 1000);
+    const avgSec = intervals.reduce((a,b) => a+b, 0) / intervals.length;
+    document.getElementById('tapBpm').textContent = `${Math.round(60 / avgSec)} / min`;
+  }
+}
+
+function renderTraining() {
+  document.getElementById('trainingList').innerHTML = window.data.training.map((t, i) => `
+    <div class="entry"><div class="entry-head"><b>${esc(t.name)}</b><span class="badge gold">${t.pct}%</span></div><input type="range" min="0" max="100" value="${t.pct}" style="margin-top:8px" oninput="updateTraining(${i}, this.value)"></div>
+  `).join('');
+}
+function updateTraining(i, val) { window.data.training[i].pct = parseInt(val,10); save(); renderTraining(); }
+
+let studioImg = null, studioFilter = 'none';
+function renderStudioCanvas() {
+  const cv = document.getElementById('studioCanvas'), ctx = cv.getContext('2d');
+  const cap = document.getElementById('studioCaption').value || '';
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.save(); ctx.filter = studioFilter;
+  if (studioImg) {
+    const pad = 28, boxW = cv.width - pad*2, boxH = cv.height - 110;
+    const scale = Math.max(boxW / studioImg.width, boxH / studioImg.height);
+    const dw = studioImg.width * scale, dh = studioImg.height * scale;
+    ctx.beginPath(); ctx.rect(pad, pad, boxW, boxH); ctx.clip();
+    ctx.drawImage(studioImg, pad + (boxW - dw)/2, pad + (boxH - dh)/2, dw, dh);
+  } else {
+    ctx.fillStyle = '#111111'; ctx.fillRect(28, 28, cv.width-56, cv.height-110);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('SIMBA CLUB · ESTUDIO B&W', cv.width/2, 240);
+    ctx.fillStyle = '#aaaaaa'; ctx.font = '13px sans-serif';
+    ctx.fillText('Selecciona una foto arriba para editar', cv.width/2, 268);
+  }
+  ctx.restore();
+  ctx.fillStyle = '#0a0a0a'; ctx.font = '700 16px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(cap || `${window.data.profile.name} · Momento especial`, 30, cv.height - 34);
+}
+
+function renderMemories() {
+  const box = document.getElementById('memoryList');
+  if (!window.data.memories.length) { box.innerHTML = `<div class="empty">Aún no hay recuerdos en el álbum.</div>`; return; }
+  box.innerHTML = window.data.memories.slice().reverse().map((m, revIdx) => {
+    const mIdx = window.data.memories.length - 1 - revIdx;
+    const thumbs = (m.photos || []).map((ph, pIdx) => `
+      <div class="thumb-wrap"><img src="${ph.src}" alt="${esc(m.title)}" onclick="openLightbox('${ph.src}', '${esc(m.title)} · ${esc(m.date)}')"><button class="thumb-del" onclick="removeMemoryPhoto(${mIdx}, ${pIdx})">✕</button></div>
+    `).join('');
+    return `<div class="entry"><div class="entry-head"><b>${esc(m.title)}</b><span class="badge">${esc(m.date)}</span></div>${m.text ? `<p>${esc(m.text)}</p>` : ''}${thumbs ? `<div class="thumb-grid">${thumbs}</div>` : ''}<div class="actions-row"><button class="danger" onclick="deleteMemory(${mIdx})">Eliminar recuerdo</button></div></div>`;
+  }).join('');
+}
+function removeMemoryPhoto(mIdx, pIdx) { window.data.memories[mIdx].photos.splice(pIdx, 1); save(); renderMemories(); toast('Foto quitada'); }
+function deleteMemory(mIdx) { window.data.memories.splice(mIdx, 1); save(); renderMemories(); toast('Recuerdo eliminado'); }
+
+let walkSec = 0, walkInterval = null;
+function fmtWalk(s) {
+  return [Math.floor(s/3600), Math.floor((s%3600)/60), s%60].map(n => String(n).padStart(2,'0')).join(':');
+}
+function renderWalksAndExpenses() {
+  document.getElementById('walkClock').textContent = fmtWalk(walkSec);
+  document.getElementById('walkHistory').innerHTML = window.data.walks.length
+    ? window.data.walks.slice().reverse().map(w => `<div class="entry" style="padding:9px 12px"><div class="entry-head"><b>Paseo · ${esc(w.duration)}</b><span class="tiny">${esc(w.date)}</span></div></div>`).join('')
+    : `<div class="empty">Sin paseos registrados.</div>`;
+  const total = window.data.expenses.reduce((acc, e) => acc + (parseFloat(e.amount) || 0), 0);
+  document.getElementById('expenseTotal').textContent = `Total acumulado: ${total.toFixed(2)}`;
+  document.getElementById('expenseList').innerHTML = window.data.expenses.length
+    ? window.data.expenses.slice().reverse().map((e, revIdx) => {
+        const idx = window.data.expenses.length - 1 - revIdx;
+        return `<div class="entry" style="padding:9px 12px"><div class="entry-head"><b>${esc(e.desc || e.cat)}</b><span class="badge gold">${parseFloat(e.amount).toFixed(2)}</span></div><div class="tiny">${esc(e.cat)} · ${esc(e.date)}</div><div class="actions-row"><button class="danger" onclick="deleteExpense(${idx})">Eliminar</button></div></div>`;
+      }).join('')
+    : `<div class="empty">Sin gastos registrados.</div>`;
+}
+function deleteExpense(idx) { window.data.expenses.splice(idx,1); save(); renderWalksAndExpenses(); toast('Gasto eliminado'); }
+
+function buildLocalAiReply(q) {
+  const s = q.toLowerCase(), name = window.data.profile.name || 'Simba';
+  if (s.includes('mord')) return `Para que ${name} deje de morder:
+1. Detén el juego 5–10 seg sin gritar ni jalar.
+2. Ofrece un mordedor permitido en cuanto suelte.
+3. Asegúrate de que descanse lo suficiente (16–20 h en cachorros).`;
+  if (s.includes('rasgu')) return `Para que ${name} no rasguñe:
+1. Abre puertas o salúdalo solo cuando tenga las 4 patas en el suelo.
+2. Usa juegos de olfato (croquetas en una toalla enrollada) para canalizar energía.
+3. Revisa y despunta sus uñas periódicamente.`;
+  if (s.includes('orin') || s.includes('pip') || s.includes('tapete') || s.includes('baño')) return `Para el tapete / baño de ${name}:
+1. Llévalo al despertar, 15 min después de comer/beber, tras jugar y antes de dormir.
+2. Premia inmediatamente (0–2 seg) al terminar en su lugar.
+3. Limpia accidentes con limpiador enzimático sin regaños.`;
+  return `Sobre ${name} (${window.data.profile.breed}, familia: ${window.data.profile.parents}): todos sus cambios se sincronizan automáticamente con el otro celular al guardar.`;
+}
+function renderChat() {
+  const cb = document.getElementById('chatBox');
+  cb.innerHTML = window.data.chat.map(m => `<div class="msg ${m.role}">${esc(m.text)}</div>`).join('');
+  cb.scrollTop = cb.scrollHeight;
+}
+
+window.renderAll = function() {
+  renderHeroAndHome();
+  renderCalendar();
+  renderGrowth();
+  renderNutrition();
+  renderHealth();
+  renderSpa();
+  renderRoutineAndPotty();
+  renderPassport();
+  renderAgeSection();
+  renderTraining();
+  renderStudioCanvas();
+  renderMemories();
+  renderWalksAndExpenses();
+  renderChat();
+};
+
+/* Listeners */
+document.querySelectorAll('.theme-btn').forEach(b => b.onclick = () => applyTheme(b.dataset.theme));
+document.getElementById('btnOpenEditProfile').onclick = openEditProfileModal;
+document.getElementById('avatarBox').onclick = () => openPhotoModal('avatar');
+document.getElementById('btnOpenPhotoModal').onclick = () => openPhotoModal('avatar');
+document.getElementById('btnOpenCoverModal').onclick = () => openPhotoModal('cover');
+document.getElementById('btnRemoveCoverQuick').onclick = () => { window.data.coverPhoto = ''; save(); renderHeroAndHome(); toast('Portada quitada'); };
+
+document.getElementById('profileForm').onsubmit = e => {
+  e.preventDefault();
+  window.data.profile = {
+    name: document.getElementById('pName').value.trim() || 'Simba',
+    sex: document.getElementById('pSex').value.trim(),
+    birthDate: document.getElementById('pBirth').value,
+    adoptionDate: document.getElementById('pAdopt').value,
+    breed: document.getElementById('pBreed').value.trim(),
+    coat: document.getElementById('pCoat').value.trim(),
+    parents: document.getElementById('pParents').value.trim() || 'Por completar',
+    age: document.getElementById('pAge').value.trim(),
+    quote: document.getElementById('pQuote').value.trim()
+  };
+  save(); closeEditProfileModal(); window.renderAll(); toast('Datos actualizados y sincronizados');
+};
+
+document.getElementById('modalFileInput').onchange = async e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const item = await compressImageFile(f, 520, 0.74);
+  const img = new Image();
+  img.onload = () => { modalSourceImg = img; drawCropCanvas(); };
+  img.src = item.src;
+};
+document.getElementById('modalZoom').oninput = drawCropCanvas;
+document.getElementById('modalFilter').onchange = drawCropCanvas;
+document.getElementById('btnApplyPhotoModal').onclick = () => {
+  if (!modalSourceImg) { toast('Selecciona una imagen primero'); return; }
+  const outCv = document.createElement('canvas');
+  outCv.width = photoModalMode === 'avatar' ? 320 : 680;
+  outCv.height = 320;
+  const ctx = outCv.getContext('2d');
+  const zoom = parseFloat(document.getElementById('modalZoom').value || '1');
+  ctx.filter = document.getElementById('modalFilter').value || 'none';
+  const scale = Math.max(outCv.width / modalSourceImg.width, outCv.height / modalSourceImg.height) * zoom;
+  const w = modalSourceImg.width * scale, h = modalSourceImg.height * scale;
+  ctx.drawImage(modalSourceImg, (outCv.width - w)/2, (outCv.height - h)/2, w, h);
+  const url = outCv.toDataURL('image/jpeg', 0.74);
+  if (photoModalMode === 'avatar') window.data.profilePhoto = url; else window.data.coverPhoto = url;
+  save(); renderHeroAndHome(); renderPassport(); closePhotoModal();
+  toast(photoModalMode === 'avatar' ? 'Foto de perfil actualizada' : 'Portada actualizada');
+};
+document.getElementById('btnRemovePhotoModal').onclick = () => {
+  if (photoModalMode === 'avatar') window.data.profilePhoto = ''; else window.data.coverPhoto = '';
+  save(); renderHeroAndHome(); renderPassport(); closePhotoModal(); toast('Imagen removida');
+};
+
+document.getElementById('btnAddFeaturedPhoto').onclick = () => document.getElementById('featuredFileInput').click();
+document.getElementById('featuredFileInput').onchange = async e => {
+  const added = await readFilesAsDataUrls(e.target.files);
+  if (!added.length) return;
+  window.data.featuredPhotos.push(...added);
+  save(); renderHeroAndHome(); toast(`${added.length} foto(s) añadida(s)`);
+  e.target.value = '';
+};
+
+document.getElementById('btnSaveNote').onclick = () => { window.data.note = document.getElementById('loveNote').value; save(); toast('Nota guardada'); };
+
+document.getElementById('calPrev').onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); };
+document.getElementById('calNext').onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); };
+document.getElementById('calToday').onclick = () => { const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); selectedDate = todayStr(); renderCalendar(); };
+document.getElementById('calEventForm').onsubmit = e => {
+  e.preventDefault();
+  window.data.events.push({
+    id: 'ev_' + Date.now(),
+    date: document.getElementById('evDate').value || selectedDate,
+    time: document.getElementById('evTime').value,
+    title: document.getElementById('evTitle').value.trim(),
+    notes: document.getElementById('evNotes').value.trim(),
+    done: false
+  });
+  document.getElementById('evTitle').value = '';
+  document.getElementById('evNotes').value = '';
+  document.getElementById('evTime').value = '';
+  save(); renderCalendar(); toast('Evento agregado');
+};
+
+document.getElementById('growthForm').onsubmit = e => {
+  e.preventDefault();
+  window.data.growth.push({ date: document.getElementById('gDate').value, weight: document.getElementById('gWeight').value, height: document.getElementById('gHeight').value, notes: document.getElementById('gNotes').value.trim() });
+  document.getElementById('gWeight').value = ''; document.getElementById('gHeight').value = ''; document.getElementById('gNotes').value = '';
+  save(); renderGrowth(); renderHeroAndHome(); toast('Peso guardado');
+};
+
+document.getElementById('calcWeight').oninput = renderNutrition;
+document.getElementById('calcMeals').onchange = renderNutrition;
+document.getElementById('calcType').onchange = renderNutrition;
+document.getElementById('foodSearch').oninput = renderNutrition;
+document.getElementById('foodFilter').onchange = renderNutrition;
+
+document.getElementById('healthForm').onsubmit = e => {
+  e.preventDefault();
+  window.data.health.push({ date: document.getElementById('hDate').value, type: document.getElementById('hType').value, nextDate: document.getElementById('hNext').value, title: document.getElementById('hTitle').value.trim(), notes: document.getElementById('hNotes').value.trim() });
+  document.getElementById('hTitle').value = ''; document.getElementById('hNotes').value = ''; document.getElementById('hNext').value = '';
+  save(); renderHealth(); toast('Registro médico guardado');
+};
+
+document.getElementById('btnResetRoutine').onclick = () => { window.data.routine.forEach(r => r.done = false); save(); renderRoutineAndPotty(); toast('Rutina reiniciada'); };
+document.getElementById('btnAddRoutine').onclick = () => {
+  const v = document.getElementById('newRoutineInput').value.trim();
+  if (!v) return;
+  window.data.routine.push({ text: v, done: false });
+  document.getElementById('newRoutineInput').value = '';
+  save(); renderRoutineAndPotty(); toast('Hábito añadido');
+};
+document.getElementById('btnPottyHit').onclick = () => { window.data.potty.push({ ok: true, time: new Date().toLocaleString('es-CO') }); playClickSound(); save(); renderRoutineAndPotty(); toast('Acierto registrado'); };
+document.getElementById('btnPottyMiss').onclick = () => { window.data.potty.push({ ok: false, time: new Date().toLocaleString('es-CO') }); save(); renderRoutineAndPotty(); toast('Accidente registrado'); };
+
+document.getElementById('btnDownloadPassport').onclick = () => {
+  const cv = document.createElement('canvas'); cv.width = 760; cv.height = 440;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0,0,760,440);
+  ctx.strokeStyle = '#b89650'; ctx.lineWidth = 3; ctx.strokeRect(18,18,724,404);
+  ctx.fillStyle = '#b89650'; ctx.font = '800 16px sans-serif'; ctx.fillText('SIMBA CLUB · PASAPORTE OFICIAL', 44, 62);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 40px sans-serif'; ctx.fillText(window.data.profile.name || 'Simba', 44, 125);
+  ctx.fillStyle = '#d4d4d4'; ctx.font = '600 19px sans-serif';
+  ctx.fillText(`${window.data.profile.sex || ''} · ${window.data.profile.coat || ''} · ${window.data.profile.breed || ''}`, 44, 168);
+  ctx.fillText(`Familia: ${window.data.profile.parents || 'Por completar'}`, 44, 206);
+  ctx.fillText(`Nacimiento: ${formatDateNice(window.data.profile.birthDate)} · Adopción: ${formatDateNice(window.data.profile.adoptionDate)}`, 44, 244);
+  const a = document.createElement('a'); a.download = `pasaporte-${(window.data.profile.name || 'simba').toLowerCase()}.png`; a.href = cv.toDataURL('image/png'); a.click();
+  toast('Pasaporte descargado');
+};
+
+document.getElementById('ageSimSlider').oninput = renderAgeSection;
+document.getElementById('btnTapPulse').onclick = handlePulseTap;
+document.getElementById('btnResetPulse').onclick = () => { tapTimes = []; document.getElementById('tapBpm').textContent = '— por min'; document.getElementById('tapCountLabel').textContent = '0 toques'; };
+
+document.getElementById('btnClicker').onclick = () => { playClickSound(); toast('Click!'); };
+document.getElementById('btnWhistle').onclick = () => { playWhistleSound(); toast('Silbato emitido'); };
+document.getElementById('btnHeartbeat').onclick = playHeartbeatLoop;
+document.getElementById('btnStopAudio').onclick = () => { stopAudioLoop(); toast('Sonido detenido'); };
+
+document.getElementById('studioFile').onchange = async e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const item = await compressImageFile(f, 520, 0.75);
+  const img = new Image(); img.onload = () => { studioImg = img; renderStudioCanvas(); }; img.src = item.src;
+};
+document.querySelectorAll('#studioFilters .chip-btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#studioFilters .chip-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); studioFilter = b.dataset.filter; renderStudioCanvas();
+  };
+});
+document.getElementById('studioCaption').oninput = renderStudioCanvas;
+document.getElementById('btnDownloadStudio').onclick = () => {
+  const a = document.createElement('a'); a.download = `simba-estudio-${Date.now()}.png`; a.href = document.getElementById('studioCanvas').toDataURL('image/png'); a.click();
+  toast('Imagen descargada');
+};
+document.getElementById('btnSaveStudioMemory').onclick = () => {
+  const src = document.getElementById('studioCanvas').toDataURL('image/jpeg', 0.72);
+  const cap = document.getElementById('studioCaption').value.trim() || 'Postal en Estudio B&W';
+  window.data.memories.push({ title: cap, date: todayStr(), text: 'Guardada desde Estudio B&W', photos: [{ id: 'st_' + Date.now(), src }] });
+  save(); renderMemories(); toast('Guardada en el álbum');
+};
+
+document.getElementById('memoryForm').onsubmit = async e => {
+  e.preventDefault();
+  const photos = await readFilesAsDataUrls(document.getElementById('mPhotos').files);
+  window.data.memories.push({ title: document.getElementById('mTitle').value.trim(), date: document.getElementById('mDate').value || todayStr(), text: document.getElementById('mText').value.trim(), photos });
+  document.getElementById('mTitle').value = ''; document.getElementById('mText').value = ''; document.getElementById('mPhotos').value = '';
+  save(); renderMemories(); toast('Recuerdo guardado');
+};
+
+document.getElementById('btnWalkStart').onclick = () => { if (!walkInterval) { walkInterval = setInterval(() => { walkSec++; document.getElementById('walkClock').textContent = fmtWalk(walkSec); }, 1000); toast('Paseo iniciado'); } };
+document.getElementById('btnWalkPause').onclick = () => { clearInterval(walkInterval); walkInterval = null; toast('En pausa'); };
+document.getElementById('btnWalkSave').onclick = () => {
+  clearInterval(walkInterval); walkInterval = null;
+  if (walkSec < 1) { toast('Inicia el cronómetro primero'); return; }
+  window.data.walks.push({ date: todayStr(), duration: fmtWalk(walkSec) }); walkSec = 0;
+  save(); renderWalksAndExpenses(); toast('Paseo guardado');
+};
+
+document.getElementById('expenseForm').onsubmit = e => {
+  e.preventDefault();
+  window.data.expenses.push({ date: document.getElementById('exDate').value || todayStr(), cat: document.getElementById('exCat').value, amount: document.getElementById('exAmount').value, desc: document.getElementById('exDesc').value.trim() });
+  document.getElementById('exAmount').value = ''; document.getElementById('exDesc').value = '';
+  save(); renderWalksAndExpenses(); toast('Gasto registrado');
+};
+
+document.getElementById('btnSendChat').onclick = () => {
+  const inp = document.getElementById('chatInput'), text = inp.value.trim();
+  if (!text) return;
+  window.data.chat.push({ role: 'user', text }, { role: 'ai', text: buildLocalAiReply(text) });
+  inp.value = ''; save(); renderChat();
+};
+
+document.getElementById('btnExportJson').onclick = () => {
+  const blob = new Blob([JSON.stringify(window.data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `simba-club-bw-${todayStr()}.json`; a.click();
+  toast('Copia .JSON descargada');
+};
+document.getElementById('btnTriggerImport').onclick = () => document.getElementById('importJsonInput').click();
+document.getElementById('importJsonInput').onchange = e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      window.data = { ...DEFAULT_DATA, ...parsed, profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) } };
+      save(); applyTheme(window.data.theme || 'light'); window.renderAll(); toast('Copia restaurada');
+    } catch { toast('Archivo .JSON no válido'); }
+  };
+  r.readAsText(f);
+};
+document.getElementById('btnWipeData').onclick = () => {
+  if (!confirm('¿Borrar todos los datos guardados de Simba Club?')) return;
+  window.data = structuredClone(DEFAULT_DATA);
+  save(); applyTheme('light'); window.renderAll(); toast('Datos reiniciados');
+};
+
+/* Init */
+['gDate','hDate','mDate','exDate'].forEach(id => { const el = document.getElementById(id); if (el) el.value = todayStr(); });
+document.getElementById('evDate').value = selectedDate;
+applyTheme(window.data.theme || 'light');
+window.renderAll();
+</script>
+
+<!-- === SINCRONIZACIÓN DIRECTA EN TIEMPO REAL CON FIREBASE FIRESTORE (SIN CONTRASEÑA) === -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC7bSuMYGbH7m6fVQOWmqH39Ke9lYfp-dM",
+    authDomain: "simba-app-c2df1.firebaseapp.com",
+    projectId: "simba-app-c2df1",
+    storageBucket: "simba-app-c2df1.firebasestorage.app",
+    messagingSenderId: "576808259506",
+    appId: "1:576808259506:web:3f1226e62b1bbc6c889eab",
+    measurementId: "G-E6FEG387EJ"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const docRef = doc(db, "simba_club", "estado_compartido");
+
+  let bloqueandoSubida = false;
+  let ultimoJsonSubido = "";
+
+  const statusEl = document.getElementById("topSyncStatus");
+
+  async function subirEstadoANube(jsonStr) {
+    if (!jsonStr) return;
+    if (jsonStr.length > 940000) {
+      if (statusEl) statusEl.textContent = "⚠️ Muchas fotos (quitar algunas para nube)";
+      window.toast?.("⚠️ Límite de 1 MB en la nube alcanzado: borra 1 o 2 fotos antiguas");
+      return;
+    }
+    try {
+      ultimoJsonSubido = jsonStr;
+      if (statusEl) statusEl.textContent = "☁️ Guardando cambios...";
+      await setDoc(docRef, { payload: jsonStr, updatedAt: Date.now() });
+      if (statusEl) statusEl.textContent = "☁️ Sincronizado en ambos celulares";
+    } catch (e) {
+      console.error("Error Firestore:", e);
+      if (statusEl) statusEl.textContent = "⚠️ Error al sincronizar (revisa reglas Firestore)";
+      window.toast?.("⚠️ No se pudo subir: verifica las reglas de Firestore");
+    }
+  }
+
+  // Intercepta cada guardado local para enviarlo al instante a Firestore
+  const originalSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(key, value) {
+    originalSetItem(key, value);
+    if (key === "simbaClubBW_v4" && !bloqueandoSubida && value !== ultimoJsonSubido) {
+      subirEstadoANube(value);
+    }
+  };
+
+  document.getElementById("btnForceSync").onclick = () => {
+    const actual = localStorage.getItem("simbaClubBW_v4");
+    if (actual) subirEstadoANube(actual);
+  };
+
+  // Escucha en tiempo real de cambios desde el otro celular
+  onSnapshot(docRef, (snap) => {
+    if (snap.exists()) {
+      const nubeData = snap.data().payload;
+      const localData = localStorage.getItem("simbaClubBW_v4");
+      if (statusEl) statusEl.textContent = "☁️ Conectado en vivo";
+      if (nubeData && nubeData !== localData) {
+        bloqueandoSubida = true;
+        ultimoJsonSubido = nubeData;
+        originalSetItem("simbaClubBW_v4", nubeData);
+        try {
+          const parsed = JSON.parse(nubeData);
+          Object.assign(window.data, parsed);
+          window.applyTheme?.(window.data.theme || "light");
+          window.renderAll?.();
+          if (statusEl) statusEl.textContent = "☁️ Actualizado desde el otro celular";
+          window.toast?.("☁️ Cambios recibidos del otro celular");
+        } catch (err) {
+          console.error(err);
+        }
+        bloqueandoSubida = false;
+      }
+    } else {
+      const inicial = localStorage.getItem("simbaClubBW_v4");
+      if (inicial) subirEstadoANube(inicial);
+    }
+  }, (err) => {
+    console.error("Snapshot error:", err);
+    if (statusEl) statusEl.textContent = "⚠️ Sin permiso de lectura en Firestore";
+  });
+</script>
+</body>
+</html>
